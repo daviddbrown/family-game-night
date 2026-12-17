@@ -266,6 +266,13 @@ details.qe summary b{color:var(--gold)}
 #mod .in{background:var(--stage);border:3px solid #4a1520;border-radius:26px;padding:22px;width:min(560px,100%);max-height:94vh;overflow:auto}
 #toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:900;padding:10px 22px;border-radius:999px;z-index:60;animation:pop .3s both}
 
+/* ladder stops + grand prizes */
+.grand{text-align:center;font-family:var(--d);color:var(--gold);font-size:clamp(18px,1.6vw,26px);margin-bottom:-4px}
+.lns{display:flex;align-items:center;gap:10px}
+.lns b{font-weight:700}
+.lres span{font-size:clamp(15px,1.15vw,19px)}
+.lres span b{margin-right:4px}
+.stp text{pointer-events:none}
 /* ---- ease-of-use layer: labelled navigation, new-game flow, help, confirm ---- */
 :root{--mute:#d2c0b8}
 body{font-size:18px}
@@ -2664,6 +2671,7 @@ var qrcode = function() {
 {
 const DQS=[{"q":["How many legs does a spider have?","거미의 다리는 몇 개일까요?"],"o":[["6","6"],["8","8"],["10","10"],["12","12"]],"a":1},{"q":["What is the capital city of South Korea?","대한민국의 수도는?"],"o":[["Busan","부산"],["Incheon","인천"],["Seoul","서울"],["Daegu","대구"]],"a":2},{"q":["Which planet is called the Red Planet?","'붉은 행성'이라 불리는 행성은?"],"o":[["Venus","금성"],["Mars","화성"],["Jupiter","목성"],["Saturn","토성"]],"a":1},{"q":["Who created Hangul, the Korean alphabet?","한글을 만든 왕은?"],"o":[["King Sejong","세종대왕"],["King Gwanggaeto","광개토대왕"],["King Jeongjo","정조"],["King Taejo","태조"]],"a":0},{"q":["What do pandas mostly eat?","판다가 주로 먹는 것은?"],"o":[["Fish","물고기"],["Bamboo","대나무"],["Apples","사과"],["Insects","곤충"]],"a":1},{"q":["Mix blue and yellow paint. What color do you get?","파란색과 노란색을 섞으면?"],"o":[["Purple","보라색"],["Orange","주황색"],["Green","초록색"],["Brown","갈색"]],"a":2},{"q":["What is the tallest animal in the world?","세상에서 가장 키가 큰 동물은?"],"o":[["Elephant","코끼리"],["Giraffe","기린"],["Ostrich","타조"],["Camel","낙타"]],"a":1},{"q":["Which vegetable is the main ingredient of classic kimchi?","배추김치의 주재료는?"],"o":[["Napa cabbage","배추"],["Carrot","당근"],["Potato","감자"],["Spinach","시금치"]],"a":0},{"q":["How many continents are there?","대륙은 모두 몇 개일까요?"],"o":[["5","5"],["6","6"],["7","7"],["8","8"]],"a":2},{"q":["What is the biggest planet in our solar system?","태양계에서 가장 큰 행성은?"],"o":[["Earth","지구"],["Saturn","토성"],["Neptune","해왕성"],["Jupiter","목성"]],"a":3},{"q":["In what year did Seoul host the Summer Olympics?","서울 하계 올림픽이 열린 해는?"],"o":[["1984","1984"],["1988","1988"],["1992","1992"],["2002","2002"]],"a":1},{"q":["What is the fastest land animal?","땅에서 가장 빠른 동물은?"],"o":[["Lion","사자"],["Horse","말"],["Cheetah","치타"],["Rabbit","토끼"]],"a":2},{"q":["When is Hangul Day in Korea?","한글날은 언제일까요?"],"o":[["March 1","3월 1일"],["August 15","8월 15일"],["October 3","10월 3일"],["October 9","10월 9일"]],"a":3},{"q":["How many sides does a hexagon have?","육각형의 변은 몇 개일까요?"],"o":[["5","5"],["6","6"],["7","7"],["8","8"]],"a":1},{"q":["Which animal comes first in the 12 zodiac animals?","12띠 중 첫 번째 동물은?"],"o":[["Ox","소"],["Tiger","호랑이"],["Rat","쥐"],["Dragon","용"]],"a":2},{"q":["2026 is the year of which zodiac animal?","2026년은 무슨 띠의 해일까요?"],"o":[["Snake","뱀"],["Horse","말"],["Sheep","양"],["Monkey","원숭이"]],"a":1},{"q":["Which country is home to the Eiffel Tower?","에펠탑이 있는 나라는?"],"o":[["Italy","이탈리아"],["Germany","독일"],["France","프랑스"],["Spain","스페인"]],"a":2},{"q":["What is the largest animal on Earth?","지구에서 가장 큰 동물은?"],"o":[["Elephant","코끼리"],["Blue whale","대왕고래"],["Shark","상어"],["Giraffe","기린"]],"a":1},{"q":["How many hearts does an octopus have?","문어의 심장은 몇 개일까요?"],"o":[["1","1"],["2","2"],["3","3"],["4","4"]],"a":2},{"q":["Which instrument usually has 88 keys?","건반이 보통 88개인 악기는?"],"o":[["Guitar","기타"],["Violin","바이올린"],["Piano","피아노"],["Drum","드럼"]],"a":2},{"q":["How many minutes are in 2 hours?","2시간은 몇 분일까요?"],"o":[["100","100"],["120","120"],["160","160"],["200","200"]],"a":1},{"q":["Tteok (rice cake) is mainly made from what?","떡의 주재료는?"],"o":[["Wheat","밀"],["Rice","쌀"],["Corn","옥수수"],["Beans","콩"]],"a":1},{"q":["What is the largest ocean?","가장 큰 바다는?"],"o":[["Atlantic","대서양"],["Indian","인도양"],["Arctic","북극해"],["Pacific","태평양"]],"a":3},{"q":["How many days are in a leap year?","윤년은 며칠일까요?"],"o":[["364","364"],["365","365"],["366","366"],["367","367"]],"a":2},{"q":["How many players per team are on a soccer field?","축구는 한 팀에 몇 명이 경기할까요?"],"o":[["9","9"],["10","10"],["11","11"],["12","12"]],"a":2},{"q":["Which fruit is Naju in Korea famous for?","나주의 특산물로 유명한 과일은?"],"o":[["Pear","배"],["Tangerine","귤"],["Grape","포도"],["Peach","복숭아"]],"a":0},{"q":["What do bees make?","벌이 만드는 것은?"],"o":[["Milk","우유"],["Honey","꿀"],["Jam","잼"],["Butter","버터"]],"a":1},{"q":["What is Korea's national flower?","대한민국의 나라꽃은?"],"o":[["Rose","장미"],["Cherry blossom","벚꽃"],["Rose of Sharon","무궁화"],["Tulip","튤립"]],"a":2},{"q":["How many colors are in a rainbow?","무지개는 몇 가지 색일까요?"],"o":[["5","5"],["6","6"],["7","7"],["8","8"]],"a":2},{"q":["Which is the tallest mountain in South Korea?","남한에서 가장 높은 산은?"],"o":[["Seoraksan","설악산"],["Jirisan","지리산"],["Hallasan","한라산"],["Bukhansan","북한산"]],"a":2}];
 const DWORDS=[["Elephant","코끼리"],["Monkey","원숭이"],["Penguin","펭귄"],["Rabbit","토끼"],["Snake","뱀"],["Chicken","닭"],["Kangaroo","캥거루"],["Swimming","수영"],["Brushing teeth","양치질"],["Driving a car","운전하기"],["Sleeping","잠자기"],["Cooking ramyeon","라면 끓이기"],["Playing piano","피아노 치기"],["Taking a selfie","셀카 찍기"],["Fishing","낚시"],["Dancing","춤추기"],["Superhero","슈퍼히어로"],["Making kimchi","김장하기"],["Eating noodles","국수 먹기"],["Bowling","볼링"],["Golf","골프"],["Taekwondo","태권도"],["Skiing","스키"],["Crying baby","우는 아기"],["Doctor","의사"],["Firefighter","소방관"],["Robot","로봇"],["Ghost","유령"],["Zombie","좀비"],["Santa Claus","산타 할아버지"],["Snowman","눈사람"],["Singing karaoke","노래방에서 노래하기"],["Opening an umbrella","우산 펴기"],["Toothache","치통"],["Playing yut nori","윷놀이"],["New Year's bow (sebae)","세배하기"],["Washing dishes","설거지"],["Reading a book","책 읽기"],["Shopping","쇼핑"],["Haircut","머리 자르기"],["Penguin waddle","펭귄 걸음"],["Brushing hair","머리 빗기"],["Playing hwatu","화투 치기"],["Making dumplings","만두 빚기"],["Riding a bike","자전거 타기"],["Mosquito","모기"],["Gorilla","고릴라"],["Lion","사자"],["Butterfly","나비"],["Basketball","농구"],["Baseball pitcher","야구 투수"],["Magician","마술사"],["Pilot","조종사"],["K-pop dancer","케이팝 댄서"],["Grandpa napping","낮잠 자는 할아버지"],["Hot soup","뜨거운 국물"],["Taking out the trash","쓰레기 버리기"],["Tightrope walker","줄타기"],["Painting a wall","벽 칠하기"],["Kimbap rolling","김밥 말기"]];
+const DSTOPS=["+1 Bonus point / 보너스 1점","+2 Lucky star! / 행운의 별!","+3 Jackpot! / 대박! 3점","-1 Oops! Lose a point / 앗! 1점 감점","Sing one line of a song / 노래 한 소절 부르기","Show us your best aegyo / 애교 한 번 보여주기","Give everyone a compliment / 모두에게 칭찬 한마디","Dance for 10 seconds / 10초 동안 춤추기","Do an animal impression / 동물 흉내 내기","Win a chocolate / 초콜릿 당첨","Swap seats with someone / 아무하고 자리 바꾸기","Give someone +1 point / 한 명에게 1점 선물하기"];
 const DMIN=[[["Cats","고양이"],["Dogs","강아지"]],[["Summer","여름"],["Winter","겨울"]],[["Ramyeon","라면"],["Pizza","피자"]],[["Mountains","산"],["Beach","바다"]],[["Morning person","아침형"],["Night owl","저녁형"]],[["Tteokbokki","떡볶이"],["Fried chicken","치킨"]],[["Sweet","단 맛"],["Spicy","매운 맛"]],[["Coffee","커피"],["Tea","차"]],[["Bath","목욕"],["Shower","샤워"]],[["Movie at home","집에서 영화"],["Movie theater","영화관"]],[["Bibimbap","비빔밥"],["Bulgogi","불고기"]],[["Texting","문자"],["Calling","전화"]],[["Snow","눈"],["Rain","비"]],[["Window seat","창가 자리"],["Aisle seat","통로 자리"]]];
 
 const ARTURL="https://claude.ai/artifact/VbW4eAwBQsH2GFnXafBZ7S#play";
@@ -2697,14 +2705,16 @@ pod_rev:["Reveal the winners","우승자 발표"],pod_again:["Play again","다�
 s_players:["Players","참가자"],s_prizes:["Prizes","상품"],s_trivia:["Trivia questions","퀴즈 문제"],s_words:["Charades words","몸으로 말해요 단어"],s_more:["Mind games and backup","두뇌 게임 · 백업"],
 s_add:["Add","추가"],s_addp:["Add player","참가자 추가"],s_addz:["Add prize","상품 추가"],s_addq:["Add question","문제 추가"],s_samples:["Restore sample questions","예시 문제로 되돌리기"],
 s_pnote:["2 to 8 players. Tap a colour to change it. Scores follow each player.","2~8명. 색깔을 누르면 바뀌어요. 점수는 참가자별로 저장돼요."],
-s_znote:["The ladder uses one prize per player, in random order. Missing ones become “Better luck next time”.","사다리는 참가자 수만큼 상품을 무작위로 배치해요. 부족하면 '꽝'이 들어가요."],
+s_znote:["These are the ladder's grand prizes at the bottom: one per player, in random order. Missing ones become “Better luck next time”.","사다리 맨 아래의 최종 상품이에요. 참가자 수만큼 무작위로 배치되고, 부족하면 '꽝'이 들어가요."],
 s_qnote:["Korean or English can be left blank; the other is shown instead. Pick the right answer with the circle.","한국어나 영어 중 하나는 비워도 돼요. 동그라미로 정답을 고르세요."],
 s_wnote:["One per line: English / 한국어","한 줄에 하나: English / 한국어"],
 s_mnote:["Minority wins pairs, one per line: Cats / 고양이 vs Dogs / 강아지","소수가 이긴다 질문, 한 줄에 하나: Cats / 고양이 vs Dogs / 강아지"],
 s_bk:["Backup","백업"],s_bnote:["Copy everything to keep it safe, or paste a backup to load it on another device.","모든 설정을 복사해 두거나, 다른 기기에서 붙여넣어 불러오세요."],s_copy:["Copy settings","설정 복사"],s_load:["Load pasted settings","붙여넣은 설정 불러오기"],s_copied:["Copied","복사됨"],s_bad:["That doesn't look like a backup","올바른 백업이 아니에요"],s_loaded:["Loaded","불러왔어요"],
 s_rs:["Reset all scores to 0","점수 모두 0으로"],s_all:["Start over with samples","모두 처음 상태로"],s_sure:["Tap again to confirm","한 번 더 누르면 실행"],
 q_en:["Question (English)","문제 (영어)"],q_ko:["Question (Korean)","문제 (한국어)"],o_en:["English","영어"],o_ko:["한국어","한국어"],del:["Delete","삭제"],
-home:["Home","처음으로"],help:["How to play","게임 방법"],end:["Finish","게임 끝내기"],settings:["Settings","설정"],sound:["Sound","소리"],full:["Full screen","전체 화면"],
+home:["Home","처음으로"],l_stops:["Stops on the way","중간 칸 수"],l_grand:["Grand prize","최종 상품"],l_stop:["Stop!","도착!"],
+l_restart:["Make a new ladder with this many stops? The current one is cleared.","이 개수로 새 사다리를 만들까요? 지금 사다리는 지워져요."],
+s_lstops:["Ladder stops","사다리 중간 칸"],s_lsnote:["One stop per line. Start a line with +1, +2 or -1 to add or take away points automatically. Add Korean after a slash, for example: +1 Bonus point / 보너스 1점, or Sing a song / 노래 부르기. Changes show up on the next new ladder.","한 줄에 하나씩. 줄 앞에 +1, +2, -1을 쓰면 점수가 자동으로 더해지거나 빠져요. 슬래시 뒤에 한국어를 쓰세요. 예: +1 Bonus point / 보너스 1점, Sing a song / 노래 부르기. 바꾼 내용은 새 사다리부터 적용돼요."],s_lsamp:["Restore suggestions","추천 목록으로 되돌리기"],help:["How to play","게임 방법"],end:["Finish","게임 끝내기"],settings:["Settings","설정"],sound:["Sound","소리"],full:["Full screen","전체 화면"],
 start_new:["Start a new game","새 게임 시작하기"],start_sub:["Choose who's playing, then pick a game","참가자를 정하고 게임을 골라요"],
 cont:["Game in progress","게임 진행 중"],cont_sub:["Pick the next game below, or finish to see who won","아래에서 다음 게임을 고르거나, 끝내고 우승자를 확인하세요"],
 pick_game:["Pick a game","게임 고르기"],pick_first:["What should we play first?","먼저 무슨 게임을 할까요?"],pick_hint:["Tap a game to start. You can always come back with the Home button.","게임을 누르면 시작해요. 언제든 '처음으로' 버튼으로 돌아올 수 있어요."],
@@ -2715,7 +2725,7 @@ c_new:["Start a new game? Everyone's score goes back to 0.","새 게임을 시�
 end_q:["Finish the game and see who won?","게임을 끝내고 우승자를 볼까요?"],pod_new:["Start a new game","새 게임 시작"],
 };
 const HOW={
-ladder:[["Each player has one hidden prize at the bottom.","맨 아래에 상품이 하나씩 숨겨져 있어요."],["Tap a player's circle at the top.","위에 있는 참가자 동그라미를 누르세요."],["Watch the line slide down to their prize!","선을 따라 내려가서 상품이 공개돼요!"]],
+ladder:[["Tap a player's circle at the top.","위에 있는 참가자 동그라미를 누르세요."],["On the way down, the line stops at surprise spots: points, missions or small prizes.","내려가는 길에 깜짝 칸에 멈춰요: 점수, 미션, 작은 상품!"],["At the bottom, they win their grand prize!","맨 아래에서 최종 상품을 받아요!"]],
 wheel:[["Choose what goes on the wheel: players, prizes or your own list.","돌림판에 넣을 것을 골라요: 참가자, 상품, 직접 입력."],["Press the big SPIN button.","큰 '돌려라!' 버튼을 누르세요."],["Wherever the arrow stops wins!","화살표가 멈춘 곳이 당첨!"]],
 trivia:[["Read the question out loud.","문제를 소리 내어 읽어 주세요."],["Everyone shouts their answer, then press Reveal answer.","모두 답을 외친 다음 '정답 공개'를 누르세요."],["Tap the name of everyone who got it right. They get 1 point.","맞힌 사람 이름을 누르면 1점을 받아요."]],
 charades:[["One person acts. Only they tap the card to see the word.","한 사람이 설명해요. 그 사람만 카드를 눌러 단어를 봐요."],["Press Start and act it out. No talking!","'시작'을 누르고 몸으로 표현해요. 말하면 안 돼요!"],["Whoever guesses first: tap their name for 1 point.","먼저 맞힌 사람 이름을 누르면 1점!"]],
@@ -2752,7 +2762,7 @@ const main=p=>S.lang==="en"?(p[0]||p[1]):(p[1]||p[0]);
 /* ---------- state ---------- */
 function defS(){const st={v:3,lang:"both",players:["Player 1","Player 2","Player 3","Player 4","Player 5"].map((n,i)=>({n,c:PAL[i]})),
   prizes:["Gift card 상품권","Chocolate 초콜릿","₩10,000","Lottery ticket 복권","Face masks 마스크팩"],scores:[0,0,0,0,0],
-  qs:clone(DQS),words:clone(DWORDS),mins:clone(DMIN),sound:true,voice:false,night:false,seen:{},
+  qs:clone(DQS),words:clone(DWORDS),mins:clone(DMIN),sound:true,voice:false,night:false,seen:{},lstops:DSTOPS.join("\n"),lns:2,
   lad:null,wsrc:"players",wlist:"",wout:[],wrm:false,qord:[],qi:0,tsec:20,word:[],wi:0,csec:60,
   H:{g:null,r:0,ph:"idle",i:0,lot:0,co:{},res:[],msg:["",""],loc:{},last:null,liar:null,t:0}};
   return st}
@@ -2765,6 +2775,7 @@ function fix(st){const d=defS();for(const k in d)if(st[k]===undefined)st[k]=d[k]
   if(!["en","ko","both"].includes(st.lang))st.lang="both";
   if(!st.H||typeof st.H!=="object")st.H=d.H;if(!st.H.loc)st.H.loc={};if(!st.H.co)st.H.co={};
   if(!st.seen||typeof st.seen!=="object")st.seen={};
+  if(!st.lv2){delete st.seen.ladder;st.lv2=1}
   return st}
 function load(){let st=null;try{st=JSON.parse(localStorage.getItem("fgn26v3")||"null")}catch(e){}
   if(!st){st=defS();try{const o=JSON.parse(localStorage.getItem("fgn26")||"null");if(o&&Array.isArray(o.names)){st.players=o.names.slice(0,8).map((n,i)=>({n:String(n),c:PAL[i]}));st.prizes=(o.prizes||st.prizes).map(String);st.scores=(o.scores||[]).map(Number);if(o.lang)st.lang=o.lang}}catch(e){}}
@@ -2817,6 +2828,7 @@ fan:()=>{[0,.13,.26].forEach(at=>brass(392,.11,at,.14));[261.6,523.3,659.3,784].
   [1568,1760,2093,2349.3,2637,3136,3520].forEach((f,i)=>bell(f,.5+i*.055,.05,1.1))},
 drum:(d=1.6)=>{const n=Math.floor(d*30);for(let i=0;i<n;i++)noise(.07,{v:.03+.17*(i/n)**1.6,at:i/30,type:"bandpass",f:1900,q:.9,rv:.12});kick(d);crash(d,.2)},
 up:()=>[523.3,659.3,784,1046.5].forEach((f,i)=>mar(f,i*.065,.16)),
+oops:()=>{brass(311,.24,0,.22);brass(233,.7,.26,.22,196)},
 };
 
 /* ---------- announcer (optional TTS) ---------- */
@@ -2832,7 +2844,7 @@ function confetti(n=180){if(RM.matches)return;fx.width=innerWidth;fx.height=inne
 function fxStep(){cx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.y<fx.height+40&&p.l<400);for(const p of parts){p.l++;p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));cx.restore()}
   if(parts.length)requestAnimationFrame(fxStep);else{fxOn=false;cx.clearRect(0,0,fx.width,fx.height)}}
 let banT=0;
-function banner(k,tt,s,ms=4200){$("banK").innerHTML=k||"";$("banT").textContent=tt;$("banS").innerHTML=s||"";$("ban").hidden=false;const el=$("ban").firstElementChild;el.style.animation="none";el.offsetWidth;el.style.animation="";clearTimeout(banT);banT=setTimeout(()=>$("ban").hidden=true,ms);SND.fan();confetti()}
+function banner(k,tt,s,ms=4200){$("banK").innerHTML=k||"";$("banT").textContent=tt;$("banT").style.fontSize="";$("banS").innerHTML=s||"";$("ban").hidden=false;const el=$("ban").firstElementChild;el.style.animation="none";el.offsetWidth;el.style.animation="";clearTimeout(banT);banT=setTimeout(()=>$("ban").hidden=true,ms);SND.fan();confetti()}
 $("ban").onclick=()=>{$("ban").hidden=true};
 let toastT=0;function toast(m){let el=$("toast");if(!el){el=document.createElement("div");el.id="toast";document.body.append(el)}el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,1600)}
 
@@ -2905,51 +2917,83 @@ $("view").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(
 
 /* ---------- ladder ---------- */
 const ROWS=10;
+/* stops: surprise spots on the rails. Each band is a gap between two rung rows;
+   every column gets one stop per band, so every player passes the same number */
+const BANDS=[[],[4],[2,6],[1,4,7]];
+function parseStops(){return String(S.lstops||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const m=/^([+-]\d{1,2})\s*(.*)$/.exec(l);const pts=m?+m[1]:0;const [en,ko]=(m?m[2]:l).split("/").map(s=>s.trim());return{pts,t:[en||"",ko||en||""]}})}
+const stopIt=s=>{const L=parseStops();return L.length?L[s.k%L.length]:null};
+const stopIcon=it=>!it?"★":it.pts>0?"+"+it.pts:it.pts<0?"−"+(-it.pts):"★";
+const stopText=it=>main(it.t)||((it.pts>0?"+":"")+it.pts+" "+pick(T.pts));
 function newLad(){const n=N(),r=[];for(let row=0;row<ROWS;row++){const used=new Set();const k=1+(Math.random()*Math.max(1,Math.floor((n-1)/2))|0);for(let j=0;j<k*3&&used.size<k;j++){const a=Math.random()*(n-1)|0;if([...used].some(b=>Math.abs(b-a)<=1))continue;used.add(a)}used.forEach(a=>r.push([row,a]))}
   for(let c=0;c<n-1;c++)if(!r.some(x=>x[1]===c)){for(let tries=0;tries<30;tries++){const row=Math.random()*ROWS|0;if(!r.some(x=>x[0]===row&&Math.abs(x[1]-c)<=1)){r.push([row,c]);break}}}
-  return{n,rungs:r,done:[],ord:shuffle(Array.from({length:n},(_,i)=>i)),hide:S.lad?S.lad.hide!==false:true}}
+  const L=parseStops().length,stops=[];if(L){let bag=[];for(const b of BANDS[ci(S.lns,0,3)])for(let c=0;c<n;c++){if(!bag.length)bag=shuffle([...Array(L).keys()]);stops.push({b,c,k:bag.pop()})}}
+  return{n,rungs:r,done:[],ord:shuffle(Array.from({length:n},(_,i)=>i)),hide:S.lad?S.lad.hide!==false:true,stops}}
 function ladPrize(slot){const k=S.lad.ord[slot];const p=(S.prizes[k]||"").trim();return p||pick(T.dud)}
-function trace(i){let c=i;const pts=[[c,-1]];for(let r=0;r<ROWS;r++){if(S.lad.rungs.some(x=>x[0]===r&&x[1]===c)){pts.push([c,r],[c+1,r]);c++}else if(S.lad.rungs.some(x=>x[0]===r&&x[1]===c-1)){pts.push([c,r],[c-1,r]);c--}}pts.push([c,ROWS]);return{end:c,pts}}
+function trace(i){let c=i;const pts=[[c,-1]],cols=[];for(let r=0;r<ROWS;r++){if(S.lad.rungs.some(x=>x[0]===r&&x[1]===c)){pts.push([c,r],[c+1,r]);c++}else if(S.lad.rungs.some(x=>x[0]===r&&x[1]===c-1)){pts.push([c,r],[c-1,r]);c--}cols.push(c)}pts.push([c,ROWS]);return{end:c,pts,cols}}
+const myStops=i=>{const tr=trace(i);return(S.lad.stops||[]).filter(s=>tr.cols[s.b]===s.c).sort((a,b)=>a.b-b.b)};
 let ladBusy=false,ladAnim=null;
-R.ladder=()=>{if(!S.lad||S.lad.n!==N())S.lad=newLad();const n=N();
+R.ladder=()=>{if(!S.lad||S.lad.n!==N())S.lad=newLad();if(!S.lad.stops){if(S.lad.done.length)S.lad.stops=[];else S.lad=newLad()}const n=N();
   $("view").innerHTML=`<div class="v board"><p class="hint">${esc(pick(T.l_hint))}</p>
-  <div class="lgrid" id="ltop" style="--n:${n}"></div><div class="lfig" id="lfig"><svg id="lsvg"></svg></div><div class="lgrid" id="lbot" style="--n:${n}"></div>
+  <div class="lgrid" id="ltop" style="--n:${n}"></div><div class="lfig" id="lfig"><svg id="lsvg"></svg></div>
+  <div class="grand">🏆 ${esc(tp("l_grand"))}</div><div class="lgrid" id="lbot" style="--n:${n}"></div>
   <div class="lres" id="lres"></div>
-  <div class="bar"><button class="pri big" id="lall">${t("l_all")}</button><button id="lnew">${t("l_new")}</button><label class="chk"><input type="checkbox" id="lhide" ${S.lad.hide?"checked":""}><span>${t("l_hide")}</span></label></div></div>`;
+  <div class="bar"><button class="pri big" id="lall">${t("l_all")}</button><button id="lnew">${t("l_new")}</button>
+  <span class="lns"><b>${esc(tp("l_stops"))}</b><span class="chips" id="lns">${[0,1,2,3].map(k=>`<button data-n="${k}" aria-pressed="${ci(S.lns,0,3)===k}">${k}</button>`).join("")}</span></span>
+  <label class="chk"><input type="checkbox" id="lhide" ${S.lad.hide?"checked":""}><span>${t("l_hide")}</span></label></div></div>`;
   ladTop();ladBot();ladDraw();
   $("ltop").onclick=e=>{const b=e.target.closest("[data-t]");if(b)ladGo(+b.dataset.t)};
   $("lall").onclick=async()=>{for(let i=0;i<N();i++)if(!S.lad.done.includes(i)){await ladGo(i,true);if(view!=="ladder")return}};
   $("lnew").onclick=()=>{if(ladBusy)return;SND.whoosh();S.lad=newLad();save();R.ladder()};
+  $("lns").onclick=e=>{const b=e.target.closest("[data-n]");if(!b||ladBusy)return;const v=+b.dataset.n;if(v===ci(S.lns,0,3))return;
+    const apply=()=>{S.lns=v;S.lad=newLad();save();SND.pop();R.ladder()};if(S.lad.done.length)ask("l_restart",apply);else apply()};
   $("lhide").onchange=e=>{S.lad.hide=e.target.checked;save();ladDraw()};
   ladRO.disconnect();ladRO.observe($("lfig"))};
 const ladRO=new ResizeObserver(()=>{if(!ladBusy)ladDraw()});
 function ladTop(){$("ltop").innerHTML=S.players.map((p,i)=>`<button class="lp${S.lad.done.includes(i)?" done":""}" data-t="${i}">${av(i)}<span>${esc(nm(i))}</span></button>`).join("")}
 function ladBot(){const ends={};for(const i of S.lad.done)ends[trace(i).end]=i;
-  $("lbot").innerHTML=S.players.map((_,c)=>c in ends?`<div class="box op" style="--c:${col(ends[c])}"><div><b>${esc(nm(ends[c]))}</b>${esc(ladPrize(c))}</div></div>`:`<div class="box cl">?</div>`).join("");
-  $("lres").innerHTML=S.lad.done.map(i=>`<span style="--c:${col(i)}">${esc(nm(i))} → ${esc(ladPrize(trace(i).end))}</span>`).join("")}
+  $("lbot").innerHTML=S.players.map((_,c)=>c in ends?`<div class="box op" style="--c:${col(ends[c])}"><div><b>${esc(nm(ends[c]))}</b>🏆 ${esc(ladPrize(c))}</div></div>`:`<div class="box cl">?</div>`).join("");
+  $("lres").innerHTML=S.lad.done.map(i=>`<span style="--c:${col(i)}"><b>${esc(nm(i))}</b>${myStops(i).map(s=>{const it=stopIt(s);return it?` · ★ ${esc(stopText(it))}`:""}).join("")} · 🏆 ${esc(ladPrize(trace(i).end))}</span>`).join("")}
 function ladGeom(){const s=$("lsvg");const W=s.clientWidth,H=s.clientHeight,n=N();return{W,H,X:c=>W*(c+.5)/n,Y:r=>r<0?0:r>=ROWS?H:H*(r+.5)/ROWS}}
+const stopY=(Y,b)=>(Y(b)+Y(b+1))/2;
+function stopsSvg(){const {X,Y}=ladGeom();const owner={};for(const i of S.lad.done)for(const s of myStops(i))owner[s.b+":"+s.c]=i;
+  return(S.lad.stops||[]).map(s=>{const o=owner[s.b+":"+s.c],it=stopIt(s);return stopMark(s,o==null?null:o,it,X,Y)}).join("")}
+function stopMark(s,o,it,X,Y){const x=X(s.c),y=stopY(Y,s.b),open=o!=null,lab=open?stopIcon(it):"?";
+  return`<g class="stp${open?" open":""}" id="st-${s.b}-${s.c}"><circle cx="${x}" cy="${y}" r="17" fill="${open?col(o):"#ffc93c"}" stroke="#fff5ea" stroke-width="3"/><text x="${x}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" font-family="Black Han Sans,sans-serif" font-size="${lab.length>1?14:17}" fill="#14070a">${esc(lab)}</text></g>`}
 function ladDraw(extra=""){const s=$("lsvg");if(!s)return;const {W,H,X,Y}=ladGeom();if(!W)return;const n=N();let h=`<defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
   for(let c=0;c<n;c++)h+=`<line x1="${X(c)}" y1="0" x2="${X(c)}" y2="${H}" stroke="#fff5ea" stroke-opacity=".75" stroke-width="6" stroke-linecap="round"/>`;
   const shown=new Set();if(S.lad.hide){for(const i of S.lad.done){const p=trace(i).pts;for(let k=1;k<p.length;k++)if(p[k][1]===p[k-1][1])shown.add(p[k][1]+":"+Math.min(p[k][0],p[k-1][0]))}}
   for(const [r,c] of S.lad.rungs)if(!S.lad.hide||shown.has(r+":"+c))h+=`<line x1="${X(c)}" y1="${Y(r)}" x2="${X(c+1)}" y2="${Y(r)}" stroke="#fff5ea" stroke-opacity=".75" stroke-width="6" stroke-linecap="round"/>`;
   for(const i of S.lad.done)h+=`<path d="${ladPath(i)}" fill="none" stroke="${col(i)}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)"/>`;
-  s.innerHTML=h+extra}
+  s.innerHTML=h+extra.replace(/<circle id="lc"[^>]*\/>/,"")+stopsSvg()+(extra.match(/<circle id="lc"[^>]*\/>/)||[""])[0]}
 function ladPath(i){const {X,Y}=ladGeom();return trace(i).pts.map(([c,r],k)=>(k?"L":"M")+X(c).toFixed(1)+" "+Y(r).toFixed(1)).join("")}
+/* pause on a stop: big card on screen, points added automatically */
+function stopHit(i,s,auto){return new Promise(res=>{const it=stopIt(s);if(!it){res();return}
+  const el=$("st-"+s.b+"-"+s.c);if(el){const {X,Y}=ladGeom();el.outerHTML=stopMark(s,i,it,X,Y)}
+  if(it.pts)addPts(i,it.pts);
+  if(it.pts<0)SND.oops();else if(it.pts>0){SND.coin();SND.ding()}else{SND.pop();SND.ding()}
+  $("banK").innerHTML=`★ ${esc(pick(T.l_stop))} · ${esc(nm(i))}`;$("banT").innerHTML=(it.t[0]||it.t[1])?B(it.t):esc(stopText(it));$("banT").style.fontSize="clamp(38px,6vw,110px)";
+  $("banS").innerHTML=it.pts?`<span style="color:${it.pts>0?"var(--ok)":"var(--bad)"};font-family:var(--d);font-size:1.6em">${it.pts>0?"+":""}${it.pts} ${esc(pick(T.pts))}</span>`:"";
+  $("ban").hidden=false;const inner=$("ban").firstElementChild;inner.style.animation="none";inner.offsetWidth;inner.style.animation="";
+  if(it.pts>0)confetti(50);clearTimeout(banT);
+  const done=()=>{$("ban").hidden=true;$("ban").removeEventListener("click",done);clearTimeout(banT);res()};
+  $("ban").addEventListener("click",done);banT=setTimeout(done,auto?1500:(it.pts?2400:3600))})}
 function ladGo(i,auto){return new Promise(res=>{if(ladBusy||S.lad.done.includes(i)){res();return}ac();ladBusy=true;
   const tr=trace(i),{X,Y}=ladGeom(),pts=tr.pts.map(([c,r])=>[X(c),Y(r)]);
-  if(S.lad.hide){/* reveal rungs as we pass them */}
   ladDraw(`<path id="lp" d="${ladPath(i)}" fill="none" stroke="${col(i)}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"/><circle id="lc" r="14" fill="${col(i)}" stroke="#fff" stroke-width="4" filter="url(#gl)"/>`);
   const path=$("lp"),dot=$("lc"),L=path.getTotalLength();
   const segs=[];let acc=0;for(let k=1;k<pts.length;k++){const d=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);segs.push({s:acc,h:pts[k][1]===pts[k-1][1],r:tr.pts[k][1],c:Math.min(tr.pts[k][0],tr.pts[k-1][0])});acc+=d}
-  const dur=RM.matches?10:Math.min(5200,2600+L*1.2);const t0=performance.now();let si=-1;
-  const rungEls=[];
-  const step=now=>{if(!$("lp")){ladBusy=false;res();return}const p=Math.min(1,(now-t0)/dur),e=p<.5?2*p*p:1-(-2*p+2)**2/2,l=e*L;
-    path.setAttribute("stroke-dashoffset",String(1000*(1-e)));const pt=path.getPointAtLength(l);dot.setAttribute("cx",pt.x);dot.setAttribute("cy",pt.y);
+  /* distance along the path to each of this player's stops */
+  const stops=myStops(i).map(s=>{const y=stopY(Y,s.b);let a=0;for(let k=1;k<pts.length;k++){const [x0,y0]=pts[k-1],[,y1]=pts[k],d=Math.hypot(pts[k][0]-x0,y1-y0);if(pts[k][0]===x0&&y0<=y&&y<=y1)return{s,d:a+(y-y0)};a+=d}return{s,d:L}});
+  const dur=RM.matches?10:Math.min(5200,2600+L*1.2);const t0=performance.now();let si=-1,paused=0,ns=0;
+  const step=now=>{if(!$("lp")){ladBusy=false;res();return}const p=Math.min(1,(now-t0-paused)/dur),e=p<.5?2*p*p:1-(-2*p+2)**2/2;let l=e*L;
+    const hit=ns<stops.length&&l>=stops[ns].d;if(hit)l=stops[ns].d;
+    path.setAttribute("stroke-dashoffset",String(1000*(1-l/L)));const pt=path.getPointAtLength(l);dot.setAttribute("cx",pt.x);dot.setAttribute("cy",pt.y);
     let k=segs.findIndex((s,j)=>l>=s.s&&(j===segs.length-1||l<segs[j+1].s));if(k!==si){si=k;if(segs[k]?.h){SND.tick();if(S.lad.hide){const {X,Y}=ladGeom();const s=segs[k];const ln=document.createElementNS("http://www.w3.org/2000/svg","line");ln.setAttribute("x1",X(s.c));ln.setAttribute("x2",X(s.c+1));ln.setAttribute("y1",Y(s.r));ln.setAttribute("y2",Y(s.r));ln.setAttribute("stroke","#fff5ea");ln.setAttribute("stroke-opacity",".75");ln.setAttribute("stroke-width","6");ln.setAttribute("stroke-linecap","round");$("lsvg").insertBefore(ln,path)}}else SND.tock()}
+    if(hit){const so=stops[ns++],t1=performance.now();stopHit(i,so.s,auto).then(()=>{paused+=performance.now()-t1;if(view!=="ladder"||!$("lp")){ladBusy=false;res();return}ladAnim=requestAnimationFrame(step)});return}
     if(p<1){ladAnim=requestAnimationFrame(step);return}
     S.lad.done.push(i);save();ladBusy=false;ladTop();ladBot();ladDraw();
     const prize=ladPrize(tr.end);SND.ding();
-    if(!auto){banner(esc(nm(i)),prize,"",3600);say([`${nm(i)} wins ${prize}!`,`${nm(i)}, ${prize} 당첨!`])}else{confetti(60);SND.coin()}
+    if(!auto){banner(`${esc(nm(i))} · 🏆 ${esc(pick(T.l_grand))}`,prize,"",3800);say([`${nm(i)} wins the grand prize: ${prize}!`,`${nm(i)}, 최종 상품 ${prize} 당첨!`])}else{confetti(60);SND.coin()}
     setTimeout(res,auto?700:0)};
   ladAnim=requestAnimationFrame(step)})}
 
@@ -3164,7 +3208,7 @@ R.podium=()=>{const order=S.players.map((_,i)=>i).sort((a,b)=>S.scores[b]-S.scor
 
 /* ---------- setup ---------- */
 let stab="players";
-R.setup=()=>{const tabs=["players","prizes","trivia","words","more"];
+R.setup=()=>{const tabs=["players","prizes","lstops","trivia","words","more"];
   $("view").innerHTML=`<div class="v st"><nav class="stn" id="stn">${tabs.map(k=>`<button data-tab="${k}" aria-current="${stab===k}">${t("s_"+k)}</button>`).join("")}<button class="pri" data-go="home" style="margin-top:10px">${t("title")}</button></nav><div class="sp2" id="sp2"></div></div>`;
   $("stn").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;stab=b.dataset.tab;R.setup()};setupBody()};
 function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
@@ -3174,6 +3218,7 @@ function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
     <div class="two"><input type="text" id="q${i}e" data-q="${i}" data-f="q0" placeholder="${esc(tp("q_en"))}" value="${esc(q.q[0])}"><input type="text" id="q${i}k" data-q="${i}" data-f="q1" placeholder="${esc(tp("q_ko"))}" value="${esc(q.q[1])}"></div>
     ${[0,1,2,3].map(k=>`<div class="oo"><input type="radio" name="qa${i}" data-q="${i}" data-f="a" value="${k}" ${ci(q.a,0,3)===k?"checked":""} aria-label="${"ABCD"[k]}"><input type="text" id="q${i}o${k}e" data-q="${i}" data-f="o${k}0" placeholder="${"ABCD"[k]} · English" value="${esc(q.o[k]?.[0])}"><input type="text" class="ko" id="q${i}o${k}k" data-q="${i}" data-f="o${k}1" placeholder="${"ABCD"[k]} · 한국어" value="${esc(q.o[k]?.[1])}"></div>`).join("")}
     <div><button data-delq="${i}">${t("del")}</button></div></details>`).join("")}`;
+  if(stab==="lstops")h+=`<p class="note">${esc(tp("s_lsnote"))}</p><textarea id="lstx" style="min-height:50vh">${esc(S.lstops)}</textarea><div class="bar" style="justify-content:flex-start"><button id="lsamp">${t("s_lsamp")}</button></div>`;
   if(stab==="words")h+=`<p class="note">${esc(tp("s_wnote"))}</p><textarea id="wtx" style="min-height:55vh">${esc(S.words.map(w=>w[0]+" / "+w[1]).join("\n"))}</textarea>`;
   if(stab==="more")h+=`<p class="note">${esc(tp("s_mnote"))}</p><textarea id="mtx">${esc(S.mins.map(m=>m[0][0]+" / "+m[0][1]+" vs "+m[1][0]+" / "+m[1][1]).join("\n"))}</textarea>
     <h2 style="margin-top:14px">${t("s_bk")}</h2><p class="note">${esc(tp("s_bnote"))}</p><div class="bar" style="justify-content:flex-start"><button class="gold" id="bcopy">${t("s_copy")}</button></div><textarea id="btx" style="min-height:100px" placeholder="{ … }"></textarea><div class="bar" style="justify-content:flex-start"><button id="bload">${t("s_load")}</button><span class="sp"></span><button id="rsc">${t("s_rs")}</button><button id="rall">${t("s_all")}</button></div>`;
@@ -3182,6 +3227,7 @@ function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
     if(x.dataset.pn!=null){S.players[+x.dataset.pn].n=x.value;save();return}
     if(x.dataset.pz!=null){S.prizes[+x.dataset.pz]=x.value;save();return}
     if(x.dataset.q!=null){const q=S.qs[+x.dataset.q],f=x.dataset.f;if(f==="q0")q.q[0]=x.value;else if(f==="q1")q.q[1]=x.value;else if(f==="a")q.a=+x.value;else{const k=+f[1],l=+f[2];q.o[k]=q.o[k]||["",""];q.o[k][l]=x.value}save();if(f.startsWith("q"))x.closest("details").querySelector("summary span").textContent=pick(q.q)||"…";return}
+    if(x.id==="lstx"){S.lstops=x.value;save();return}
     if(x.id==="wtx"){S.words=x.value.split("\n").map(l=>l.split("/").map(s=>s.trim())).filter(a=>a[0]||a[1]).map(a=>[a[0]||"",a[1]||a[0]||""]);S.word=[];save();return}
     if(x.id==="mtx"){S.mins=x.value.split("\n").map(l=>l.split(/\s+vs\s+/i)).filter(a=>a.length===2).map(a=>a.map(s=>{const p=s.split("/").map(z=>z.trim());return[p[0]||"",p[1]||p[0]||""]}));save();return}};
   el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
@@ -3191,6 +3237,7 @@ function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
     if(b.dataset.delz!=null){S.prizes.splice(+b.dataset.delz,1);save();setupBody();return}
     if(b.id==="addz"){S.prizes.push("");save();setupBody();$("zz"+(S.prizes.length-1))?.focus();return}
     if(b.id==="addq"){S.qs.unshift({q:["",""],o:[["",""],["",""],["",""],["",""]],a:0,_open:1});S.qord=[];save();setupBody();$("q0e")?.focus();return}
+    if(b.id==="lsamp"){S.lstops=DSTOPS.join("\n");save();setupBody();return}
     if(b.id==="sampq"){S.qs=clone(DQS);S.qord=[];save();setupBody();return}
     if(b.dataset.delq!=null){S.qs.splice(+b.dataset.delq,1);S.qord=[];save();setupBody();return}
     if(b.id==="bcopy"){const out=clone(S);delete out.H;delete out.lad;const txt=JSON.stringify(out);$("btx").value=txt;navigator.clipboard?.writeText(txt).then(()=>toast(tp("s_copied")),()=>{$("btx").select()});return}
