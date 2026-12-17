@@ -2779,19 +2779,44 @@ const av=(i,cls="")=>`<span class="av ${cls}" style="--c:${col(i)}">${ini(nm(i))
 /* ---------- sound ---------- */
 let AC=null;
 function ac(){if(!S.sound)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}}
-function tone(f,d,type="sine",v=.2,at=0,slide=0){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t0=a.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+d);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.01);g.gain.exponentialRampToValueAtTime(.0008,t0+d);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+d+.02)}
-function noise(d,v=.15,at=0,hp=1200){const a=ac();if(!a)return;const b=a.createBuffer(1,a.sampleRate*d|0,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.type="highpass";f.frequency.value=hp;g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(a.destination);s.start(a.currentTime+at)}
+/* festive synth: dry signal plus a small-hall reverb */
+let MIX=null,NZ=null;
+function mix(){const a=ac();if(!a)return null;if(MIX&&MIX.a===a)return MIX;
+    const master=a.createGain();master.gain.value=.9;master.connect(a.destination);
+  const rev=a.createConvolver(),len=a.sampleRate*2.2|0,ir=a.createBuffer(2,len,a.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}rev.buffer=ir;
+  const wet=a.createGain();wet.gain.value=.3;rev.connect(wet);wet.connect(master);
+  NZ=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const z=NZ.getChannelData(0);for(let i=0;i<z.length;i++)z[i]=Math.random()*2-1;
+  return MIX={a,master,rev}}
+function send(node,rv){node.connect(MIX.master);if(rv){const g=MIX.a.createGain();g.gain.value=rv;node.connect(g);g.connect(MIX.rev)}}
+/* one note. env "pluck" decays at once; "sus" holds then fades (brass, pads) */
+function osc(f,d,{type="sine",v=.2,at=0,att=.005,slide=0,lp=0,lpEnd=0,det=0,rv=.5,env="pluck",vib=0}={}){const m=mix();if(!m)return;const a=m.a,t0=a.currentTime+at;
+  const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(det)o.detune.value=det;if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+d);
+  if(vib){const l=a.createOscillator(),lg=a.createGain();l.frequency.value=5.5;lg.gain.value=vib;l.connect(lg);lg.connect(o.frequency);l.start(t0);l.stop(t0+d+.05)}
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+att);if(env==="sus")g.gain.linearRampToValueAtTime(v*.75,t0+d*.7);g.gain.exponentialRampToValueAtTime(.0005,t0+d);
+  let n=o;if(lp){const fl=a.createBiquadFilter();fl.type="lowpass";fl.Q.value=1.5;fl.frequency.setValueAtTime(lp,t0);if(lpEnd)fl.frequency.exponentialRampToValueAtTime(lpEnd,t0+Math.min(d,.25));o.connect(fl);n=fl}
+  n.connect(g);send(g,rv);o.start(t0);o.stop(t0+d+.05)}
+function noise(d,{v=.15,at=0,type="highpass",f=1200,fEnd=0,q=.7,rv=.3}={}){const m=mix();if(!m)return;const a=m.a,t0=a.currentTime+at;
+  const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=NZ;fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f,t0);if(fEnd)fl.frequency.exponentialRampToValueAtTime(fEnd,t0+d);
+  g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0005,t0+d);s.connect(fl);fl.connect(g);send(g,rv);s.start(t0,Math.random()*1.5);s.stop(t0+d+.05)}
+const bell=(f,at=0,v=.12,d=1.3)=>[[1,1],[2.76,.4],[5.4,.2],[8.93,.1]].forEach(([p,k],i)=>osc(f*p,d/(1+i*.7),{v:v*k,at,att:.002,rv:.6}));
+const mar=(f,at=0,v=.18)=>{osc(f,.4,{v,at,att:.002,rv:.35});osc(f*4,.07,{v:v*.35,at,att:.001,rv:.2})};
+const brass=(f,d,at=0,v=.12,slide=0)=>[-9,9].forEach(det=>osc(f,d,{type:"sawtooth",v:v/2,at,att:.035,det,lp:f*1.3,lpEnd:f*6,slide,env:"sus",rv:.45,vib:d>.6?f*.012:0}));
+const kick=(at=0)=>osc(160,.45,{v:.55,at,slide:42,rv:.05});
+const crash=(at=0,v=.16)=>{noise(1.8,{v,at,f:5200,rv:.6});noise(.25,{v:v*.8,at,type:"bandpass",f:3000,q:.6,rv:.3})};
+const PENT=[1046.5,1174.7,1318.5,1568,1760,2093,2349.3];
 const SND={
-tick:()=>tone(1800,.04,"square",.06),
-tock:()=>tone(900,.06,"triangle",.12),
-pop:()=>{tone(500,.12,"sine",.2,0,1100)},
-ding:()=>{tone(1318,.5,"sine",.22);tone(1760,.7,"sine",.16,.12)},
-buzz:()=>{tone(130,.7,"sawtooth",.2);tone(138,.7,"square",.08)},
-whoosh:()=>noise(.5,.18,0,600),
-coin:()=>{tone(988,.08,"square",.1);tone(1319,.3,"square",.1,.08)},
-fan:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.35,"triangle",.18,i*.12));tone(1047,1.1,"triangle",.2,.5);tone(1319,1.1,"sine",.12,.5);noise(.8,.08,.5,4000)},
-drum:(d=1.6)=>{for(let i=0;i<d*22;i++)noise(.05,.05+.12*i/(d*22),i/22,200);setTimeout(()=>{noise(.5,.3,0,80);tone(70,.5,"sine",.4)},d*1000)},
-up:()=>[392,523,659].forEach((f,i)=>tone(f,.18,"square",.07,i*.07)),
+tick:()=>{const f=PENT[Math.random()*PENT.length|0];osc(f,.12,{type:"triangle",v:.15,att:.001,rv:.25});osc(f*2,.04,{v:.04,att:.001,rv:0})},
+tock:()=>{osc(880,.06,{type:"square",v:.04,att:.001,lp:2200,rv:.15});osc(587,.14,{v:.2,att:.001,rv:.15})},
+pop:()=>{osc(330,.18,{v:.22,slide:1300,rv:.35});bell(2093,.1,.04,.5)},
+ding:()=>{[1046.5,1318.5,1568,2093].forEach((f,i)=>bell(f,i*.075,.12,1.5));osc(523.3,.9,{type:"triangle",v:.08,at:.22,rv:.5})},
+buzz:()=>{[392,370,349].forEach((f,i)=>brass(f,.34,i*.36,.24));brass(330,1.1,1.08,.24,247)},
+whoosh:()=>{noise(.5,{v:.75,type:"bandpass",f:250,fEnd:5000,q:1.3,rv:.35});bell(2637,.38,.035,.6)},
+coin:()=>{osc(988,.1,{type:"square",v:.09,att:.001,lp:3500,rv:.3});osc(1319,.45,{type:"square",v:.09,at:.08,att:.001,lp:3500,rv:.45});bell(2637,.09,.05,.9)},
+fan:()=>{[0,.13,.26].forEach(at=>brass(392,.11,at,.14));[261.6,523.3,659.3,784].forEach(f=>brass(f,1.5,.4,.1));kick(.4);crash(.4);
+  [1568,1760,2093,2349.3,2637,3136,3520].forEach((f,i)=>bell(f,.5+i*.055,.05,1.1))},
+drum:(d=1.6)=>{const n=Math.floor(d*30);for(let i=0;i<n;i++)noise(.07,{v:.03+.17*(i/n)**1.6,at:i/30,type:"bandpass",f:1900,q:.9,rv:.12});kick(d);crash(d,.2)},
+up:()=>[523.3,659.3,784,1046.5].forEach((f,i)=>mar(f,i*.065,.16)),
 };
 
 /* ---------- announcer (optional TTS) ---------- */
