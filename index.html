@@ -2821,7 +2821,13 @@ const av=(i,cls="")=>`<span class="av ${cls}" style="--c:${col(i)}">${ini(nm(i))
 
 /* ---------- sound ---------- */
 let AC=null;
-function ac(){if(!S.sound)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}}
+/* Keep the audio session open between sounds. On iPhone/iPad, when page audio stops the
+   system can end the AirPlay session, which also drops screen mirroring to an Apple TV.
+   A silent source that never stops keeps the session alive for as long as the page is open. */
+let keepAlive=null;
+function ac(){if(!S.sound)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended"||AC.state==="interrupted")AC.resume();
+  if(!keepAlive){try{const k=AC.createConstantSource?AC.createConstantSource():null;if(k){k.offset.value=0;k.connect(AC.destination);k.start();keepAlive=k}else{const o=AC.createOscillator(),g=AC.createGain();g.gain.value=0;o.connect(g);g.connect(AC.destination);o.start();keepAlive=o}}catch(e){keepAlive=true}}
+  return AC}catch(e){return null}}
 /* festive synth: dry signal plus a small-hall reverb */
 let MIX=null,NZ=null;
 function mix(){const a=ac();if(!a)return null;if(MIX&&MIX.a===a)return MIX;
