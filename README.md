@@ -18,6 +18,20 @@ Phones join by scanning the QR code (or typing the room code) and entering a nam
 
 No sign-in needed on the phones. Players, prizes and questions can be changed under **Settings (설정)**.
 
+## Mind games · 두뇌 게임
+
+Five quick games, all played with one or two big buttons on the phone. Each phone shows the rule. A step plays by itself once every connected phone has answered, and nobody ever loses points.
+
+| Game | How it works | Points |
+|---|---|---|
+| **Go or Stop (고! 스톱!)** | Flower cards are flipped one by one. Stop to keep your points, or go on and risk the storm card. | 1 per flower, up to 8 |
+| **Yut race (윷놀이)** | Throw the sticks and race around the board. Land on someone to send them back. A yut, a mo or a catch throws again. | 5 for the first one home |
+| **Glass bridge (유리 다리)** | Left or right? One side breaks, five times in a row. | 1 per safe step |
+| **Odd or even (홀짝)** | One player hides 1 to 10 marbles and the others guess. The hider changes every round. | 1 per right guess; the hider gets 1 per wrong guess |
+| **Minority wins (소수가 이긴다)** | Pick the side fewer people will pick. | 2 for the smaller side, 1 each for an even split |
+
+If someone's phone has dropped out, the host's button at the bottom right moves the game along.
+
 ## Humbug and the theme song · 심통이와 주제가
 
 **Humbug (심통이)** is a grumpy peppermint-striped beetle who pops up to gloat when someone loses a point, picks a wrong answer or runs out of time. He also makes surprise visits every minute or so, with his own voice and noises. Tap him to shoo him away.
