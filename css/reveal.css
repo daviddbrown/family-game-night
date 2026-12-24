@@ -1,0 +1,587 @@
+/* the opening show, on the TV */
+body.rvon {
+  overflow: hidden;
+}
+body.rvon #fx {
+  z-index: 60;
+}
+body.rvon .v,
+.v:has(.rvp) {
+  animation: none;
+}
+#rv {
+  position: fixed;
+  inset: 0;
+  z-index: 46;
+  overflow: hidden;
+  background: #070305;
+  text-align: center;
+  font-family: var(--d);
+}
+#rv [hidden] {
+  display: none;
+}
+#rv > * {
+  position: absolute;
+}
+#rv .spot {
+  inset: 0;
+  background: radial-gradient(48vh 60vh at 50% 58%, rgba(255, 214, 140, 0.34), transparent 72%);
+}
+#rv.lobby .spot {
+  transform: translateX(-16%);
+}
+#rv .rays {
+  left: 50%;
+  top: 50%;
+  width: 220vmax;
+  height: 220vmax;
+  margin: -110vmax;
+  background:
+    radial-gradient(circle, rgba(255, 190, 80, 0.4), transparent 45%),
+    repeating-conic-gradient(#b3142b 0 10deg, #8d0c20 10deg 20deg);
+  opacity: 0;
+  transition: opacity 0.5s;
+  animation: spin 30s linear infinite;
+}
+#rv.bright .rays {
+  opacity: 1;
+}
+#rv.off .spot {
+  display: none;
+}
+#rvT {
+  left: 4%;
+  right: 4%;
+  top: 14%;
+  margin: 0;
+  font-size: min(12vw, 21vh);
+  line-height: 1.05;
+  color: #fff;
+  text-shadow:
+    0 0.05em 0 #7d0f20,
+    0 0 0.4em rgba(255, 201, 60, 0.6);
+  visibility: hidden;
+}
+#rvT small {
+  display: block;
+  font-size: 0.45em;
+  color: var(--gold);
+  font-weight: inherit;
+}
+#rvT span {
+  display: inline-block;
+  white-space: nowrap;
+}
+#rvT i {
+  display: inline-block;
+  font-style: normal;
+}
+#rv.open #rvT {
+  visibility: visible;
+}
+#rv.cards #rvT {
+  visibility: hidden;
+}
+#rvGifts {
+  left: 3%;
+  right: 3%;
+  bottom: 5%;
+  display: flex;
+  justify-content: center;
+  gap: 2vw;
+  visibility: hidden;
+}
+#rv.open #rvGifts {
+  visibility: visible;
+}
+#rv.off:not(.hunt) #rvGifts,
+#rv.cards #rvGifts,
+#rv.end #rvGifts {
+  visibility: hidden;
+}
+#rvGifts > div {
+  flex: 0 1 19vh;
+}
+#rvGifts .g,
+#rvGifts svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+#rvGifts b {
+  display: block;
+  font-size: clamp(16px, 3.2vh, 40px);
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#rv.hunt .gone {
+  outline: 3px dashed rgba(255, 255, 255, 0.25);
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+#rvGifts .here {
+  outline: 5px solid var(--c);
+  animation: rvshake 0.25s linear infinite;
+}
+#rvBox {
+  left: 50%;
+  bottom: 20%;
+  width: min(48vh, 40vw);
+  margin-left: calc(min(48vh, 40vw) / -2);
+}
+#rv.lobby #rvBox {
+  left: 34%;
+}
+#rvBox > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3vh 4vh #000);
+}
+#rvBox .lid {
+  transform-origin: 90% 40%;
+  animation: rvlid 4.2s ease-in-out infinite;
+}
+#rvBox .eyes {
+  position: absolute;
+  left: 34%;
+  top: 27%;
+  width: 32%;
+  height: 16%;
+}
+.rvp .eyes,
+#rvBox .eyes {
+  background:
+    radial-gradient(circle at 25% 50%, #23143a 0 12%, #ffe76b 13% 24%, transparent 25%),
+    radial-gradient(circle at 75% 50%, #23143a 0 12%, #ffe76b 13% 24%, transparent 25%);
+}
+#rv.open #rvBox {
+  animation: rvburst 0.6s ease-out both;
+  visibility: hidden;
+}
+#rvTags {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  top: 56%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1vh;
+}
+#rvTags span {
+  background: #fff1dc;
+  color: #2a1016;
+  border-left: 1.4vh solid var(--c);
+  border-radius: 1vh;
+  padding: 0.3vh 1.6vh;
+  font-size: 3.4vh;
+  transform: rotate(var(--r));
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+#rvTags .ok {
+  background: var(--gold);
+  box-shadow: 0 0 3vh var(--gold);
+}
+#rvTags .new {
+  animation: drop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+#rvJoin {
+  right: 5%;
+  top: 50%;
+  width: min(30vw, 400px);
+  transform: translateY(-50%);
+  font-family: "Noto Sans KR", sans-serif;
+}
+#rvJoin h2 {
+  font-size: clamp(22px, 2.4vw, 42px);
+  margin: 0 0 2vh;
+  color: var(--gold);
+}
+#rvJoin h3,
+#rvJoin ol,
+#rvJoin .url,
+#rvJoin p {
+  display: none;
+}
+#rvCap {
+  left: 3%;
+  right: 3%;
+  top: 9%;
+  font-size: min(5vw, 9vh);
+  line-height: 1.15;
+  color: #fff;
+  pointer-events: none;
+}
+#rvCap b {
+  font-weight: 400;
+  display: block;
+  animation: pop 0.4s both;
+}
+#rvCap.alert {
+  color: var(--gold);
+}
+#rvCap.count {
+  font-size: 34vh;
+  top: 2%;
+  color: var(--gold);
+}
+#rv.lobby #rvCap {
+  right: 34%;
+}
+#rvBug {
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+#rvBug button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  position: relative;
+}
+#rvBug .b {
+  display: block;
+  animation: rvhop 0.4s ease-in-out infinite alternate;
+}
+#rvBug svg {
+  display: block;
+  width: 100%;
+}
+#rvBug .sack {
+  position: absolute;
+  right: -30%;
+  top: 22%;
+  width: 52%;
+}
+#rv.end .sack {
+  display: none;
+}
+#rvBug .say {
+  position: absolute;
+  bottom: 102%;
+  left: 50%;
+  width: max-content;
+  max-width: min(80vw, 90vh);
+  transform: translateX(-50%);
+  background: #fffaf0;
+  color: #2a1016;
+  border-radius: 3vh;
+  padding: 1.4vh 3vh;
+  font-size: min(3.6vw, 5.4vh);
+  line-height: 1.15;
+}
+#rv.end .say {
+  left: 0;
+  max-width: 44vw;
+  transform: none;
+}
+#rvBug .say:empty {
+  display: none;
+}
+#rvCrack {
+  inset: 0;
+}
+#rvCrack svg {
+  width: 100%;
+  height: 100%;
+}
+#rvCrack path {
+  fill: none;
+  stroke: rgba(210, 230, 255, 0.5);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+#rvBeams {
+  inset: 0;
+  pointer-events: none;
+}
+#rvBeams i {
+  position: absolute;
+  bottom: -4vh;
+  width: 26vh;
+  transform-origin: 50% 100%;
+  clip-path: polygon(46% 100%, 54% 100%, 100% 0, 0 0);
+  background: linear-gradient(to top, #fff, var(--c) 25%, transparent);
+  opacity: 0.05;
+  transition: opacity 0.25s;
+}
+#rvBeams .on {
+  opacity: 0.8;
+}
+#rvMeter {
+  left: 15%;
+  right: 15%;
+  bottom: 5%;
+  height: 4vh;
+  border: 4px solid #fff;
+  border-radius: 99px;
+  overflow: hidden;
+  background: #000;
+  z-index: 4;
+}
+#rvMeter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+}
+#rvCard {
+  inset: 0;
+  z-index: 4;
+}
+#rvCard > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 70%, #000), #0a0406 85%);
+}
+#rvCard .n {
+  font-size: min(15vw, 34vh);
+  line-height: 1.1;
+  max-width: 96vw;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0.04em 0 #000;
+  animation: rvslam 0.4s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+#rvCard .r {
+  font-size: min(6vw, 11vh);
+  line-height: 1.15;
+  color: var(--gold);
+  animation: pop 0.35s 0.25s both;
+}
+#rvCard .s {
+  font-family: "Noto Sans KR", sans-serif;
+  font-weight: 700;
+  font-size: min(2.6vw, 4.6vh);
+}
+#rvFlash {
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+#rv > #rvGo {
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+#rv.lobby > #rvGo {
+  left: 34%;
+}
+#rv.end > #rvGo {
+  bottom: 14%;
+  font-size: min(5vw, 9vh);
+}
+#rv > .ctl {
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 7;
+  font:
+    14px "Noto Sans KR",
+    sans-serif;
+  color: var(--mute);
+}
+#rv:not(.lobby) > .ctl {
+  opacity: 0.15;
+}
+#rv:not(.lobby) > .ctl span {
+  display: none;
+}
+/* the opening show, on a phone */
+.rvp {
+  position: fixed;
+  inset: 0;
+  z-index: 46;
+  overflow: hidden;
+  background: #050203;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  font-family: var(--d);
+  font-size: 28px;
+  color: #fff;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.rvp p {
+  margin: 0;
+}
+.rvp .t {
+  font-size: clamp(44px, 15vw, 84px);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.rvp.dark p,
+.rvp.dim p {
+  opacity: 0.6;
+}
+.rvp .eyes {
+  width: 130px;
+  height: 65px;
+  animation: blink 3.4s infinite;
+}
+.rvp.here {
+  background: radial-gradient(circle, var(--c), #1a0610 90%);
+  animation: rvshake 0.3s linear 4;
+}
+.rvp.here .t {
+  position: absolute;
+  top: 5%;
+}
+.rvp .bug {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(56vw, 34vh);
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  transition:
+    left 0.18s,
+    top 0.18s;
+}
+.rvp .bug span {
+  display: block;
+  animation: rvhop 0.22s ease-in-out infinite alternate;
+}
+.rvp .bug svg,
+.rvp .gift svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.rvp .gift {
+  width: min(60vw, 40vh);
+}
+.rvp.here .gift,
+.rvp .won {
+  display: none;
+}
+.rvp.got .bug,
+.rvp.got .t {
+  display: none;
+}
+.rvp.got .gift {
+  display: block;
+  animation: rvup 1.1s 0.15s ease-in both;
+}
+.rvp.got .won {
+  display: block;
+  font-size: 44px;
+  animation: pop 0.4s 0.9s both;
+}
+.rvp.hold .lamp {
+  width: min(76vw, 46vh);
+  height: min(76vw, 46vh);
+  border-radius: 50%;
+  border: 8px solid var(--c);
+  background: color-mix(in srgb, var(--c) 30%, #000);
+  color: #fff;
+  font: 60px var(--d);
+  touch-action: none;
+}
+.rvp.hold.on {
+  background: var(--c);
+}
+.rvp.hold.on .lamp {
+  background: #fff;
+  color: #14070a;
+  box-shadow: 0 0 25vmin #fff;
+}
+.rvp.boom {
+  background: var(--c);
+}
+.rvp.boom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  animation: rvfade 1.6s ease-out;
+}
+.rvp.card {
+  background: radial-gradient(circle, var(--c), #14070a);
+  animation: pop 0.35s both;
+}
+@keyframes rvfade {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes rvshake {
+  25% {
+    transform: translate(-5px, 3px) rotate(-1.5deg);
+  }
+  75% {
+    transform: translate(5px, -3px) rotate(1.5deg);
+  }
+}
+@keyframes rvhop {
+  to {
+    transform: translateY(-7%) rotate(4deg);
+  }
+}
+@keyframes rvlid {
+  0%,
+  78%,
+  100% {
+    transform: none;
+  }
+  84%,
+  92% {
+    transform: rotate(9deg) translateY(-9px);
+  }
+}
+@keyframes rvburst {
+  from {
+    visibility: visible;
+    transform: scale(1);
+  }
+  to {
+    visibility: visible;
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+@keyframes rvslam {
+  from {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+@keyframes rvup {
+  to {
+    transform: translateY(-120vh) rotate(200deg);
+  }
+}
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: none;
+  }
+  96% {
+    transform: scaleY(0.05);
+  }
+}

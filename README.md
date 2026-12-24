@@ -8,6 +8,16 @@ Open the page on the laptop and put it on the TV. The laptop is the host: it pic
 
 Phones join by scanning the QR code (or typing the room code) and entering a name. The **Join with phones (폰으로 참여하기)** button in the top bar opens the code and shows how many phones are connected out of the people in the game, like 2/4. If a player's phone dies on their turn, the host can press **Auto-play this turn (이번 차례 자동 진행)**, which plays that turn without the host choosing.
 
+## The big opening · 오프닝 쇼
+
+A two-minute show for the first time the family sees the game. Press **🎁 The big opening (오프닝 쇼)** on the home screen, or open the page with `#reveal` at the end of the address so the home screen is never seen.
+
+1. A wrapped present waits on the TV. Everyone scans the code, types their name, turns their sound up and presses **I'm ready (준비 완료!)**.
+2. Press **Open the present (선물 열기)**. The Grinch steals the game, breaks out of the TV and hides in the phones. Each person taps him three times to get their present back.
+3. Everyone holds the button on their phone to light him up together. Then each player gets a title card, and **Let's play (시작하자!)** opens the new game screen with everyone already joined.
+
+**Space** (or the right arrow) moves the show along if anything gets stuck. Players without a phone catch him on the TV: click him or press Space. The title cards are in `RV_ROLES` in `js/screens/reveal.js`.
+
 ## How a game goes
 
 1. Press **New game (새 게임)** at the top of the home screen.

@@ -123,7 +123,7 @@ const hvPlan = (a = 45, b = 100) => {
 /* he stays away while someone is typing, a pop-up is open, or a timer, spin or reveal is running */
 const hvBusy = () =>
   document.hidden ||
-  ["setup", "play"].includes(view) ||
+  ["setup", "play", "reveal"].includes(view) ||
   !$("mod").hidden ||
   !$("ban").hidden ||
   $("splash") ||
