@@ -3,6 +3,13 @@ let giftNow = null;
 
 let giftClose = () => {};
 
+/* long wording gets smaller type; a Korean letter is about twice as wide as an English one */
+function giftSize(title) {
+  const w = (x) => [...(x || "")].reduce((n, c) => n + (/[가-힣]/.test(c) ? 1.8 : 1), 0);
+  const n = S.lang === "both" ? Math.max(w(title[0]), w(title[1])) : w(pick(title));
+  return n > 48 ? " xlong" : n > 20 ? " long" : "";
+}
+
 function giftPop({ i, kick, title, pts, icon = "🎁", btn, tone = 0, sub = "", hum = null }) {
   return new Promise((res) => {
     giftNow = { i, title, btn };
@@ -19,8 +26,8 @@ function giftPop({ i, kick, title, pts, icon = "🎁", btn, tone = 0, sub = "", 
         ? `<b>${esc(title[0])}</b><b class="ko">${esc(title[1])}</b>`
         : `<b>${esc(pick(title))}</b>`;
     g.innerHTML = `<div class="gcard" id="gcard"><div class="gk">${esc(P(kick))}</div><div class="gvis">${av(i)}<div class="gbox"><span>${icon}</span></div></div>
-    <div class="grev"><div class="gwho">${esc(P(T.g_land.map((x) => x.replace("{n}", nm(i)))))}</div><div class="gtt">${tt}</div>${pts ? `<div class="gpts ${pts > 0 ? "up" : "dn"}">${pts > 0 ? "+" : "−"}${Math.abs(pts)} ${esc(P(T.pts))}</div>` : ""}${sub ? `<div class="gsub">${sub}</div>` : ""}</div>
-    <button class="pri big xl" id="gnext">▶ ${t(btn)}</button></div>`;
+    <div class="grev"><div class="gwho">${esc(P(T.g_land.map((x) => x.replace("{n}", nm(i)))))}</div><div class="gtt${giftSize(title)}">${tt}</div>${pts ? `<div class="gpts ${pts > 0 ? "up" : "dn"}">${pts > 0 ? "+" : "−"}${Math.abs(pts)} ${esc(P(T.pts))}</div>` : ""}${sub ? `<div class="gsub">${sub}</div>` : ""}</div>
+    <button class="pri big" id="gnext">▶ ${t(btn)}</button></div>`;
     g.hidden = false;
     ac();
     SND.drum(0.75);
