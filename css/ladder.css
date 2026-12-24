@@ -38,6 +38,10 @@
 .lp.done {
   opacity: 0.45;
 }
+/* room for the holiday hats under the turn card */
+#ltop {
+  padding-top: 14px;
+}
 .lfig {
   position: relative;
   flex: 1;
@@ -408,6 +412,14 @@
   margin: 0 auto;
   width: min(1400px, 100%);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+/* the ladder is taller than the screen while playing, so the turn card stays in view */
+@media (min-width: 801px) and (min-height: 600px) {
+  .stepc.stick {
+    position: sticky;
+    top: 8px;
+    z-index: 6;
+  }
 }
 .stepc .pill {
   flex: none;

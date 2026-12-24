@@ -10,6 +10,8 @@ function ladBoard() {
   const nmT = (k, p) => T[k].map((x) => x.replace("{n}", nm(p)));
   const H = (pair, sub) =>
     `<h2>${esc(main(pair))}${S.lang === "both" ? `<small>${esc(pair[0])}</small>` : ""}</h2>${sub ? `<p>${esc(P(sub))}</p>` : ""}`;
+  /* picking lanes and rungs needs the whole board in view; it stretches out once the run starts */
+  const run = tu.k !== "lane" && tu.k !== "add";
   let card = "";
   const kick = `<div class="kick">${esc(P(splitBi(L.name)))}</div>`;
   if (tu.k === "lane")
@@ -22,8 +24,8 @@ function ladBoard() {
     card = `<span class="pill">⇄</span><div class="tx">${kick}${H(nmT("ls_swap", tu.p), T.ls_swapsub)}${pst(tu.p)}</div><div class="bar"><button id="lturn">⏭ ${t("auto_b")}</button></div>`;
   else
     card = `<span class="pill">🏁</span><div class="tx">${kick}${H(T.ls_end, isPk() && L.pz.length ? T.ls_endpk : T.ls_endsub)}</div><div class="bar">${isPk() && L.pz.length ? `<button class="gold big" id="lpk">👑 ${t("l_pickgo")}</button>` : ""}<button class="${isPk() && L.pz.length ? "" : "pri big"}" id="lnew2">${t("l_again")}</button></div>`;
-  $("view").innerHTML = `<div class="v board"><div class="stepc">${card}</div>
-  <div class="lgrid" id="ltop" inert style="--n:${n}"></div><div class="lfig" id="lfig" style="min-height:min(${240 + L.ns * 22}px,max(290px,35vh))"><span class="bow l">🎀</span><span class="bow r">🎀</span><svg id="lsvg"></svg></div>
+  $("view").innerHTML = `<div class="v board"><div class="stepc${run ? " stick" : ""}">${card}</div>
+  <div class="lgrid" id="ltop" inert style="--n:${n}"></div><div class="lfig" id="lfig" style="min-height:${run ? `max(${LROWS() * 84}px,150vh)` : `min(${240 + L.ns * 22}px,max(290px,35vh))`}"><span class="bow l">🎀</span><span class="bow r">🎀</span><svg id="lsvg"></svg></div>
   <div class="grand">${isPk() ? "👑 " + esc(P(["Bottom bonus", "도착 보너스"])) : "🏆 " + esc(tp("l_grand"))}</div><div class="lgrid" id="lbot" style="--n:${n}"></div>
   <div class="lres" id="lres"></div>
   <div class="bar"><button id="lnew">${t("l_again")}</button><button id="lpick">${t("l_other")}</button></div></div>`;
@@ -102,7 +104,26 @@ function ladBoard() {
   ladRO.disconnect();
   ladRO.observe($("lfig"));
   pushPresence();
+  if (run)
+    scrollTo({
+      top: ladScrollY(tu.k === "end" ? $("lfig").clientHeight : ladAt(tu.p)),
+      behavior: RM.matches ? "auto" : "smooth",
+    });
 }
+
+/* how far down the ladder a player is */
+const ladAt = (i) => {
+  const p = S.lad.prog[i] || 0,
+    D = ladDist(i);
+  return p ? ptAt(D.pts, D.stops[p - 1].d)[1] : 0;
+};
+/* the page scroll that puts a point on the ladder a little below the middle of the screen */
+const ladScrollY = (y) => {
+  if (y <= 0) return 0;
+  const max = document.documentElement.scrollHeight - innerHeight,
+    top = $("lsvg").getBoundingClientRect().top + scrollY + y - innerHeight * 0.58;
+  return Math.max(0, Math.min(max, top));
+};
 
 const ladRO = new ResizeObserver(() => {
   if (!ladBusy && $("lsvg")) ladDraw();
@@ -241,8 +262,7 @@ function ladDraw(extra = "", skip = -1) {
         y = Y(r);
       h += `<g class="cand" data-add="${r}:${c}"><line x1="${X(c)}" y1="${y}" x2="${X(c + 1)}" y2="${y}" stroke="${FEST() ? "#f2c14e" : "#ffc93c"}" stroke-width="7" stroke-dasharray="10 9" stroke-linecap="round"/><line x1="${X(c)}" y1="${y}" x2="${X(c + 1)}" y2="${y}" stroke="transparent" stroke-width="34"/><circle cx="${mx}" cy="${y}" r="17" fill="#f2c14e" stroke="#fff" stroke-width="3"/><text x="${mx}" y="${y + 1}" text-anchor="middle" dominant-baseline="middle" font-family="Black Han Sans,sans-serif" font-size="24" fill="#14070a">${ci_ + 1}</text></g>`;
     }
-  for (const i of S.lad.done)
-    h += `<path d="${ladPath(i)}" fill="none" stroke="${col(i)}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)"/>`;
+  for (const i of S.lad.done) h += trailSvg(i);
   let toks = "";
   for (const i of S.lad.sord || []) {
     const p = S.lad.prog?.[i] || 0;
@@ -250,7 +270,7 @@ function ladDraw(extra = "", skip = -1) {
     const D = ladDist(i),
       d = D.stops[p - 1]?.d;
     if (d == null) continue;
-    h += `<path d="${ladPath(i)}" fill="none" stroke="${col(i)}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)" stroke-dasharray="${d.toFixed(1)} ${(D.L + 60).toFixed(0)}"/>`;
+    h += trailSvg(i, `${d.toFixed(1)} ${(D.L + 60).toFixed(0)}`);
     const [x, y] = ptAt(D.pts, d);
     toks += tokSvg(i, x, y);
   }
@@ -301,6 +321,12 @@ function ptAt(pts, d) {
 
 const tokSvg = (i, x, y) =>
   `<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="19" fill="${col(i)}" stroke="#fff" stroke-width="4" filter="url(#gl)"/><text x="${x.toFixed(1)}" y="${(y + 1).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-family="Black Han Sans,sans-serif" font-size="18" fill="#14070a">${esc(ini(nm(i)))}</text></g>`;
+
+/* a player's colored trail. The glow is a wide faint line, not a blur: a blur this tall is slow to redraw every frame */
+const trailSvg = (i, dash = "", id = "") => {
+  const d = ladPath(i);
+  return `<g${id ? ` id="${id}"` : ""} fill="none" stroke="${col(i)}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}><path d="${d}" stroke-width="20" stroke-opacity=".28"/><path d="${d}" stroke-width="9"/></g>`;
+};
 
 function ladPath(i) {
   const { X, Y } = ladGeom();
@@ -410,16 +436,18 @@ function ladGo(i) {
       d0 = p ? D.stops[p - 1].d : 0,
       fin = p >= D.stops.length,
       d1 = fin ? D.L : D.stops[p].d,
-      tr = trace(i);
+      tr = trace(i),
+      [x0, y0] = ptAt(D.pts, d0);
     ladDraw(
-      `<path id="lp" d="${ladPath(i)}" fill="none" stroke="${col(i)}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)" stroke-dasharray="${d0} ${D.L + 60}"/><circle id="lc" r="16" fill="${col(i)}" stroke="#fff" stroke-width="4" filter="url(#gl)"/>`,
+      `${trailSvg(i, `${d0} ${D.L + 60}`, "lp")}<circle id="lc" cx="${x0}" cy="${y0}" r="16" fill="${col(i)}" stroke="#fff" stroke-width="4" filter="url(#gl)"/>`,
       i,
     );
     const path = $("lp"),
       dot = $("lc");
-    const dur = RM.matches ? 10 : Math.min(4200, 900 + (d1 - d0) * 2.4);
+    const dur = RM.matches ? 10 : Math.min(8000, 1600 + (d1 - d0) * 3);
     const t0 = performance.now();
-    let si = -1;
+    let si = -1,
+      sy = scrollY;
     const step = (now) => {
       if (!$("lp")) {
         ladBusy = false;
@@ -433,6 +461,10 @@ function ladGo(i) {
       const [x, y] = ptAt(D.pts, l);
       dot.setAttribute("cx", x);
       dot.setAttribute("cy", y);
+      /* the screen glides down with the player */
+      if (RM.matches) sy = ladScrollY(y);
+      else if (q < 1) sy += (ladScrollY(y) - sy) * 0.09;
+      scrollTo(0, sy);
       const k = D.seg.findIndex((s, j) => l >= s.s && (j === D.seg.length - 1 || l < D.seg[j + 1].s));
       if (k !== si) {
         si = k;
