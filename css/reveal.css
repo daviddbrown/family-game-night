@@ -334,10 +334,11 @@ body.rvon .v,
   pointer-events: none;
   z-index: 6;
 }
+/* centred with translate, not transform: scale would stretch a transform's offset and push the button sideways */
 #rv > #rvGo {
   left: 50%;
   bottom: 5%;
-  transform: translateX(-50%);
+  translate: -50%;
   z-index: 5;
 }
 #rv.end > #rvGo {
@@ -405,7 +406,7 @@ body.rvon .v,
 #rv.title #rvGo {
   bottom: auto;
   top: 52%;
-  transform: translate(-50%, -50%);
+  translate: -50% -50%;
   font-size: min(4vw, 6.4vh) !important;
   padding: 0.32em 1.2em !important;
   white-space: nowrap;
@@ -764,7 +765,6 @@ body.rvon .v,
 #rv.join > #rvGo {
   bottom: 3vh;
   top: auto;
-  transform: translateX(-50%);
   font-size: min(3.4vw, 5vh) !important;
   padding: 0.25em 1.6em !important;
   animation: none;
