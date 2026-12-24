@@ -14,6 +14,6 @@ For Mind games, phones join by scanning the QR code. No sign-in needed. Players,
 
 ## Humbug and the theme song · 심통이와 주제가
 
-**Humbug (심통이)** is a grumpy peppermint-striped beetle who pops up to gloat when someone loses a point, picks a wrong answer or runs out of time. Tap him on the home screen to annoy him.
+**Humbug (심통이)** is a grumpy peppermint-striped beetle who pops up to gloat when someone loses a point, picks a wrong answer or runs out of time. He also makes surprise visits every minute or so, with his own voice and noises. Tap him to shoo him away.
 
 The theme song starts with a new game and fades out when you open a game (there is a Music on/off button). You can also play it any time from the home screen (🎵), and its big finish plays for the champion. All the music and sounds are original and made in the browser, so there are no audio files.

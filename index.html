@@ -369,9 +369,10 @@ body{font-size:18px}
 .gc small.al{font-size:.6em}
 .sech{font-size:clamp(26px,2.4vw,40px);margin:clamp(14px,2.4vh,28px) 0 clamp(8px,1.4vh,16px);display:flex;align-items:baseline;gap:12px}
 .sech small{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:.5em;opacity:.7}
-.hero.sm{padding:4px 0 clamp(10px,2vh,20px)}
+.hero.sm{padding:clamp(10px,2.4vh,28px) 0 clamp(18px,3.6vh,42px)}
 .hero.sm h1{font-size:clamp(32px,3.6vw,60px)}
-.hero.sm .marq{padding:clamp(10px,1.6vh,18px) clamp(22px,3vw,48px)}
+.hero.sm .marq{padding:clamp(24px,3.8vh,44px) clamp(40px,5.5vw,92px)}
+.hero.sm h1{line-height:1.1}
 .hero.sm p{font-size:clamp(16px,1.5vw,24px)}
 .gobar{position:sticky;bottom:0;padding:14px 0 10px;background:linear-gradient(transparent,var(--bg) 35%);z-index:3}
 .startbtn{display:flex;align-items:center;gap:clamp(14px,2vw,28px);width:min(100%,900px);margin:0 auto;padding:clamp(16px,2.6vh,28px) clamp(20px,3vw,40px);border-radius:28px;text-align:left;font-family:var(--d);font-weight:400}
@@ -490,15 +491,34 @@ body.phone #bEnd,body.phone #bHelp{display:none}
 /* Humbug */
 #hum{position:fixed;left:clamp(8px,1.4vw,26px);bottom:clamp(8px,2vh,24px);z-index:75;display:flex;flex-direction:row-reverse;align-items:flex-end;gap:4px;pointer-events:none;animation:humin .5s cubic-bezier(.2,1.5,.4,1) both}
 #hum .hv{width:clamp(100px,10.5vw,190px);flex:none;animation:humj .32s ease-in-out .5s 6 alternate;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
-#hum .hv svg,.hpeek svg,.phbug svg{display:block;width:100%;height:auto}
+#hum .hv svg,.vbug svg,.phbug svg{display:block;width:100%;height:auto}
 #hum .hb{position:relative;max-width:min(420px,54vw);background:#fffaf0;color:#23143a;border:4px solid #6b3fa0;border-radius:24px 24px 24px 4px;padding:12px 18px;margin-bottom:clamp(60px,8vw,130px);font-family:var(--d);font-size:clamp(18px,1.8vw,32px);line-height:1.2;word-break:keep-all}
 @keyframes humin{from{transform:translate(-60px,110%)}}
 @keyframes humj{to{transform:translateY(-10px) rotate(4deg)}}
-.hero.sm .marq{margin-right:clamp(0px,8vw,130px)}
-.hpeek{position:absolute;right:clamp(-150px,-9vw,-92px);bottom:-6px;width:clamp(84px,8.4vw,138px);background:none;border:0;padding:0;box-shadow:none;transition:transform .2s}
-.hpeek:hover{transform:translateY(-6px) rotate(-4deg)}
+/* Humbug's surprise visits */
+#hvis{position:fixed;z-index:43;width:clamp(92px,9.5vw,170px);pointer-events:none}
+#hvis .vbug{pointer-events:auto;display:block;width:100%;min-height:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;cursor:pointer;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+#hvis .vb{position:absolute;width:max-content;max-width:min(360px,46vw);background:#fffaf0;color:#23143a;border:4px solid #6b3fa0;border-radius:22px;padding:10px 16px;font-family:var(--d);font-size:clamp(17px,1.6vw,28px);line-height:1.2;word-break:keep-all;animation:pop .35s .7s cubic-bezier(.2,1.6,.4,1) both}
+#hvis.peekL{left:0;top:var(--y);animation:vpeek 4.8s ease both;--in:-34%;--off:-120%;--tilt:16deg}#hvis.peekL .vb{left:104%;top:0}
+#hvis.peekR{right:0;top:var(--y);animation:vpeek 4.8s ease both;--in:34%;--off:120%;--tilt:-16deg}#hvis.peekR .vb{right:104%;top:0}
+@keyframes vpeek{0%,100%{transform:translateX(var(--off))}10%,88%{transform:translateX(var(--in)) rotate(var(--tilt))}}
+#hvis.pop{bottom:0;left:var(--x);animation:vpop 4.8s ease both}#hvis.pop .vb{bottom:102%;left:20%}
+@keyframes vpop{0%,100%{transform:translateY(115%)}8%{transform:translateY(-22%)}13%{transform:translateY(12%)}18%,90%{transform:translateY(4%)}}
+#hvis.drop{top:0;left:var(--x);animation:vdrop 5.2s ease both}#hvis.drop .vb{left:96%;top:40%}#hvis.drop .vbug{transform:rotate(180deg)}
+#hvis.drop::before{content:"";position:absolute;left:50%;bottom:92%;width:4px;height:60vh;margin-left:-2px;background:repeating-linear-gradient(#fff 0 10px,#e8283c 10px 20px)}
+@keyframes vdrop{0%,100%{transform:translateY(-120%)}14%{transform:translateY(20vh)}20%{transform:translateY(11vh)}26%,90%{transform:translateY(15vh)}}
+#hvis.flip.drop .vb{left:auto;right:96%}#hvis.flip.pop .vb{left:auto;right:20%} /* on the right half, the bubble opens to the left */
+#hvis.run{bottom:0;left:0;animation:vrun 4.6s linear both}#hvis.run .vbug{animation:vwig .16s linear infinite alternate}
+#hvis.roll{bottom:0;left:0;animation:vrun 3.4s linear both}#hvis.roll .vbug{animation:vroll .85s linear infinite}
+#hvis.back{animation-direction:reverse}#hvis.back .vbug{animation-direction:reverse}
+#hvis.run .vb,#hvis.roll .vb{bottom:104%;left:0}
+@keyframes vrun{from{transform:translateX(-120%)}to{transform:translateX(102vw)}}
+@keyframes vwig{from{transform:rotate(-8deg)}to{transform:translateY(-7px) rotate(8deg)}}
+@keyframes vroll{to{transform:rotate(360deg)}}
+#hvis.hit{animation-play-state:paused}#hvis.hit .vb{animation:none}#hvis.hit .vbug{animation:vhit .9s ease both}
+@keyframes vhit{15%{transform:scale(1.35,.5)}35%{transform:scale(.8,1.25)}55%{transform:scale(1.05,.95)}75%{transform:scale(1);opacity:1}100%{transform:scale(0) rotate(200deg);opacity:0}}
 .phbug{width:150px;margin:0 auto}
-@media(max-width:700px){.hero.sm .marq{margin-right:0;margin-bottom:0}.hpeek{position:static;display:block;width:84px;margin:8px auto 0}#hum .hb{margin-bottom:70px}}
+@media(max-width:700px){#hum .hb{margin-bottom:70px}}
 .opt.miss{opacity:.6!important;filter:none!important;outline:5px dashed #fff;outline-offset:-10px;animation:shk .4s}
 .ghost.stepback{align-self:center}
 
@@ -3154,6 +3174,14 @@ name:()=>{mar(1046.5,0,.12);mar(1568,.08,.12)},
 start:()=>{snare(0,.08);snare(.07,.12);brass(392,.12,.14,.13);brass(523.3,.6,.27,.14);brass(659.3,.6,.27,.07);kick(.27);crash(.27,.12);[1568,2093,2637].forEach((f,i)=>bell(f,.33+i*.05,.05,1))},
 yes:()=>{mar(784,0,.15);mar(1174.7,.07,.15);bell(2349.3,.14,.04,.8)},
 grump:()=>grump(),
+/* Humbug's own noises: a mumbling voice, a giggle, scurrying feet, a spring, a slide whistle, a rolling rumble and an "ow!" */
+mumble:(n=7,at=0)=>{for(let i=0;i<n;i++){const f=120+Math.random()*95;osc(f,.12,{type:"sawtooth",v:.2,at:at+i*.135,att:.012,slide:f*(.75+Math.random()*.6),lp:500+Math.random()*1100,env:"sus",rv:.15})}},
+giggle:(at=0)=>[430,520,410,500,390,480].forEach((f,i)=>osc(f,.1,{type:"square",v:.085,at:at+i*.115,att:.004,slide:f*.72,lp:1700,rv:.25})),
+scurry:(d=4)=>{for(let i=0;i<d*11;i++)osc(1500+Math.random()*1100,.025,{type:"square",v:.035+.03*Math.sin(Math.PI*i/(d*11)),at:i/11+(i%2)*.02,att:.001,lp:3200,rv:.1})},
+boing:(at=0)=>{osc(150,.55,{type:"triangle",v:.3,at,slide:560,vib:34,rv:.3});osc(300,.3,{type:"square",v:.04,at,slide:900,lp:1400})},
+whistle:()=>{osc(1700,.72,{v:.1,slide:320,att:.02,vib:18,rv:.35});SND.boing(.74)},
+rumble:(d=3)=>{noise(d,{v:.14,type:"lowpass",f:240,rv:.1});for(let i=0;i<d/.21;i++)osc(i%2?95:125,.12,{v:.22,at:i*.21,att:.004,slide:60,rv:.05})},
+ow:()=>{osc(820,.13,{type:"square",v:.12,slide:2100,att:.003,lp:3600,rv:.25});osc(1900,.32,{type:"square",v:.11,at:.13,slide:420,att:.003,lp:3000,rv:.3});SND.mumble(3,.45)},
 locked:()=>{mar(880,0,.13);bell(1760,.05,.05,.6)},
 allin:()=>{[784,987.8,1174.7,1568].forEach((f,i)=>mar(f,i*.08,.14));bell(3136,.34,.04,.9)},
 theme,
@@ -3198,13 +3226,38 @@ wrong:[["Wrong! My favorite word!","땡! 내가 제일 좋아하는 말!"],["Nop
 time:[["Too slow! Tick tock, bah!","너무 느려! 째깍째깍, 흥!"],["Time's up! I was napping anyway.","시간 끝! 나 낮잠 다 잤다."]],
 none:[["Nobody scored? Wonderful!","아무도 점수가 없어? 신난다!"],["Zero points! Best round ever!","0점! 최고의 라운드야!"]],
 dud:[["No prize? Now that's festive!","꽝이라니! 이제야 명절답네!"],["Empty box! I wrapped it myself.","빈 상자! 내가 직접 포장했지."]],
-home:[["Hmph. Too much jingling in here.","흥. 여긴 너무 딸랑거려."],["Don't you dare have fun.","재밌게 놀기만 해 봐!"],["I'm only here for the snacks.","난 간식 먹으러 온 거야."],["Fine. One game. ONE.","좋아. 딱 한 판만이야."]]};
+any:[["Hmph. Too much jingling in here.","흥. 여긴 너무 딸랑거려."],["Don't you dare have fun.","재밌게 놀기만 해 봐!"],["I'm only here for the snacks.","난 간식 먹으러 온 거야."],["Who's laughing? Stop that!","누가 웃어? 당장 멈춰!"],["I hid one of your presents. Hee hee!","선물 하나 내가 숨겼지롱! 히히!"],["Your singing woke me up!","노랫소리에 잠이 깼잖아!"],["Are you done yet? I'm bored.","아직도 안 끝났어? 심심해."],["That cookie was mine!","그 쿠키 내 거였는데!"],["Bah! Humbug! That's my name.","흥! 심통! 그게 내 이름이야."]],
+new:[["Ugh, more players?","으, 사람이 더 와?"],["You forgot to add ME!","나는 왜 안 넣어 줘!"]],
+ladder:[["I loosened a rung. Good luck!","가로줄 하나 풀어 놨지. 행운을 빌어!"],["Going down? Watch your step!","내려가게? 발 조심해!"]],
+wheel:[["Round and round… I feel sick.","빙글빙글… 어지러워."],["It's going to miss you. Again.","이번에도 너는 안 걸릴걸!"]],
+trivia:[["I know the answer. Not telling!","난 답 알지롱! 안 알려 줘!"],["It's D. Or is it? Hee hee!","정답은 D야. 진짜일까? 히히!"]],
+pixel:[["Looks like a sock to me.","내 눈엔 양말 같은데."],["Need glasses?","안경 필요해?"]],
+live:[["Don't trust the one next to you!","옆 사람 믿지 마!"],["Psst… they're bluffing.","쉿… 저 사람 거짓말이야."]],
+podium:[["I should be up there!","저 자리는 내 건데!"],["Second place is just first loser!","2등은 꼴찌 중에 1등일 뿐!"]],
+ouch:[["Ow! Rude!","아야! 너무해!"],["Hey! No squishing!","야! 누르지 마!"],["Fine, fine, I'm leaving!","알았어, 간다 가!"],["That tickles! Stop it!","간지러워! 그만해!"]]};
 let humT=0,humLast="";
-function humbug(kind,i=null,{quiet=false}={}){const o=HUM[kind].filter(l=>l[0]!==humLast),l=o[Math.random()*o.length|0];humLast=l[0];
+function humbug(kind,i=null,{quiet=false}={}){hvGone();const o=HUM[kind].filter(l=>l[0]!==humLast),l=o[Math.random()*o.length|0];humLast=l[0];
   let el=$("hum");if(!el){el=document.createElement("div");el.id="hum";el.setAttribute("role","status");document.body.append(el)}
-  el.innerHTML=`<div class="hb">${B(l.map(x=>x.replace("{n}",i==null?"":nm(i))))}</div><div class="hv">${bugSvg(kind==="home"?"grump":"laugh")}</div>`;
+  el.innerHTML=`<div class="hb">${B(l.map(x=>x.replace("{n}",i==null?"":nm(i))))}</div><div class="hv">${bugSvg("laugh")}</div>`;
   el.hidden=false;clearTimeout(humT);humT=setTimeout(()=>{el.hidden=true},3400);if(!quiet)SND.grump()}
-const humHide=()=>{clearTimeout(humT);if($("hum"))$("hum").hidden=true};
+/* ---- surprise visits: every minute or so he turns up somewhere new, says something and leaves. Tap him to shoo him away ---- */
+let hvT=0,hvEnd=0,hvLast="";
+const hvGone=()=>{clearTimeout(hvEnd);$("hvis")?.remove()};
+const hvPlan=(a=45,b=100)=>{clearTimeout(hvT);hvT=setTimeout(hvTry,(a+Math.random()*(b-a))*1000)};
+/* he stays away while someone is typing, a pop-up is open, or a timer, spin or reveal is running */
+const hvBusy=()=>document.hidden||["setup","play"].includes(view)||!$("mod").hidden||!$("ban").hidden||$("splash")||($("gift")&&!$("gift").hidden)||($("hum")&&!$("hum").hidden)||document.activeElement?.matches("input,textarea,select")||ladBusy||wSpin||tTimer||tRev||pxPh==="run"||revealing||podPh==="run"||podPh==="game";
+function hvTry(){if(hvBusy()){hvPlan(6,12);return}humVisit();hvPlan()}
+function humVisit(){hvGone();const acts=(RM.matches?["peekL","peekR"]:["peekL","peekR","pop","drop","run","roll"]).filter(a=>a!==hvLast),act=acts[Math.random()*acts.length|0];hvLast=act;
+  const o=HUM.any.concat(HUM[view]||[],HUM[view]||[]).filter(l=>l[0]!==humLast),l=o[Math.random()*o.length|0],moves=act==="run"||act==="roll",far=Math.random()<.5,el=document.createElement("div");if(!moves)humLast=l[0];
+  el.id="hvis";el.className=act+(far?(moves?" back":" flip"):"");el.style.cssText=`--x:${(far?52:6)+Math.random()*18}vw;--y:${24+Math.random()*34}vh`;
+  el.innerHTML=`${moves?"":`<div class="vb">${B(l)}</div>`}<button class="vbug" data-quiet aria-label="Humbug">${bugSvg(moves||Math.random()<.4?"laugh":"grump")}</button>`;document.body.append(el);
+  if(act==="run"){SND.scurry(4.3);SND.giggle(1.6)}else if(act==="roll"){SND.rumble(3.2);SND.giggle(1.2)}else{if(act==="drop")SND.whistle();else if(act==="pop")SND.boing();else SND.giggle();SND.mumble(5+Math.random()*4|0,act==="drop"?1.3:.8)}
+  hvEnd=setTimeout(hvGone,{run:4600,roll:3400,drop:5200}[act]||4800);
+  el.querySelector(".vbug").onclick=()=>{if(el.classList.contains("hit"))return;const w=HUM.ouch[Math.random()*HUM.ouch.length|0];ac();SND.ow();let vb=el.querySelector(".vb");if(!vb){vb=document.createElement("div");vb.className="vb";el.prepend(vb)}
+    /* keep the bubble on screen when he's caught near an edge */
+    if(moves){const x=el.getBoundingClientRect().left;if(x>innerWidth*.6){vb.style.left="auto";vb.style.right="0"}}
+    vb.innerHTML=B(w);el.classList.add("hit");clearTimeout(hvEnd);hvEnd=setTimeout(hvGone,1300)}}
+const humHide=()=>{hvGone();clearTimeout(humT);if($("hum"))$("hum").hidden=true};
 
 /* ---------- scoreboard ---------- */
 const SBV=new Set(["ladder","wheel","trivia","pixel","live"]);
@@ -3258,10 +3311,10 @@ const miniScores=()=>`<div class="mini">${S.players.map((_,i)=>`<span class="m">
 R.home=()=>{const prog=inProgress();
   const top=prog?`<div class="contc"><div class="ch">${B(T.cont)}<small>${esc(tp("cont_sub"))}</small></div>${miniScores()}<div class="bar"><button class="gold big" id="hend">🏆 ${t("end")}</button><button class="big" id="hnew">${t("n_new")}</button></div></div>`
     :`<button class="startbtn pri" id="hnew"><span class="pl">▶</span><span><b>${B(T.start_new)}</b><small>${esc(tp("start_sub"))}</small></span></button>`;
-  $("view").innerHTML=`<div class="v"><div class="hero sm"><div class="marq"><h1>${esc(main(T.title))}</h1><p>${S.lang==="both"?esc(T.title[0])+" · "+esc(T.sub[1]):esc(pick(T.sub))}</p><button class="hpeek" id="hpeek" aria-label="Humbug">${bugSvg()}</button></div></div>
+  $("view").innerHTML=`<div class="v"><div class="hero sm"><div class="marq"><h1>${esc(main(T.title))}</h1><p>${S.lang==="both"?esc(T.title[0])+" · "+esc(T.sub[1]):esc(pick(T.sub))}</p></div></div>
   ${top}${secH("pick_game")}${gamesGrid()}
   <div class="homebar"><button class="big" data-go="live">📱 ${t("phone_join")}</button><button class="big" id="hsong"></button></div></div>`;
-  themeBtn();$("hsong").onclick=()=>{if(TH)themeStop();else if(!S.sound){S.sound=true;save();applyLang();SND.theme()}else SND.theme()};$("hpeek").onclick=()=>humbug("home");
+  themeBtn();$("hsong").onclick=()=>{if(TH)themeStop();else if(!S.sound){S.sound=true;save();applyLang();SND.theme()}else SND.theme()};
   $("hnew").onclick=()=>{nstep=1;ac();themeStop();if(inProgress())ask("c_new",()=>go("new"));else go("new")};
   $("hend")&&($("hend").onclick=()=>go("podium"))};
 
@@ -3929,6 +3982,7 @@ $("bFull").onclick=()=>{try{if(document.fullscreenElement)document.exitFullscree
 addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="Escape"){$("ban").hidden=true;$("mod").hidden=true;humHide()}
   if(e.key===" "&&view==="wheel"&&$("mod").hidden&&$("ban").hidden&&!e.target.closest("button")){e.preventDefault();wGo()}});
 addEventListener("hashchange",route);
+hvPlan(20,45);
 addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pcode")$("pgo")?.click()});
 
 function start(d){try{wasHost=sessionStorage.getItem("fgn26host")==="1"&&!/^#play/.test(location.hash)}catch(e){}S=d&&d.v===3?fix(d):load();window.claude?.hot?.snapshot?.(()=>S);applyLang();route();
