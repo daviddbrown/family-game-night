@@ -16,6 +16,14 @@ Phones join by scanning the QR code (or typing the room code) and entering a nam
 4. The white **Home (처음으로)** button, top left, always takes you back to the game list. Points from every game add up into one total for the night, shown at the top of the home screen.
 5. Press the gold **Finish (게임 끝내기)** button to go to the prize ceremony. From there, start a new game or go home.
 
+## Win list · 우승 기록
+
+Every finished game adds a win for its champion (a shared crown gives each of them one). Press **🏆 Win list (우승 기록)** on the home screen or after the prize ceremony to see the total. New games, score resets and "Start over with samples" never clear it. Use **Fix the numbers (숫자 고치기)** there to add earlier wins or correct a mistake.
+
+- A game counts when the winners are revealed. Starting a new game without finishing the last one adds no win.
+- Wins are kept by name, so use the same spelling each night.
+- The list is saved in the host laptop's browser. Always host from that browser; a copy is included in the backup under **Settings → More**.
+
 No sign-in needed on the phones. Players, prizes and questions can be changed under **Menu → Settings (메뉴 → 설정)**.
 
 ## Mind games · 두뇌 게임

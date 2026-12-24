@@ -414,6 +414,8 @@ body{font-size:18px}
 .mini{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .mini span.m{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:4px 16px 4px 4px;border:2px solid var(--line);font-weight:700;font-size:18px}
 .mini span.m b{font-family:var(--d);font-weight:400;font-size:24px;color:var(--gold)}
+.mini .wn{font-style:normal;font-size:17px;white-space:nowrap}
+.wl li{align-items:center;padding:8px 16px}.wl li .nm{flex:1;min-width:0;overflow-wrap:anywhere}.wl li strong{font-family:var(--d);font-weight:400;font-size:34px;color:var(--gold);min-width:1.4em;text-align:center}.wl li button{min-width:52px;min-height:48px;padding:0;font-size:26px}
 .mini .av{width:38px;height:38px;font-size:19px}
 .ghost{background:transparent;border-color:var(--line);font-size:18px}
 /* new game wizard */
@@ -3052,7 +3054,8 @@ pick_game:["Pick a game","게임 고르기"],pick_first:["What should we play fi
 p_tv:["On the TV? Show the QR code instead","TV 화면인가요? QR 코드 보기"],
 n_title:["Who's playing tonight?","오늘 누가 하나요?"],n_sub:["Everyone scans the code and types their name. You can edit names here too.","모두 코드를 스캔하고 이름을 적으세요. 여기서 이름을 고칠 수도 있어요."],n_go:["Next","다음"],n_new:["New game","새 게임"],
 got:["Got it!","알겠어요!"],yes:["Yes","네"],no:["No, go back","아니요"],
-c_new:["Start a new game? Everyone's score goes back to 0.","새 게임을 시작할까요? 모든 점수가 0이 돼요."],c_reset:["Reset all scores to 0?","모든 점수를 0으로 할까요?"],c_all:["Erase everything and start over with the samples?","모두 지우고 처음 상태로 돌아갈까요?"],
+c_new:["Start a new game? Scores go back to 0, and this game won't add to the win list. To count it, press Finish first.","새 게임을 시작할까요? 점수가 0이 되고 이번 게임은 우승 기록에 안 들어가요. 기록하려면 먼저 '게임 끝내기'를 누르세요."],
+wl:["Win list","우승 기록"],wl_sub:["Every win of the whole visit. New games don't reset it.","가족이 함께한 모든 우승이에요. 새 게임을 해도 지워지지 않아요."],wl_none:["No wins yet. Finish a game to add the first one!","아직 우승이 없어요. 게임을 끝내면 첫 우승이 기록돼요!"],wl_fix:["Fix the numbers","숫자 고치기"],wl_ok:["Done fixing","고치기 끝"],c_reset:["Reset all scores to 0?","모든 점수를 0으로 할까요?"],c_all:["Erase everything and start over with the samples? Only the win list stays.","모두 지우고 처음 상태로 돌아갈까요? 우승 기록만 남아요."],
 c_lad:["A ladder is still being played. Start a new one?","아직 진행 중인 사다리가 있어요. 새로 시작할까요?"],lv_noans:["Nobody has answered yet","아직 아무도 답하지 않았어요"],p_badcode:["The code is 4 letters","코드는 영어 글자 4개예요"],champs:["Champions of the night","오늘의 공동 챔피언"],champ0:["Everyone ties at 0!","모두 0점, 무승부!"],stolen:["Taken from {n}","{n}님에게서 가져왔어요"],
 end_q:["Finish the game and see who won?","게임을 끝내고 우승자를 볼까요?"],pod_new:["Start a new game","새 게임 시작"],
 sp_big:["GAME TIME!","게임 시작!"],mus_on:["Music on","음악 켜짐"],mus_off:["Music off","음악 꺼짐"],
@@ -3095,13 +3098,16 @@ const main=p=>S.lang==="en"?(p[0]||p[1]):(p[1]||p[0]);
 function defS(){const st={v:3,pxn:10,pxc:0,pxg:{},lang:"both",players:["Player 1","Player 2","Player 3","Player 4","Player 5"].map((n,i)=>({n,c:PAL[i]})),
   prizes:["Gift card 상품권","Chocolate 초콜릿","$10","Lottery ticket 복권","Face masks 마스크팩"],scores:[0,0,0,0,0],
   qs:clone(DQS),words:clone(DWORDS),mins:clone(DMIN),sound:true,music:true,voice:false,night:false,theme:"holiday",sbOn:false,seen:{},ladders:null,
-  lad:null,wsrc:"players",wlist:"",wout:[],wrm:false,qord:[],qi:0,tsec:20,word:[],wi:0,csec:60,
+  lad:null,wins:[],won:null,wsrc:"players",wlist:"",wout:[],wrm:false,qord:[],qi:0,tsec:20,word:[],wi:0,csec:60,
   H:{g:null,r:Math.floor(Date.now()/1000)%1e8,ph:"idle",G:null,res:[],msg:["",""],last:null,t:0}};
   return st}
 function fix(st){const d=defS();for(const k in d)if(st[k]===undefined)st[k]=d[k];
   if(!Array.isArray(st.players)||st.players.length<2)st.players=d.players;
   st.players=st.players.slice(0,8).map((p,i)=>({n:String(p?.n??"").slice(0,24),c:PAL.includes(p?.c)?p.c:PAL[i%8],id:/^[a-z0-9]{8}$/.test(p?.id)?p.id:newId()}));
   const n=st.players.length;st.scores=Array.from({length:n},(_,i)=>Number.isFinite(+st.scores?.[i])?+st.scores[i]:0);
+  /* wins: the list for the whole visit. won: names already credited for the current game */
+  st.wins=(Array.isArray(st.wins)?st.wins:[]).filter(w=>w&&String(w.n??"").trim()).map(w=>({n:String(w.n).trim().slice(0,24),c:PAL.includes(w.c)?w.c:PAL[0],w:ci(w.w,0,9999)}));
+  st.won=Array.isArray(st.won)?st.won.map(String):null;
   if(!Array.isArray(st.prizes))st.prizes=[];st.prizes=st.prizes.map(String);
   if(!Array.isArray(st.qs))st.qs=d.qs;st.qs=st.qs.filter(q=>q&&Array.isArray(q.q)&&Array.isArray(q.o)).map(q=>({...q,o:[0,1,2,3].map(k=>Array.isArray(q.o[k])?q.o[k]:["",""]),a:ci(q.a,0,3)}));if(!Array.isArray(st.words))st.words=d.words;if(!Array.isArray(st.mins))st.mins=d.mins;
   /* saved lists still holding untouched old sample questions get the new ones; added or edited questions are kept */
@@ -3358,6 +3364,20 @@ $("sb").onclick=e=>{const b=e.target.closest("[data-sc]");if(!b)return;addPts(+b
 /* quiet: no sound and no Humbug (undoing a tap, or when a pop-up is about to announce it) */
 function addPts(i,d,quiet=false){if(i<0||i>=N())return;S.scores[i]=Math.max(-99,S.scores[i]+d);S.over=false;if(!quiet){if(d>0)SND.up();else{SND.oops();humbug("lose",i,{quiet:true})}}save();renderSB(i)}
 
+/* ---------- win list: one win per finished game, kept by name, never reset by a new game ---------- */
+const winName=i=>S.players[i].n.trim()||"Player "+(i+1);
+const winRow=n=>S.wins.find(w=>w.n.toLowerCase()===n.toLowerCase());
+const winsOf=i=>winRow(winName(i))?.w||0;
+function addWin(n,c,d){let w=winRow(n);if(!w){if(d<0)return;S.wins.push(w={n,c,w:0})}w.w=Math.max(0,w.w+d);if(d>0)w.c=c}
+/* revealing the same game again (after fixing a score, say) replaces its winner instead of adding another win */
+function countWin(ws){for(const n of S.won||[])addWin(n,PAL[0],-1);S.won=ws.map(winName);ws.forEach(i=>addWin(winName(i),col(i),1))}
+function showWins(fix=false){const rows=S.wins.filter(w=>w.w>0).map(w=>({...w}));
+  S.players.forEach((p,i)=>{const n=winName(i),r=rows.find(w=>w.n.toLowerCase()===n.toLowerCase());if(r)r.c=col(i);else if(!blankP(p)||fix)rows.push({n,c:col(i),w:0})});
+  rows.sort((a,b)=>b.w-a.w);const any=rows.some(r=>r.w);
+  $("modIn").innerHTML=`<div class="hw wl"><h2>🏆 ${t("wl")}</h2><p class="hint" style="margin:0">${B(T[any?"wl_sub":"wl_none"])}</p><ol>${rows.map((r,k)=>`<li><b>${r.w?1+rows.filter(x=>x.w>r.w).length:"–"}</b><span class="av" style="--c:${r.c}">${ini(r.n)}</span><span class="nm">${esc(r.n)}</span>${fix?`<button data-w="-1" data-k="${k}" aria-label="minus" ${r.w?"":"disabled"}>−</button>`:""}<strong>${r.w}</strong>${fix?`<button data-w="1" data-k="${k}" aria-label="plus">+</button>`:""}</li>`).join("")}</ol><div class="bar"><button class="big" id="wlfix">${t(fix?"wl_ok":"wl_fix")}</button><button class="pri big" id="wlok">${t("got")}</button></div></div>`;
+  $("mod").hidden=false;$("wlok").onclick=()=>{modHide();if(view==="home")R.home()};$("wlfix").onclick=()=>showWins(!fix);if(!fix)$("wlok").focus();
+  $("modIn").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.k];addWin(r.n,r.c,+b.dataset.w);save();SND.tock();showWins(true)})}
+
 /* ---------- router ---------- */
 const VIEWS=["home","new","ladder","wheel","trivia","pixel","live","podium","setup","play"];
 const TITLES={new:"n_new",ladder:"g_ladder",wheel:"g_wheel",trivia:"g_trivia",pixel:"g_pixel",live:"g_live",podium:"g_pod",setup:"g_setup",play:"g_play"};
@@ -3372,7 +3392,7 @@ const inProgress=()=>S.night||(!S.over&&S.scores.some(x=>x));
 /* forget which answers were marked, so an old mark can't take points off a new score */
 function clearMarks(){tNew();pxAw=new Map();pxLv=0;if(pxPh!=="ready"){pxPh="ready";pxR++;pxOpt=[]}}
 const freshH=()=>Object.assign(defS().H,{r:(S.H?.r||0)+1});
-function newNight(){clearMarks();pxMix();pxNew();S.scores=S.scores.map(()=>0);S.lad=null;S.wout=[];S.H=freshH();S.night=true;S.over=false;save()}
+function newNight(){clearMarks();pxMix();pxNew();S.scores=S.scores.map(()=>0);S.lad=null;S.wout=[];S.H=freshH();S.night=true;S.over=false;S.won=null;save()}
 function dropPlayer(i){S.players.splice(i,1);S.scores.splice(i,1);S.lad=null;S.H=freshH();clearMarks();save()}
 let view="home";
 function go(v){if(location.hash!=="#"+v)location.hash=v;else route()}
@@ -3397,9 +3417,10 @@ live:`<svg viewBox="0 0 160 80"><rect x="18" y="6" width="34" height="62" rx="7"
 podium:`<svg viewBox="0 0 160 80"><rect x="62" y="30" width="36" height="46" fill="#ffc93c"/><rect x="26" y="44" width="36" height="32" fill="#c9ced6"/><rect x="98" y="54" width="36" height="22" fill="#d9894a"/><path d="M80 4l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#fff5ea"/></svg>`};
 function gamesGrid(){const G=[["ladder","#3a0c16"],["wheel","#0d2147"],["trivia","#3a1606"],["pixel","#0b2e1c"],["live","#1d0b2c",1],["podium","#2e2405",1]];
   return`<div class="games">${G.map(([k,g,w])=>`<button class="gc${w?" wide":""}" data-go="${k}" style="--g:${g}"><div class="art">${ART[k]}</div><div class="tx"><h3>${t(k==="podium"?"g_pod":"g_"+k)}</h3><p>${esc(pick(T["d_"+(k==="podium"?"pod":k)]))}</p></div></button>`).join("")}</div>`}
-const miniScores=()=>`<div class="mini">${S.players.map((_,i)=>`<span class="m">${av(i)}${esc(nm(i))} <b>${S.scores[i]}</b></span>`).join("")}</div>`;
+const miniScores=()=>`<div class="mini">${S.players.map((_,i)=>`<span class="m">${av(i)}${esc(nm(i))} <b>${S.scores[i]}</b>${winsOf(i)?`<i class="wn">🏆${winsOf(i)}</i>`:""}</span>`).join("")}</div>`;
 R.home=()=>{const prog=inProgress();
-  $("view").innerHTML=`<div class="v homev"><section class="tonight${prog?" on":""}"><div class="ch">${B(T.tot)}<small>${esc(tp("tot_sub"))}</small></div>${miniScores()}<div class="bar"><button id="hnew">${t("n_new")}</button>${prog?`<button class="gold" id="hend">🏆 ${t("end")}</button>`:""}</div></section>${gamesGrid()}</div>`;
+  $("view").innerHTML=`<div class="v homev"><section class="tonight${prog?" on":""}"><div class="ch">${B(T.tot)}<small>${esc(tp("tot_sub"))}</small></div>${miniScores()}<div class="bar"><button id="hwins">🏆 ${t("wl")}</button><button id="hnew">${t("n_new")}</button>${prog?`<button class="gold" id="hend">🏁 ${t("end")}</button>`:""}</div></section>${gamesGrid()}</div>`;
+  $("hwins").onclick=()=>showWins();
   $("hnew").onclick=()=>{nstep=1;ac();themeStop();if(inProgress())ask("c_new",()=>go("new"));else go("new")};
   $("hend")&&($("hend").onclick=()=>go("podium"))};
 
@@ -4186,7 +4207,7 @@ let podPh="ready",podTB=null,podTok=0,tb=null;
 function podReset(){podPh="ready";podTB=null;podTok++;tb=null}
 const podTied=()=>{const m=Math.max(...S.scores);return S.scores.map((s,i)=>s===m?i:-1).filter(i=>i>=0)};
 const podNames=a=>a.map(nm).join(" & ");
-function podWin(ws){podPh="done";S.night=false;S.over=true;save();const one=ws.length===1,flat=!one&&ws.length===N()&&!S.scores.some(x=>x),tok=podTok;
+function podWin(ws){podPh="done";S.night=false;S.over=true;const one=ws.length===1,flat=!one&&ws.length===N()&&!S.scores.some(x=>x),tok=podTok;countWin(flat?[]:ws);save();
   banner(t(flat?"champ0":one?"champ":"champs"),flat?"🤝":podNames(ws),flat?"":`${S.scores[ws[0]]} ${esc(pick(T.pts))}`,6500);if(!one&&!flat)$("banT").style.fontSize="clamp(34px,5.5vw,100px)";
   if(!flat)say(one?[`The champion of the night is ${nm(ws[0])}!`,`오늘의 챔피언은 ${nm(ws[0])}!`]:[`The champions of the night are ${ws.map(nm).join(" and ")}!`,`오늘의 공동 챔피언은 ${ws.map(nm).join(", ")}!`]);
   /* the big finish of the theme song */
@@ -4198,7 +4219,8 @@ R.podium=()=>{if(podPh==="game"&&tb){tbDraw();return}if(podPh==="run"){podPh="re
   $("view").innerHTML=`<div class="v board"><div class="pod" id="pod">${vis.map(i=>{const r=rank(i),hgt=r===1?44:r===2?34:r===3?26:18;return`<div class="col${open?"":" hid"}" data-r="${r}" style="--c:${r===1?"#ffc93c":r===2?"#cfd5de":r===3?"#d9894a":col(i)};--h:${podPh==="tie"?hgt*.72:hgt}vh">${av(i)}<div class="nm">${esc(nm(i))}</div><div class="blk"><b>${r}</b><span>${S.scores[i]} ${esc(pick(T.pts))}</span></div></div>`}).join("")}</div>
   ${N()>5?`<p class="hint" id="prest" ${open?"":"hidden"}>${order.slice(5).map(i=>`${rank(i)}. ${esc(nm(i))} (${S.scores[i]})`).join(" · ")}</p>`:""}
   ${podPh==="tie"?`<div class="tbm" style="text-align:center">🤝 ${esc(tp("tie_k"))}</div>`:""}
-  <div class="bar" id="pbar">${podPh==="ready"?`<button class="gold big xl" id="prev">${t("pod_rev")}</button>`:podPh==="tie"?`<button class="pri big xl" id="ptb">${t("tie_go")}</button><button class="big" id="psh">${t("tie_sh")}</button>`:`<button class="pri big" id="pnew">${t("pod_new")}</button><button class="big" data-go="home">${t("home")}</button>`}</div></div>`;
+  <div class="bar" id="pbar">${podPh==="ready"?`<button class="gold big xl" id="prev">${t("pod_rev")}</button>`:podPh==="tie"?`<button class="pri big xl" id="ptb">${t("tie_go")}</button><button class="big" id="psh">${t("tie_sh")}</button>`:`<button class="pri big" id="pnew">${t("pod_new")}</button><button class="gold big" id="pwins">🏆 ${t("wl")}</button><button class="big" data-go="home">${t("home")}</button>`}</div></div>`;
+  $("pwins")&&($("pwins").onclick=()=>showWins());
   $("pnew")&&($("pnew").onclick=()=>{nstep=1;go("new")});
   $("psh")&&($("psh").onclick=()=>{ac();podWin(tied);R.podium()});
   $("ptb")&&($("ptb").onclick=()=>{ac();SND.start();tbStart(tied)});
@@ -4270,8 +4292,8 @@ function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
     if(b.id==="sampq"){S.qs=clone(DQS);S.qord=[];save();setupBody();return}
     if(b.dataset.delq!=null){S.qs.splice(+b.dataset.delq,1);S.qord=[];save();setupBody();return}
     if(b.id==="bcopy"){const out=clone(S);delete out.H;delete out.lad;const txt=JSON.stringify(out);$("btx").value=txt;navigator.clipboard?.writeText(txt).then(()=>toast(tp("s_copied")),()=>{$("btx").select()});return}
-    if(b.id==="bload"){try{const o=JSON.parse($("btx").value);if(!o||!Array.isArray(o.players))throw 0;const keepH=S.H;S=fix(o);S.H=Object.assign(defS().H,{r:keepH.r+1});S.lad=null;clearMarks();save();toast(tp("s_loaded"));applyLang();R.setup()}catch(x){toast(tp("s_bad"))}return}
-    if(b.id==="rsc"||b.id==="rall"){const all=b.id==="rall";ask(all?"c_all":"c_reset",()=>{if(all){S=fix(defS());S.lad=null}else{S.scores=S.scores.map(()=>0);S.night=false}clearMarks();save();toast("✓");applyLang();R.setup()})}}}
+    if(b.id==="bload"){try{const o=JSON.parse($("btx").value);if(!o||!Array.isArray(o.players))throw 0;const keepH=S.H;/* a backup from before the win list doesn't wipe it */if(!Array.isArray(o.wins))o.wins=S.wins;S=fix(o);S.H=Object.assign(defS().H,{r:keepH.r+1});S.lad=null;clearMarks();save();toast(tp("s_loaded"));applyLang();R.setup()}catch(x){toast(tp("s_bad"))}return}
+    if(b.id==="rsc"||b.id==="rall"){const all=b.id==="rall";ask(all?"c_all":"c_reset",()=>{if(all){const wins=S.wins;S=fix(defS());S.wins=wins;S.lad=null}else{S.scores=S.scores.map(()=>0);S.night=false;S.won=null}clearMarks();save();toast("✓");applyLang();R.setup()})}}}
 
 /* ---------- chrome ---------- */
 const FEST=()=>S.theme!=="classic";
