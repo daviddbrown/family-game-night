@@ -6,7 +6,7 @@ A bilingual (English / 한국어) game show for the TV: ladder (사다리 타기
 
 Open the page on the laptop and put it on the TV. The laptop is the host: it picks the game, starts rounds, reveals answers and can fix scores. Every play is made on a phone: ladder moves, wheel spins, trivia and picture answers, mind games, prize picks and the tie breaker.
 
-Phones join by scanning the QR code (or typing the room code) and entering a name. The 📱 button in the top bar shows the code and how many phones are connected. If a player's phone dies on their turn, the host can press **Auto-play this turn (이번 차례 자동 진행)**, which plays that turn without the host choosing.
+Phones join by scanning the QR code (or typing the room code) and entering a name. The **Join with phones (폰으로 참여하기)** button in the top bar opens the code and shows how many phones are connected out of the people in the game, like 2/4. If a player's phone dies on their turn, the host can press **Auto-play this turn (이번 차례 자동 진행)**, which plays that turn without the host choosing.
 
 ## How a game goes
 
@@ -46,4 +46,4 @@ If someone's phone has dropped out, the host's button at the bottom right moves 
 
 **Humbug (심통이)** is a grumpy peppermint-striped beetle who pops up to gloat when someone loses a point, picks a wrong answer or runs out of time. He also makes surprise visits every minute or so, with his own voice and noises. Tap him to shoo him away.
 
-The theme song starts with a new game and fades out when you open a game (there is a Music on/off button). Its big finish plays for the champion. All the music and sounds are original and made in the browser, so there are no audio files.
+The theme song starts with a new game and fades out when you open a game (turn it off with **Sound (소리)** in the menu). Its big finish plays for the champion. All the music and sounds are original and made in the browser, so there are no audio files.
