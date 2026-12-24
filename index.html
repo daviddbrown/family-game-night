@@ -3043,7 +3043,7 @@ s_qnote:["Korean or English can be left blank; the other is shown instead. Pick 
 s_wnote:["One per line: English / 한국어","한 줄에 하나: English / 한국어"],
 s_mnote:["Minority wins pairs, one per line: Cats / 고양이 vs Dogs / 강아지","소수가 이긴다 질문, 한 줄에 하나: Cats / 고양이 vs Dogs / 강아지"],
 s_bk:["Backup","백업"],s_bnote:["Copy everything to keep it safe, or paste a backup to load it on another device.","모든 설정을 복사해 두거나, 다른 기기에서 붙여넣어 불러오세요."],s_copy:["Copy settings","설정 복사"],s_load:["Load pasted settings","붙여넣은 설정 불러오기"],s_copied:["Copied","복사됨"],s_bad:["That doesn't look like a backup","올바른 백업이 아니에요"],s_loaded:["Loaded","불러왔어요"],
-s_rs:["Reset all scores to 0","점수 모두 0으로"],s_all:["Start over with samples","모두 처음 상태로"],s_sure:["Tap again to confirm","한 번 더 누르면 실행"],
+s_rs:["Reset all scores to 0","점수 모두 0으로"],s_zero:["Erase scores and win list","점수와 우승 기록 모두 지우기"],s_all:["Start over with samples","모두 처음 상태로"],s_sure:["Tap again to confirm","한 번 더 누르면 실행"],
 q_en:["Question (English)","문제 (영어)"],q_ko:["Question (Korean)","문제 (한국어)"],o_en:["English","영어"],o_ko:["한국어","한국어"],del:["Delete","삭제"],
 home:["Home","처음으로"],
 lp_title:["Which ladder?","어떤 사다리로 할까요?"],lp_sub:["Pick a saved ladder to play, or make a new one.","저장된 사다리를 고르거나 새로 만들어요."],lp_cont:["Continue","이어서 하기"],lp_done:["players done","명 완료"],
@@ -3086,7 +3086,7 @@ p_tv:["On the TV? Show the QR code instead","TV 화면인가요? QR 코드 보�
 n_title:["Who's playing tonight?","오늘 누가 하나요?"],n_sub:["Everyone scans the code and types their name. You can edit names here too.","모두 코드를 스캔하고 이름을 적으세요. 여기서 이름을 고칠 수도 있어요."],n_go:["Next","다음"],n_new:["New game","새 게임"],
 got:["Got it!","알겠어요!"],yes:["Yes","네"],no:["No, go back","아니요"],
 c_new:["Start a new game? Scores go back to 0, and this game won't add to the win list. To count it, press Finish first.","새 게임을 시작할까요? 점수가 0이 되고 이번 게임은 우승 기록에 안 들어가요. 기록하려면 먼저 '게임 끝내기'를 누르세요."],
-wl:["Win list","우승 기록"],wl_sub:["Every win of the whole visit. New games don't reset it.","가족이 함께한 모든 우승이에요. 새 게임을 해도 지워지지 않아요."],wl_none:["No wins yet. Finish a game to add the first one!","아직 우승이 없어요. 게임을 끝내면 첫 우승이 기록돼요!"],wl_fix:["Fix the numbers","숫자 고치기"],wl_ok:["Done fixing","고치기 끝"],c_reset:["Reset all scores to 0?","모든 점수를 0으로 할까요?"],c_all:["Erase everything and start over with the samples? Only the win list stays.","모두 지우고 처음 상태로 돌아갈까요? 우승 기록만 남아요."],
+wl:["Win list","우승 기록"],wl_sub:["Every win of the whole visit. New games don't reset it.","가족이 함께한 모든 우승이에요. 새 게임을 해도 지워지지 않아요."],wl_none:["No wins yet. Finish a game to add the first one!","아직 우승이 없어요. 게임을 끝내면 첫 우승이 기록돼요!"],wl_fix:["Fix the numbers","숫자 고치기"],wl_ok:["Done fixing","고치기 끝"],c_reset:["Reset all scores to 0?","모든 점수를 0으로 할까요?"],c_zero:["Erase all scores and the whole win list? Players, prizes and questions stay. This can't be undone.","점수와 우승 기록을 모두 지울까요? 참가자, 상품, 문제는 그대로 남아요. 되돌릴 수 없어요."],zeroed:["Everything is back to 0!","모두 0으로 돌아갔어요!"],c_all:["Erase everything and start over with the samples? Only the win list stays.","모두 지우고 처음 상태로 돌아갈까요? 우승 기록만 남아요."],
 c_lad:["A ladder is still being played. Start a new one?","아직 진행 중인 사다리가 있어요. 새로 시작할까요?"],lv_noans:["Nobody has answered yet","아직 아무도 답하지 않았어요"],p_badcode:["The code is 4 letters","코드는 영어 글자 4개예요"],champs:["Champions of the night","오늘의 공동 챔피언"],champ0:["Everyone ties at 0!","모두 0점, 무승부!"],stolen:["Taken from {n}","{n}님에게서 가져왔어요"],
 end_q:["Finish the game and see who won?","게임을 끝내고 우승자를 볼까요?"],pod_new:["Start a new game","새 게임 시작"],
 sp_big:["GAME TIME!","게임 시작!"],mus_on:["Music on","음악 켜짐"],mus_off:["Music off","음악 꺼짐"],
@@ -3416,8 +3416,8 @@ function countWin(ws){for(const n of S.won||[])addWin(n,PAL[0],-1);S.won=ws.map(
 function showWins(fix=false){const rows=S.wins.filter(w=>w.w>0).map(w=>({...w}));
   S.players.forEach((p,i)=>{const n=winName(i),r=rows.find(w=>w.n.toLowerCase()===n.toLowerCase());if(r)r.c=col(i);else if(!blankP(p)||fix)rows.push({n,c:col(i),w:0})});
   rows.sort((a,b)=>b.w-a.w);const any=rows.some(r=>r.w);
-  $("modIn").innerHTML=`<div class="hw wl"><h2>🏆 ${t("wl")}</h2><p class="hint" style="margin:0">${B(T[any?"wl_sub":"wl_none"])}</p><ol>${rows.map((r,k)=>`<li><b>${r.w?1+rows.filter(x=>x.w>r.w).length:"–"}</b><span class="av" style="--c:${r.c}">${ini(r.n)}</span><span class="nm">${esc(r.n)}</span>${fix?`<button data-w="-1" data-k="${k}" aria-label="minus" ${r.w?"":"disabled"}>−</button>`:""}<strong>${r.w}</strong>${fix?`<button data-w="1" data-k="${k}" aria-label="plus">+</button>`:""}</li>`).join("")}</ol><div class="bar"><button class="big" id="wlfix">${t(fix?"wl_ok":"wl_fix")}</button><button class="pri big" id="wlok">${t("got")}</button></div></div>`;
-  $("mod").hidden=false;$("wlok").onclick=()=>{modHide();if(view==="home")R.home()};$("wlfix").onclick=()=>showWins(!fix);if(!fix)$("wlok").focus();
+  $("modIn").innerHTML=`<div class="hw wl"><h2>🏆 ${t("wl")}</h2><p class="hint" style="margin:0">${B(T[any?"wl_sub":"wl_none"])}</p><ol>${rows.map((r,k)=>`<li><b>${r.w?1+rows.filter(x=>x.w>r.w).length:"–"}</b><span class="av" style="--c:${r.c}">${ini(r.n)}</span><span class="nm">${esc(r.n)}</span>${fix?`<button data-w="-1" data-k="${k}" aria-label="minus" ${r.w?"":"disabled"}>−</button>`:""}<strong>${r.w}</strong>${fix?`<button data-w="1" data-k="${k}" aria-label="plus">+</button>`:""}</li>`).join("")}</ol><div class="bar">${fix?`<button class="big" id="wlzero">${t("s_zero")}</button>`:""}<button class="big" id="wlfix">${t(fix?"wl_ok":"wl_fix")}</button><button class="pri big" id="wlok">${t("got")}</button></div></div>`;
+  $("mod").hidden=false;$("wlok").onclick=()=>{modHide();if(view==="home")R.home()};$("wlfix").onclick=()=>showWins(!fix);$("wlzero")&&($("wlzero").onclick=()=>ask("c_zero",zeroAll));if(!fix)$("wlok").focus();
   $("modIn").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.k];addWin(r.n,r.c,+b.dataset.w);save();SND.tock();showWins(true)})}
 
 /* ---------- router ---------- */
@@ -3435,6 +3435,8 @@ const inProgress=()=>S.night||(!S.over&&S.scores.some(x=>x));
 function clearMarks(){tNew();pxAw=new Map();pxLv=0;if(pxPh!=="ready"){pxPh="ready";pxR++;pxOpt=[]}}
 const freshH=()=>Object.assign(defS().H,{r:(S.H?.r||0)+1});
 function newNight(){clearMarks();pxMix();pxNew();S.scores=S.scores.map(()=>0);S.lad=null;S.wout=[];S.H=freshH();S.night=true;S.over=false;S.won=null;save()}
+/* the full reset: scores, the game in progress and the win list. Players, prizes and questions stay */
+function zeroAll(){celStop();newNight();S.night=false;S.wins=[];save();toast(tp("zeroed"));go("home")}
 function dropPlayer(i){S.players.splice(i,1);S.scores.splice(i,1);S.lad=null;S.H=freshH();clearMarks();save()}
 let view="home";
 function go(v){if(location.hash!=="#"+v)location.hash=v;else route()}
@@ -4330,7 +4332,7 @@ function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
   if(stab==="photos")h+=`<p class="note">${esc(tp("s_phnote"))}</p><label class="chk" style="margin:6px 0"><input type="checkbox" id="phbuilt" ${S.pxBuilt!==false?"checked":""}><span>${t("s_phbuilt")}</span></label><div class="bar" style="justify-content:flex-start"><label class="gold big" style="cursor:pointer;padding:12px 24px;border-radius:18px;font-family:var(--d)">${B(T.s_phadd)}<input type="file" id="phfile" accept="image/*" multiple hidden></label></div><div class="phl">${PIX.map((x,i)=>`<div class="row"><img src="${x.img}" alt=""><input type="text" data-phn="${i}" value="${esc(x.n)}" placeholder="${esc(P(T.s_phname))}"><button class="x" data-phd="${i}" aria-label="${esc(tp("del"))}">×</button></div>`).join("")}</div>`;
   if(stab==="words")h+=`<p class="note">${esc(tp("s_wnote"))}</p><textarea id="wtx" style="min-height:55vh">${esc(S.words.map(w=>w[0]+" / "+w[1]).join("\n"))}</textarea>`;
   if(stab==="more")h+=`<p class="note">${esc(tp("s_mnote"))}</p><textarea id="mtx">${esc(S.mins.map(m=>m[0][0]+" / "+m[0][1]+" vs "+m[1][0]+" / "+m[1][1]).join("\n"))}</textarea>
-    <h2 style="margin-top:14px">${t("s_bk")}</h2><p class="note">${esc(tp("s_bnote"))}</p><div class="bar" style="justify-content:flex-start"><button class="gold" id="bcopy">${t("s_copy")}</button></div><textarea id="btx" style="min-height:100px" placeholder="{ … }"></textarea><div class="bar" style="justify-content:flex-start"><button id="bload">${t("s_load")}</button><span class="sp"></span><button id="rsc">${t("s_rs")}</button><button id="rall">${t("s_all")}</button></div>`;
+    <h2 style="margin-top:14px">${t("s_bk")}</h2><p class="note">${esc(tp("s_bnote"))}</p><div class="bar" style="justify-content:flex-start"><button class="gold" id="bcopy">${t("s_copy")}</button></div><textarea id="btx" style="min-height:100px" placeholder="{ … }"></textarea><div class="bar" style="justify-content:flex-start"><button id="bload">${t("s_load")}</button><span class="sp"></span><button id="rsc">${t("s_rs")}</button><button id="rzero">${t("s_zero")}</button><button id="rall">${t("s_all")}</button></div>`;
   el.innerHTML=h;
   if($("phfile"))$("phfile").onchange=async e=>{for(const f of e.target.files){try{const img=await pxLoadFile(f);PIX.push({img,n:f.name.replace(/\.[^.]+$/,"").slice(0,40)})}catch(x){}}pxSavePix();setupBody()};
   if($("phbuilt"))$("phbuilt").onchange=e=>{S.pxBuilt=e.target.checked;S.pxord=[];save()};
@@ -4355,6 +4357,7 @@ function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
     if(b.dataset.delq!=null){S.qs.splice(+b.dataset.delq,1);S.qord=[];save();setupBody();return}
     if(b.id==="bcopy"){const out=clone(S);delete out.H;delete out.lad;const txt=JSON.stringify(out);$("btx").value=txt;navigator.clipboard?.writeText(txt).then(()=>toast(tp("s_copied")),()=>{$("btx").select()});return}
     if(b.id==="bload"){try{const o=JSON.parse($("btx").value);if(!o||!Array.isArray(o.players))throw 0;const keepH=S.H;/* a backup from before the win list doesn't wipe it */if(!Array.isArray(o.wins))o.wins=S.wins;S=fix(o);S.H=Object.assign(defS().H,{r:keepH.r+1});S.lad=null;clearMarks();save();toast(tp("s_loaded"));applyLang();R.setup()}catch(x){toast(tp("s_bad"))}return}
+    if(b.id==="rzero"){ask("c_zero",zeroAll);return}
     if(b.id==="rsc"||b.id==="rall"){const all=b.id==="rall";ask(all?"c_all":"c_reset",()=>{if(all){const wins=S.wins;S=fix(defS());S.wins=wins;S.lad=null}else{S.scores=S.scores.map(()=>0);S.night=false;S.won=null}clearMarks();save();toast("✓");applyLang();R.setup()})}}}
 
 /* ---------- chrome ---------- */
