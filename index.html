@@ -472,7 +472,7 @@ body{font-size:18px}
 /* top bar keeps only what is needed mid-game; everything else sits in the menu */
 .ctl{position:relative;gap:10px}
 .ctl>button.navb{display:flex;min-height:54px;padding:6px 18px}
-#bJoin b{font-size:19px;letter-spacing:.03em}
+#bJoin b{font-size:19px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.14);font-variant-numeric:tabular-nums}
 #bMenu[aria-expanded=true]{border-color:var(--gold)}
 #menu{display:none;position:absolute;right:0;top:calc(100% + 10px);width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 120px);overflow:auto;flex-direction:column;gap:4px;padding:12px;background:var(--card);border:2px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 #menu.open{display:flex}
@@ -669,7 +669,7 @@ body:has(#pxc) #lights div{animation:none!important}
   <button id="bHome" class="navb home" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span data-ib="home">처음으로</span></button>
   <div id="gtitle"></div>
   <div class="ctl">
-    <button id="bJoin" class="navb" aria-label="Join with phones"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v3M14 21h3M21 21v-.01"/></svg><b id="jcode"></b><span class="jl" data-ib="joinBtn">폰으로 참여하기</span></button>
+    <button id="bJoin" class="navb" aria-label="Join with phones"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v3M14 21h3M21 21v-.01"/></svg><span class="jl" data-ib="joinBtn">폰으로 참여하기</span><b id="jcount"></b></button>
     <button id="bEnd" class="navb end" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/></svg><span data-ib="end">게임 끝내기</span></button>
     <button id="bMenu" class="navb" aria-expanded="false" aria-controls="menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span data-ib="menu">메뉴</span></button>
     <div id="menu">
@@ -3089,7 +3089,7 @@ c_new:["Start a new game? Scores go back to 0, and this game won't add to the wi
 wl:["Win list","우승 기록"],wl_sub:["Every win of the whole visit. New games don't reset it.","가족이 함께한 모든 우승이에요. 새 게임을 해도 지워지지 않아요."],wl_none:["No wins yet. Finish a game to add the first one!","아직 우승이 없어요. 게임을 끝내면 첫 우승이 기록돼요!"],wl_fix:["Fix the numbers","숫자 고치기"],wl_ok:["Done fixing","고치기 끝"],c_reset:["Reset all scores to 0?","모든 점수를 0으로 할까요?"],c_all:["Erase everything and start over with the samples? Only the win list stays.","모두 지우고 처음 상태로 돌아갈까요? 우승 기록만 남아요."],
 c_lad:["A ladder is still being played. Start a new one?","아직 진행 중인 사다리가 있어요. 새로 시작할까요?"],lv_noans:["Nobody has answered yet","아직 아무도 답하지 않았어요"],p_badcode:["The code is 4 letters","코드는 영어 글자 4개예요"],champs:["Champions of the night","오늘의 공동 챔피언"],champ0:["Everyone ties at 0!","모두 0점, 무승부!"],stolen:["Taken from {n}","{n}님에게서 가져왔어요"],
 end_q:["Finish the game and see who won?","게임을 끝내고 우승자를 볼까요?"],pod_new:["Start a new game","새 게임 시작"],
-sp_big:["GAME TIME!","게임 시작!"],mus_on:["Music on","음악 켜짐"],mus_off:["Music off","음악 꺼짐"],
+sp_big:["GAME TIME!","게임 시작!"],
 tie_k:["It's a tie for first!","공동 1등이에요!"],tie_go:["Play the tie breaker","결승전으로 정하기"],tie_sh:["Share the crown","공동 우승"],
 tb_t:["Don't wake Santa!","산타를 깨우지 마세요!"],tb_tc:["Don't wake Grandpa!","할아버지를 깨우지 마세요!"],tb_s:["Take turns opening a present on your phone. Wake him up and you're out. Last one left wins!","차례대로 폰에서 선물을 여세요. 깨우면 탈락! 마지막까지 남으면 우승!"],
 tb_turn:["{n}, pick a present!","{n}, 선물을 고르세요!"],tb_ok:["Phew… still asleep!","휴… 아직 자요!"],tb_bad:["HE'S AWAKE! {n} is out!","깼다! {n} 탈락!"],
@@ -3128,7 +3128,7 @@ const main=p=>S.lang==="en"?(p[0]||p[1]):(p[1]||p[0]);
 /* ---------- state ---------- */
 function defS(){const st={v:3,pxn:10,pxc:0,pxg:{},lang:"both",players:["Player 1","Player 2","Player 3","Player 4","Player 5"].map((n,i)=>({n,c:PAL[i]})),
   prizes:["Gift card 상품권","Chocolate 초콜릿","$10","Lottery ticket 복권","Face masks 마스크팩"],scores:[0,0,0,0,0],
-  qs:clone(DQS),words:clone(DWORDS),mins:clone(DMIN),sound:true,music:true,voice:false,night:false,theme:"holiday",sbOn:false,seen:{},ladders:null,
+  qs:clone(DQS),words:clone(DWORDS),mins:clone(DMIN),sound:true,voice:false,night:false,theme:"holiday",sbOn:false,seen:{},ladders:null,
   lad:null,wins:[],won:null,wsrc:"players",wlist:"",wout:[],wrm:false,qord:[],qi:0,tsec:20,word:[],wi:0,csec:60,
   H:{g:null,r:Math.floor(Date.now()/1000)%1e8,ph:"idle",G:null,res:[],msg:["",""],last:null,t:0}};
   return st}
@@ -3158,7 +3158,7 @@ function fix(st){const d=defS();for(const k in d)if(st[k]===undefined)st[k]=d[k]
 function load(){let st=null;try{st=JSON.parse(localStorage.getItem("fgn26v3")||"null")}catch(e){}
   if(!st){st=defS();try{const o=JSON.parse(localStorage.getItem("fgn26")||"null");if(o&&Array.isArray(o.names)){st.players=o.names.slice(0,8).map((n,i)=>({n:String(n),c:PAL[i]}));st.prizes=(o.prizes||st.prizes).map(String);st.scores=(o.scores||[]).map(Number);if(o.lang)st.lang=o.lang}}catch(e){}}
   return fix(st)}
-let saveT=0;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem("fgn26v3",JSON.stringify(S))}catch(e){}},150)};
+let saveT=0;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{joinTag();try{localStorage.setItem("fgn26v3",JSON.stringify(S))}catch(e){}},150)};
 const N=()=>S.players.length;
 const nm=i=>(S.players[i]?.n||"").trim()||(pick(["Player ","참가자 "])+(i+1));
 const col=i=>S.players[i]?.c||PAL[i%8];
@@ -3282,7 +3282,7 @@ function theme(from=0){themeStop(.15);const m=mix();if(!m)return;const bus=m.a.c
   if(!from)via(intro);
   /* write the music a little ahead of time instead of all at once */
   const fill=()=>{const now=m.a.currentTime;while(n<TH_BARS.length&&t0+(n-from)*TH_BAR<now+3){const [f,...a]=TH_BARS[n];const at=Math.max(0,t0+(n-from)*TH_BAR-now);via(()=>f(a[0],at,...a.slice(1)));n++}
-    if(n>=TH_BARS.length&&now>t0+(n-from)*TH_BAR+3&&TH===x){themeStop(.1);if(view==="new"&&S.music)theme()}};
+    if(n>=TH_BARS.length&&now>t0+(n-from)*TH_BAR+3&&TH===x){themeStop(.1);if(view==="new")theme()}};
   x.tm=setInterval(fill,500);fill()}
 const PENT=[1046.5,1174.7,1318.5,1568,1760,2093,2349.3];
 const SND={
@@ -3469,7 +3469,7 @@ R.home=()=>{const prog=inProgress();
 /* ---------- new game: step 1 who's playing, step 2 pick a game ---------- */
 let nstep=1,nwIn=false,nwAdd=-1;
 /* the theme song plays from the entrance until a game opens, and starts over if they take their time */
-const songOn=()=>{if(S.music&&!TH)SND.theme()};
+const songOn=()=>{if(!TH)SND.theme()};
 /* big entrance: title drops in, then the player rows fly on while the theme starts */
 function splash(){songOn();if(!TH)SND.start();if(RM.matches)return 0;const el=document.createElement("div");el.id="splash";const w=main(T.sp_big);
   el.innerHTML=`<div class="in"><div class="em">${FEST()?"🎄🎁🎅":"🎲🏆🎉"}</div><div class="big">${[...w].map((c,k)=>`<i style="--k:${k}">${esc(c)}</i>`).join("")}</div>${S.lang==="both"?`<div class="sm">${esc(T.sp_big[0])}</div>`:""}</div>`;
@@ -3480,10 +3480,9 @@ R.new=()=>{const dots=`<div class="dots"><i class="${nstep===1?"on":""}"></i><i 
   const ent=nwIn;nwIn=false;const wait=ent?splash():0;if(!ent)songOn();
   $("view").innerHTML=`<div class="v wiz dance" style="max-width:1300px">${dots}<h1>${t("n_title")}</h1><p class="wsub">${esc(tp("n_sub"))}</p>
   <div class="lobby"><div><div class="plist" id="plist">${S.players.map((p,i)=>`<div class="nrow${ent||i===nwAdd?" fly":""}" style="--c:${col(i)};--k:${ent?i:0};--w:${wait}s;--fx:${i%2?"":"-"}110vw"><button class="av" data-col="${i}" style="--c:${col(i)};--k:${i}" aria-label="colour">${ini(nm(i))}</button><input type="text" id="pn${i}" data-pn="${i}" maxlength="24" value="${esc(/^Player \d+$/.test(p.n)?"":p.n)}" placeholder="${esc(nm(i))}">${pst(i,1)}<button class="x" data-delp="${i}" ${N()<=2?"disabled":""} aria-label="${esc(tp("del"))}">×</button></div>`).join("")}</div>
-  <div class="bar" style="margin-top:12px"><button id="nmus" aria-pressed="${!!S.music}">🎵 ${t(S.music?"mus_on":"mus_off")}</button><button class="gold" id="naddp" ${N()>=8?"disabled":""}>+ ${t("s_addp")}</button></div>
+  <div class="bar" style="margin-top:12px"><button class="gold" id="naddp" ${N()>=8?"disabled":""}>+ ${t("s_addp")}</button></div>
   <div class="bar gobar"><button class="pri big xl" id="ngo">${t("n_go")}</button></div></div><aside class="panel join" data-join>${joinHTML()}</aside></div></div>`;
   nwAdd=-1;const pl=$("plist");
-  $("nmus").onclick=()=>{S.music=!S.music;save();if(S.music)SND.theme();else themeStop();$("nmus").setAttribute("aria-pressed",S.music);$("nmus").innerHTML="🎵 "+t(S.music?"mus_on":"mus_off")};
   pl.oninput=e=>{const x=e.target;if(x.dataset.pn!=null){S.players[+x.dataset.pn].n=x.value;save();const a=x.parentNode.querySelector(".av");if(a)a.innerHTML=ini(nm(+x.dataset.pn))}};
   pl.onclick=e=>{const b=e.target.closest("button");if(!b)return;
     if(b.dataset.col!=null){const p=S.players[+b.dataset.col];p.c=PAL[(PAL.indexOf(p.c)+1)%PAL.length];save();SND.sparkle();R.new();return}
@@ -3946,7 +3945,8 @@ function inUpd(){const a=view==="trivia"&&!tShown?tAns():null,on=phoneSet();if($
   if($("pxin"))$("pxin").textContent=` · 📱 ${Object.keys(pxPhoneAns()).length} / ${on.size} ${P(T.px_phone)}`}
 function hostUpd(){for(const el of document.querySelectorAll("[data-ps]")){const x=pstIn(+el.dataset.ps,+el.dataset.lob);el.classList.toggle("off",!x.on);el.innerHTML=x.h}
   for(const el of document.querySelectorAll("[data-join]"))el.innerHTML=joinHTML();inUpd();joinTag();if(view==="wheel"&&!wSpin)wWhoDraw()}
-function joinTag(){$("jcode").textContent=(PEERMODE?hostCode()+" · ":"")+phoneCount()}
+/* phones connected / people in the game */
+function joinTag(){const c=phoneCount()+"/"+N();$("jcount").textContent=c;$("bJoin").setAttribute("aria-label",tp("joinBtn")+" "+c)}
 function showJoin(){if(view==="pixel")pxPause(true);$("modIn").innerHTML=`<div class="join" data-join>${joinHTML()}</div><button class="pri big" id="jok" style="width:100%;margin-top:14px">${t("got")}</button>`;$("mod").hidden=false;$("jok").onclick=modHide}
 /* players joining from their phones */
 const blankP=p=>!p.n.trim()||/^Player \d+$/.test(p.n.trim());
