@@ -3020,6 +3020,7 @@ ls_step:["Step","단계"],scores:["Scores","점수"],ls_round:["Turn","차례"],
 ls_add:["{n}, add one extra rung?","{n}님, 가로줄 하나 추가할까요?"],ls_addsub:["Choose a glowing number on your phone, or skip. Only one per player.","폰에서 빛나는 번호를 고르거나 건너뛰세요. 한 사람당 하나만!"],
 ls_skip:["No thanks","추가 안 함"],ls_quick:["Skip setup","설정 건너뛰기"],ls_lanew:["Lane","줄"],ls_open:["Open","빈 줄"],
 ls_go:["{n}'s turn!","{n}님 차례!"],ls_gosub:["Press Go on your phone to slide to your next stop.","폰에서 출발을 누르면 다음 칸까지 내려가요."],ls_gobtn:["Go","출발"],
+ls_swap:["{n}, swap ladders with who?","{n}님, 누구와 사다리를 바꿀까요?"],ls_swapsub:["Choose a player on your phone. You trade places on the board.","폰에서 상대를 고르세요. 두 사람의 자리가 서로 바뀌어요."],ls_swapbtn:["Choose who to swap with","바꿀 사람 고르기"],ls_swapped:["Ladders swapped!","사다리 교환!"],
 ls_end:["Everyone's at the bottom!","모두 도착했어요!"],ls_endsub:["Play again, or pick another ladder.","다시 하거나 다른 사다리를 골라요."],ls_endpk:["Time to pick the grand prizes, top score first.","이제 1등부터 최종 상품을 골라요."],
 g_land:["{n} landed on","{n}님이 도착한 곳"],g_stop:["🎁 SURPRISE STOP","🎁 깜짝 칸"],g_grand:["🏆 GRAND PRIZE","🏆 최종 상품"],g_bonus:["👑 BOTTOM BONUS","👑 도착 보너스"],g_cont:["Keep going","계속 가기"],g_next:["Next player","다음 사람"],g_done:["See the results","결과 보기"],
 px_full:["This device is out of space for photos","사진 저장 공간이 부족해요"],g_pixel:["Picture reveal","그림 맞히기"],d_pixel:["A hidden picture appears bit by bit. Guess it first!","숨은 그림이 조금씩 나타나요. 먼저 맞혀요!"],
@@ -3456,8 +3457,17 @@ const BONI={x2:"×2",p3:"+3",p2:"+2",p1:"+1",z:"0",m1:"−1",st:"⇄1"};
 let robbed=-1;
 function applyBonus(i,k){robbed=-1;const s=S.scores[i];if(k==="x2"){const d=Math.max(0,s);if(d)addPts(i,d,true);return d}const m={p3:3,p2:2,p1:1,z:0,m1:-1}[k];if(m!=null){if(m)addPts(i,m,true);return m}
   if(k==="st"){let L=-1;S.scores.forEach((v,j)=>{if(j!==i&&v>0&&(L<0||v>S.scores[L]))L=j});if(L>=0){robbed=L;addPts(L,-1,true)}addPts(i,1,true);return 1}return 0}
+/* a "swap ladders" stop, spotted by its wording so it also works when typed into a custom ladder */
+const isSwap=it=>!!it&&it.t.some(x=>/\b(swap|switch|trade|exchange)\b.*\b(ladder|lane)s?\b/i.test(x)||/(사다리|줄).*(바꾸|바꿔|교환)/.test(x));
+const swapWith=i=>S.players.map((_,j)=>j).filter(j=>j!==i&&!S.lad.done.includes(j));
+/* which stops each player really landed on; after a swap this no longer matches the path they are on */
+const ladGot=()=>S.lad.got||(S.lad.got=Object.fromEntries(S.players.map((_,i)=>[i,myStops(i).slice(0,S.lad.prog[i]||0).map(s=>({k:s.k}))])));
+/* trade the ladder and how far down it each one is, so both tokens change places exactly */
+function ladSwap(i,j){const L=S.lad;if(L.sw!==i||!swapWith(i).includes(j))return;
+  [L.lane[i],L.lane[j]]=[L.lane[j],L.lane[i]];[L.prog[i],L.prog[j]]=[L.prog[j]||0,L.prog[i]||0];delete L.sw;save();ac();SND.whoosh();SND.up();
+  banner(t("ls_swapped"),`${nm(i)} ⇄ ${nm(j)}`,"",2600);say([`${nm(i)} and ${nm(j)} swap ladders!`,`${nm(i)}, ${nm(j)} 사다리 교환!`]);ladBoard()}
 /* whose turn: setup (lane, then one extra rung or skip) for each player, then the run */
-function ladTurn(){const L=S.lad;for(const p of L.sord){if(L.lane[p]==null)return{k:"lane",p};if(!(p in L.add))return{k:"add",p}}let p=null;for(const q of L.sord)if(!L.done.includes(q)&&(p==null||(L.prog[q]||0)<(L.prog[p]||0)))p=q;return p==null?{k:"end"}:{k:"go",p}}
+function ladTurn(){const L=S.lad;for(const p of L.sord){if(L.lane[p]==null)return{k:"lane",p};if(!(p in L.add))return{k:"add",p}}if(L.sw!=null)return{k:"swap",p:L.sw};let p=null;for(const q of L.sord)if(!L.done.includes(q)&&(p==null||(L.prog[q]||0)<(L.prog[p]||0)))p=q;return p==null?{k:"end"}:{k:"go",p}}
 function ladCands(p){const L=S.lad;if(L.cand[p])return L.cand[p];const R=LROWS(),n=L.n,ok=[];for(let r=0;r<R;r++)for(let c=0;c<n-1;c++)if(!L.rungs.some(x=>x[0]===r&&Math.abs(x[1]-c)<=1))ok.push([r,c]);
   const pick4=[],usedR=new Set();for(const sp of shuffle(ok)){if(pick4.length>=4)break;if(usedR.has(sp[0]))continue;usedR.add(sp[0]);pick4.push(sp)}return L.cand[p]=pick4}
 R.ladder=()=>{ladMig();if(lstage==="edit"&&led)ladEdit();else if(lstage==="play"&&ladLive())(S.lad.pk?ladPicks():ladBoard());else{lstage="pick";ladPick()}if(view==="ladder")renderSB()};
@@ -3512,6 +3522,7 @@ function ladBoard(){const n=N(),L=S.lad;let tu=ladTurn();while(tu.k==="add"&&!la
   if(tu.k==="lane")card=`<span class="pill">${esc(P(T.ls_step))} ${L.sord.indexOf(tu.p)+1} / ${n}</span><div class="tx">${kick}${H(nmT("ls_lane",tu.p),T.ls_lanesub)}${pst(tu.p)}</div><div class="bar"><button id="lturn">⏭ ${t("auto_b")}</button><button id="lquick">${t("ls_quick")}</button></div>`;
   else if(tu.k==="add")card=`<span class="pill">${esc(P(T.ls_step))} ${L.sord.indexOf(tu.p)+1} / ${n}</span><div class="tx">${kick}${H(nmT("ls_add",tu.p),T.ls_addsub)}${pst(tu.p)}</div><div class="bar"><button id="lturn">⏭ ${t("auto_b")}</button><button id="lquick">${t("ls_quick")}</button></div>`;
   else if(tu.k==="go")card=`<span class="pill">${esc(P(T.ls_round))} ${(L.prog[tu.p]||0)+1}</span><div class="tx">${kick}${H(nmT("ls_go",tu.p),T.ls_gosub)}${pst(tu.p)}</div><div class="bar"><button id="lturn">⏭ ${t("auto_b")}</button></div>`;
+  else if(tu.k==="swap")card=`<span class="pill">⇄</span><div class="tx">${kick}${H(nmT("ls_swap",tu.p),T.ls_swapsub)}${pst(tu.p)}</div><div class="bar"><button id="lturn">⏭ ${t("auto_b")}</button></div>`;
   else card=`<span class="pill">🏁</span><div class="tx">${kick}${H(T.ls_end,isPk()&&L.pz.length?T.ls_endpk:T.ls_endsub)}</div><div class="bar">${isPk()&&L.pz.length?`<button class="gold big" id="lpk">👑 ${t("l_pickgo")}</button>`:""}<button class="${isPk()&&L.pz.length?"":"pri big"}" id="lnew2">${t("l_again")}</button></div>`;
   $("view").innerHTML=`<div class="v board"><div class="stepc">${card}</div>
   <div class="lgrid" id="ltop" inert style="--n:${n}"></div><div class="lfig" id="lfig" style="min-height:${240+L.ns*22}px"><span class="bow l">🎀</span><span class="bow r">🎀</span><svg id="lsvg"></svg></div>
@@ -3522,7 +3533,7 @@ function ladBoard(){const n=N(),L=S.lad;let tu=ladTurn();while(tu.k==="add"&&!la
   const again=()=>{if(ladBusy)return;const LL=ladById(L.pid)||{id:L.pid,name:L.name,prizes:L.pz,stops:L.st.map(s=>({x:s.t[0]===s.t[1]?s.t[0]:s.t.join(" / "),p:s.pts})),ns:L.ns,gp:L.gp};S.lad=newLad(LL);save();SND.whoosh();R.ladder()};
   $("lquick")&&($("lquick").onclick=()=>{const free=shuffle(Array.from({length:n},(_,c)=>c).filter(c=>!Object.values(L.lane).includes(c)));for(const p of L.sord){if(L.lane[p]==null)L.lane[p]=free.pop();if(!(p in L.add))L.add[p]=null}save();ac();SND.whoosh();ladBoard()});
   /* host helper for a missing phone: plays the turn at random, never by choice */
-  $("lturn")&&($("lturn").onclick=()=>{if(ladBusy||giftNow)return;const tu=ladTurn();ac();if(tu.k==="lane"){L.lane[tu.p]=shuffle(ladFree())[0];save();SND.join();ladBoard()}else if(tu.k==="add"){L.add[tu.p]=null;save();SND.tock();ladBoard()}else if(tu.k==="go")ladGo(tu.p)});
+  $("lturn")&&($("lturn").onclick=()=>{if(ladBusy||giftNow)return;const tu=ladTurn();ac();if(tu.k==="lane"){L.lane[tu.p]=shuffle(ladFree())[0];save();SND.join();ladBoard()}else if(tu.k==="add"){L.add[tu.p]=null;save();SND.tock();ladBoard()}else if(tu.k==="swap")ladSwap(tu.p,shuffle(swapWith(tu.p))[0]);else if(tu.k==="go")ladGo(tu.p)});
   $("lnew").onclick=()=>{if(ladBusy)return;if(ladInProgress())ask("c_lad",again);else again()};$("lnew2")&&($("lnew2").onclick=again);
   $("lpick").onclick=()=>{if(ladBusy)return;lstage="pick";SND.whoosh();R.ladder()};
   $("lpk")&&($("lpk").onclick=()=>{if(L.porder){L.pk=true;save();SND.whoosh();R.ladder()}else pickStart()});
@@ -3536,9 +3547,9 @@ const isPk=()=>S.lad?.gp==="pick";
 const pkPrize=i=>{const k=S.lad.picks?.[i];return k==null?"":k<0?pick(T.dud):P(splitBi(S.lad.pz[k]))};
 function ladBot(){const ends={};for(const i of S.lad.done)ends[trace(i).end]=i;
   if(isPk()){$("lbot").innerHTML=S.players.map((_,c)=>c in ends?`<div class="box op" style="--c:${col(ends[c])}"><div><b>${esc(nm(ends[c]))}</b>${esc(BONI[S.lad.bon[c]]||"")} · ${esc(P(BON[S.lad.bon[c]]||["",""]))}</div></div>`:`<div class="box cl">?</div>`).join("");
-    $("lres").innerHTML=S.lad.done.map(i=>`<span style="--c:${col(i)}"><b>${esc(nm(i))}</b>${myStops(i).map(s=>{const it=stopIt(s);return it?` · ★ ${esc(stopText(it))}`:""}).join("")}${pkPrize(i)?` · 🏆 ${esc(pkPrize(i))}`:""}</span>`).join("");return}
+    $("lres").innerHTML=S.lad.done.map(i=>`<span style="--c:${col(i)}"><b>${esc(nm(i))}</b>${(ladGot()[i]||[]).map(s=>{const it=stopIt(s);return it?` · ★ ${esc(stopText(it))}`:""}).join("")}${pkPrize(i)?` · 🏆 ${esc(pkPrize(i))}`:""}</span>`).join("");return}
   $("lbot").innerHTML=S.players.map((_,c)=>c in ends?`<div class="box op" style="--c:${col(ends[c])}"><div><b>${esc(nm(ends[c]))}</b>🏆 ${esc(ladPrize(c))}</div></div>`:`<div class="box cl">?</div>`).join("");
-  $("lres").innerHTML=S.lad.done.map(i=>`<span style="--c:${col(i)}"><b>${esc(nm(i))}</b>${myStops(i).map(s=>{const it=stopIt(s);return it?` · ★ ${esc(stopText(it))}`:""}).join("")} · 🏆 ${esc(ladPrize(trace(i).end))}</span>`).join("")}
+  $("lres").innerHTML=S.lad.done.map(i=>`<span style="--c:${col(i)}"><b>${esc(nm(i))}</b>${(ladGot()[i]||[]).map(s=>{const it=stopIt(s);return it?` · ★ ${esc(stopText(it))}`:""}).join("")} · 🏆 ${esc(ladPrize(trace(i).end))}</span>`).join("")}
 function ladGeom(){const ROWS=LROWS(),s=$("lsvg");const W=s.clientWidth,H=s.clientHeight,n=N();return{W,H,X:c=>W*(c+.5)/n,Y:r=>r<0?0:r>=ROWS?H:H*(r+.5)/ROWS}}
 const stopY=(Y,b)=>(Y(b)+Y(b+1))/2;
 function stopsSvg(){const {X,Y}=ladGeom();const owner={};for(const i of S.lad.done)for(const s of myStops(i))owner[s.b+":"+s.c]=i;
@@ -3590,7 +3601,7 @@ function ladPicks(){const L=S.lad,ord=L.porder||[],taken={};for(const [i,k] of O
 /* pause on a stop: big card on screen, points added automatically */
 let giftNow=null;
 let giftClose=()=>{};
-function giftPop({i,kick,title,pts,icon="🎁",btn,tone=0,sub="",hum=null}){return new Promise(res=>{giftNow={i,title};pushPresence();let g=$("gift");if(!g){g=document.createElement("div");g.id="gift";g.hidden=true;document.body.appendChild(g)}
+function giftPop({i,kick,title,pts,icon="🎁",btn,tone=0,sub="",hum=null}){return new Promise(res=>{giftNow={i,title,btn};pushPresence();let g=$("gift");if(!g){g=document.createElement("div");g.id="gift";g.hidden=true;document.body.appendChild(g)}
   const tt=S.lang==="both"&&title[0]&&title[1]&&title[0]!==title[1]?`<b>${esc(title[0])}</b><b class="ko">${esc(title[1])}</b>`:`<b>${esc(pick(title))}</b>`;
   g.innerHTML=`<div class="gcard" id="gcard"><div class="gk">${esc(P(kick))}</div><div class="gvis">${av(i)}<div class="gbox"><span>${icon}</span></div></div>
     <div class="grev"><div class="gwho">${esc(P(T.g_land.map(x=>x.replace("{n}",nm(i)))))}</div><div class="gtt">${tt}</div>${pts?`<div class="gpts ${pts>0?"up":"dn"}">${pts>0?"+":"−"}${Math.abs(pts)} ${esc(P(T.pts))}</div>`:""}${sub?`<div class="gsub">${sub}</div>`:""}</div>
@@ -3606,7 +3617,7 @@ function stopHit(i,s,auto){const it=stopIt(s);if(!it)return Promise.resolve();
   const el=$("st-"+s.b+"-"+s.c);if(el){const {X,Y}=ladGeom();el.outerHTML=stopMark(s,i,it,X,Y)}
   if(it.pts)addPts(i,it.pts,true);
   const title=(it.t[0]||it.t[1])?it.t:[stopText(it),stopText(it)];
-  return giftPop({i,kick:T.g_stop,title,pts:it.pts,icon:"🎁",btn:"g_next",tone:it.pts<0?-1:0,hum:it.pts<0?["lose",i]:null})}
+  return giftPop({i,kick:T.g_stop,title,pts:it.pts,icon:"🎁",btn:S.lad.sw===i?"ls_swapbtn":"g_next",tone:it.pts<0?-1:0,hum:it.pts<0?["lose",i]:null})}
 function ladGo(i){return new Promise(res=>{if(ladBusy||S.lad.done.includes(i)||S.lad.lane?.[i]==null){res();return}ac();ladBusy=true;pushPresence();
   const D=ladDist(i),p=S.lad.prog[i]||0,d0=p?D.stops[p-1].d:0,fin=p>=D.stops.length,d1=fin?D.L:D.stops[p].d,tr=trace(i);
   ladDraw(`<path id="lp" d="${ladPath(i)}" fill="none" stroke="${col(i)}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)" stroke-dasharray="${d0} ${D.L+60}"/><circle id="lc" r="16" fill="${col(i)}" stroke="#fff" stroke-width="4" filter="url(#gl)"/>`,i);
@@ -3615,7 +3626,7 @@ function ladGo(i){return new Promise(res=>{if(ladBusy||S.lad.done.includes(i)||S
     path.setAttribute("stroke-dasharray",`${l.toFixed(1)} ${D.L+60}`);const [x,y]=ptAt(D.pts,l);dot.setAttribute("cx",x);dot.setAttribute("cy",y);
     const k=D.seg.findIndex((s,j)=>l>=s.s&&(j===D.seg.length-1||l<D.seg[j+1].s));if(k!==si){si=k;if(D.seg[k]?.h)SND.tick();else SND.tock()}
     if(q<1){ladAnim=requestAnimationFrame(step);return}
-    if(!fin){S.lad.prog[i]=p+1;save();ladBusy=false;stopHit(i,D.stops[p].s).then(()=>{if(view==="ladder"&&lstage==="play")ladBoard();res()});return}
+    if(!fin){const s=D.stops[p].s;(ladGot()[i]||=[]).push({k:s.k});S.lad.prog[i]=p+1;if(isSwap(stopIt(s))&&swapWith(i).length)S.lad.sw=i;save();ladBusy=false;stopHit(i,s).then(()=>{if(view==="ladder"&&lstage==="play")ladBoard();res()});return}
     S.lad.done.push(i);save();ladBusy=false;ladTop();ladBot();ladDraw();
     const last=S.lad.done.length>=N(),btn=last?"g_done":"g_next";let pr;
     if(isPk()){const k=S.lad.bon[tr.end],d=applyBonus(i,k);pr=giftPop({i,kick:T.g_bonus,title:BON[k],pts:d,icon:"👑",btn,hum:d<0?["lose",i]:robbed>=0?["lose",robbed]:null,sub:robbed>=0?B(T.stolen.map(x=>x.replace("{n}",nm(robbed)))):"",tone:d<0?-1:d>0?1:0})}
@@ -3868,7 +3879,7 @@ function joinAs(id,n){n=String(n||"").trim().slice(0,24);if(!n||!/^[a-z0-9]{8}$/
 const H=()=>S.H;
 function hostSt(){if(held)return held;const h=H();return{g:h.g,r:h.r,ph:h.ph,G:gPub(),res:h.res,msg:h.msg,pl:(on=>S.players.map((p,i)=>({n:nm(i),c:col(i),id:p.id,on:on.has(i)})))(phoneSet()),add:canAdd()||S.players.some((p,i)=>blankP(p)),sc:S.scores,t:h.t}}
 let wasHost=false,myAct=null,actTm=0;const seenActs=new Set();
-function tvInfo(){if(view==="ladder"&&lstage==="play"&&ladLive()){const L=S.lad;if(L.pk){const p=pkCur();return{g:"ladder",k:p==null?"end":"pick",p:p??null,opts:pkLeft().map(k=>({k,t:splitBi(L.pz[k])}))}}const tu=ladBusy?{k:"busy"}:ladTurn();return{g:"ladder",k:tu.k,p:tu.p??null,free:tu.k==="lane"?ladFree():[],nc:tu.k==="add"?ladCands(tu.p).length:0,pop:giftNow}}
+function tvInfo(){if(view==="ladder"&&lstage==="play"&&ladLive()){const L=S.lad;if(L.pk){const p=pkCur();return{g:"ladder",k:p==null?"end":"pick",p:p??null,opts:pkLeft().map(k=>({k,t:splitBi(L.pz[k])}))}}const tu=ladBusy?{k:"busy"}:ladTurn();return{g:"ladder",k:tu.k,p:tu.p??null,free:tu.k==="lane"?ladFree():[],sw:tu.k==="swap"?swapWith(tu.p):[],nc:tu.k==="add"?ladCands(tu.p).length:0,pop:giftNow}}
   if(view==="pixel"){const {D,k}=pxCur();return{g:"pixel",r:pxR,ph:pxDone()?"done":pxPh,opts:pxOpt.map(o=>{try{return pxT_(D,o)}catch(e){return["",""]}}),ok:pxPh==="shown"?pxOpt.indexOf(k):-1}}
   if(view==="trivia"){const q=tq();if(q)return{g:"trivia",r:tR,ph:tShown?"shown":tRev||tSnap?"lock":"ask",q:q.q,o:q.o.slice(0,4),ok:tShown?ci(q.a,0,3):-1}}
   if(view==="wheel")return{g:"wheel",p:wWho(),busy:wSpin||!wItems().length};
@@ -3887,6 +3898,7 @@ function tvAct(i,a,v){if(i<0)return;
   if(a==="lane"&&tu.k==="lane"&&!Object.values(L.lane).includes(v)&&v>=0&&v<L.n){L.lane[i]=v;save();ac();SND.join();ladBoard()}
   else if(a==="add"&&tu.k==="add"){const sp=ladCands(i)[v];if(sp){L.rungs.push(sp.slice());L.xr.push([sp[0],sp[1],i]);L.add[i]=sp.slice();save();ac();SND.coin();SND.up();confetti(40);ladBoard()}}
   else if(a==="skip"&&tu.k==="add"){L.add[i]=null;save();SND.tock();ladBoard()}
+  else if(a==="swap"&&tu.k==="swap")ladSwap(i,v)
   else if(a==="go"&&tu.k==="go")ladGo(i)}
 const phoneCount=()=>phoneSet().size;
 function hostSync(){H().t=Date.now();save();pushPresence();if(view==="live")renderLive()}
@@ -4104,11 +4116,12 @@ function tvPhone(st){const tv=st.tv||{},pn=k=>st.pl?.[k]?.n||"?",ttl=TITLES[tv.g
   if(tv.g==="tb"){if(tv.p!==myIdx||tv.ph!=="ask")return look+(tv.ph==="ask"?others:"");return`${turn}<p class="q">${B(T.tb_turn.map(x=>x.replace("{n}",pn(tv.p))))}</p><div class="phtb">${(tv.box||[]).map((b,j)=>`<button data-act="tb" data-v="${j}" ${b?"disabled":""} aria-label="${j+1}">${b?esc(b):"🎁"}</button>`).join("")}</div>`}
   if(tv.g==="trivia"&&tv.o){const mine=myAns&&myAns.r==="tq"+tv.r?myAns.v:null,sh=tv.ph==="shown";
     return`${ttl}<p class="q" style="font-size:24px">${B(tv.q)}</p><div class="phopts">${tv.o.map((o,j)=>`<button data-ta="${j}" class="${sh?(j===tv.ok?"yes":"no"):mine===j?"on":""}" ${tv.ph!=="ask"?"disabled":""}><b>${"ABCD"[j]}</b> <span>${B(o)}</span></button>`).join("")}</div>${sh?(mine==null?"":`<p class="q">${mine===tv.ok?"🎉 "+t("px_right"):t("px_wrong")}</p>${mine===tv.ok?"":phBug()}`):mine!=null?`<p class="ok">${esc(tp("p_lock"))}</p>`:""}`}
-  if(tv.g==="ladder"){if(tv.pop&&tv.pop.i===myIdx)return`${ttl}<p class="q">${t("tv_landed")}</p><div class="res" style="font-size:38px;line-height:1.15">${B(tv.pop.title||["",""])}</div><button class="pri big" data-act="cont">▶ ${t("g_next")}</button>`;
+  if(tv.g==="ladder"){if(tv.pop&&tv.pop.i===myIdx)return`${ttl}<p class="q">${t("tv_landed")}</p><div class="res" style="font-size:38px;line-height:1.15">${B(tv.pop.title||["",""])}</div><button class="pri big" data-act="cont">▶ ${t(tv.pop.btn==="ls_swapbtn"?"ls_swapbtn":"g_next")}</button>`;
     if(tv.p===myIdx&&!tv.pop&&tv.k!=="end"){let h=ttl+turn;
       if(tv.k==="pick")h+=`<p class="q">${B(T.pk_turn.map(x=>x.replace("{n}",pn(tv.p))))}</p><div class="phopts">${(tv.opts||[]).map(o=>`<button data-act="pick" data-v="${+o.k}">🎁 <span>${B(o.t)}</span></button>`).join("")}</div>`;
       if(tv.k==="lane")h+=`<p class="q">${t("tv_lane")}</p><div class="who">${(tv.free||[]).map(c=>`<button data-act="lane" data-v="${c}">${esc(P(T.ls_lanew.map(w=>w+" "+(c+1))))}</button>`).join("")}</div>`;
       if(tv.k==="add")h+=`<p class="q">${t("tv_add")}</p><div class="who">${Array.from({length:tv.nc||0},(_,j)=>`<button data-act="add" data-v="${j}" style="font-family:var(--d);font-size:34px">${j+1}</button>`).join("")}</div><button data-act="skip">${t("ls_skip")}</button>`;
+      if(tv.k==="swap")h+=`<p class="q">${B(T.ls_swap.map(x=>x.replace("{n}",pn(tv.p))))}</p><div class="who">${(tv.sw||[]).map(j=>`<button data-act="swap" data-v="${+j}" style="--c:${esc(st.pl[j]?.c)}"><span class="av" style="--c:${esc(st.pl[j]?.c)}">${ini(pn(j))}</span>${esc(pn(j))}</button>`).join("")}</div>`;
       if(tv.k==="go")h+=`<button class="pri big xl" data-act="go" style="width:100%;min-height:120px;font-size:44px">▶ ${t("ls_gobtn")}</button>`;
       return h}
     return`${ttl}${look}${tv.p!=null&&tv.k!=="end"?others:""}`}
