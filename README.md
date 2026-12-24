@@ -32,7 +32,7 @@ No sign-in needed on the phones. Players, prizes and questions can be changed un
 
 ## Mind games · 두뇌 게임
 
-Five quick games, all played with one or two big buttons on the phone. Each phone shows the rule. A step plays by itself once every connected phone has answered, and nobody ever loses points.
+Five quick games, all played with one or two big buttons on the phone. Before a round, the TV shows three short steps, the points, and a looping example with animal players. Each phone shows the rule too. A step plays by itself once every connected phone has answered, and nobody ever loses points.
 
 | Game | How it works | Points |
 |---|---|---|
