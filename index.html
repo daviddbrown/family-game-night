@@ -103,10 +103,10 @@ label{font-weight:700}
 .lp.done{opacity:.45}
 .lfig{position:relative;flex:1;min-height:240px}
 .lfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.box{position:relative;min-height:clamp(70px,10vh,110px);border-radius:16px;display:grid;place-items:center;padding:8px;font-weight:900;font-size:clamp(13px,1.15vw,20px);line-height:1.25;overflow-wrap:anywhere;perspective:600px}
+.box{position:relative;min-height:clamp(70px,10vh,110px);border-radius:16px;display:grid;place-items:center;padding:8px;font-weight:900;font-size:clamp(13px,1.15vw,20px);line-height:1.25;overflow-wrap:anywhere}
 .box.cl{background:linear-gradient(90deg,transparent 44%,var(--gold) 44% 56%,transparent 56%),linear-gradient(180deg,transparent 36%,var(--gold) 36% 48%,transparent 48%),linear-gradient(180deg,#ff3b4f,#8f1224);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25);font-family:var(--d);font-size:clamp(24px,2.4vw,40px);color:#fff;text-shadow:0 2px 0 #5e0a16}
 .box.op{background:color-mix(in srgb,var(--c) 22%,#1a0c10);border:3px solid var(--c);animation:flip .7s ease both;box-shadow:0 0 30px color-mix(in srgb,var(--c) 50%,transparent)}
-@keyframes flip{from{transform:rotateY(90deg) scale(.8)}}
+@keyframes flip{from{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}}
 .box.op b{display:block;font-size:.75em;color:var(--c)}
 .lres{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .lres span{background:color-mix(in srgb,var(--c) 18%,transparent);border-left:5px solid var(--c);padding:4px 12px;border-radius:8px;font-weight:700}
@@ -378,6 +378,75 @@ body.phone #bEnd,body.phone #bHelp{display:none}
 @media(max-width:800px){.wwrap,.cwrap{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}.stn{position:static;flex-direction:row;flex-wrap:wrap}.qe .two{grid-template-columns:minmax(0,1fr)}.qe .oo{grid-template-columns:auto minmax(0,1fr)}.qe .oo input.ko{grid-column:2}}
 @media(max-width:600px){#logo span{display:none}.seg button{padding:4px 8px}.games{grid-template-columns:minmax(0,1fr)}.gc.wide{grid-column:auto}.opts{grid-template-columns:minmax(0,1fr)}.tok{flex-basis:46%}.tok .pm{display:none}.ctl>button{width:40px}#gtitle{display:none}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+
+/* ===== Holiday theme (default) ===== */
+:root[data-fest=holiday]{--bg:#05130c;--stage:#0a2015;--card:#0f2a1d;--card2:#153626;--ink:#fffaf0;--mute:#c3d5c8;--line:rgba(230,255,235,.16);--red:#d62839;--red2:#9e1424;--gold:#f2c14e}
+:root[data-fest=holiday] body::before{background:radial-gradient(60% 50% at 50% -8%,rgba(214,40,57,.34),transparent 70%),radial-gradient(45% 45% at 6% 112%,rgba(242,193,78,.18),transparent 70%),radial-gradient(45% 45% at 94% 112%,rgba(46,170,95,.28),transparent 70%),linear-gradient(180deg,#0b2417,#04100a)}
+:root[data-fest=holiday] body::after{opacity:.5}
+:root[data-fest=holiday] body{padding-top:24px}
+:root[data-fest=holiday] input[type=text],:root[data-fest=holiday] input[type=number],:root[data-fest=holiday] textarea,:root[data-fest=holiday] select{background:#08190f}
+#lights,#snow{display:none}
+:root[data-fest=holiday] #lights{display:flex;position:fixed;top:0;left:0;right:0;height:30px;z-index:45;pointer-events:none;justify-content:space-around;align-items:flex-start;overflow:hidden;
+  background:radial-gradient(120% 60px at 50% -34px,transparent 30px,rgba(20,40,28,.9) 31px 33px,transparent 34px) 0 0/80px 30px repeat-x}
+#lights i{width:13px;height:19px;margin-top:9px;border-radius:50% 50% 46% 46%;background:var(--b);box-shadow:0 0 12px 3px var(--b);position:relative;animation:twk 1.6s ease-in-out infinite alternate;animation-delay:var(--d)}
+#lights i::before{content:"";position:absolute;top:-5px;left:3px;width:7px;height:6px;border-radius:2px;background:#2a3a30}
+@keyframes twk{from{opacity:1;filter:brightness(1.15)}to{opacity:.45;filter:brightness(.7);box-shadow:0 0 4px 1px var(--b)}}
+:root[data-fest=holiday] #snow{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#snow i{position:absolute;top:-6vh;color:#fff;opacity:.75;font-style:normal;animation:fall linear infinite;text-shadow:0 0 6px rgba(255,255,255,.6)}
+@keyframes fall{to{transform:translate(var(--x),112vh) rotate(240deg)}}
+@media (prefers-reduced-motion:reduce){#snow{display:none!important}#lights i{animation:none}}
+:root[data-fest=holiday] .av[data-h]{position:relative;overflow:visible}
+:root[data-fest=holiday] .av[data-h]::before{content:"";position:absolute;left:2%;top:-46%;width:96%;height:70%;background:no-repeat center bottom/contain;pointer-events:none;z-index:1}
+:root[data-fest=holiday] .av[data-h="0"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath d='M8 32C12 12 30 2 46 8l8 12-4 2c-4-6-10-8-14-6 4 6 8 12 12 16z' fill='%23d62839'/%3E%3Crect x='4' y='28' width='48' height='10' rx='5' fill='%23fff'/%3E%3Ccircle cx='52' cy='21' r='5' fill='%23fff'/%3E%3C/svg%3E")}
+:root[data-fest=holiday] .av[data-h="1"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cg stroke='%23a0622d' stroke-width='4.5' stroke-linecap='round' fill='none'%3E%3Cpath d='M20 39C15 27 11 18 7 6M13 21 3 18M16 29 6 31M10 12 15 4'/%3E%3Cpath d='M40 39C45 27 49 18 53 6M47 21l10-3M44 29l10 2M50 12 45 4'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-fest=holiday] .av[data-h="2"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath d='M30 1 50 31H10z' fill='%231f9d55'/%3E%3Cpath d='M30 1 43 21H17z' fill='%2328b866'/%3E%3Crect x='6' y='29' width='48' height='9' rx='4.5' fill='%23d62839'/%3E%3Ccircle cx='30' cy='3' r='4' fill='%23f2c14e'/%3E%3C/svg%3E")}
+:root[data-fest=holiday] .av[data-h="3"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath d='M30 30C18 12 5 15 9 28c3 9 14 6 21 2zM30 30c12-18 25-15 21-2-3 9-14 6-21 2z' fill='%23d62839'/%3E%3Cpath d='M28 32 22 40M32 32l6 8' stroke='%23d62839' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='30' r='5.5' fill='%239e1424'/%3E%3C/svg%3E")}
+.bow{display:none}
+:root[data-fest=holiday] .bow{display:block;position:absolute;top:-22px;font-size:clamp(28px,2.6vw,46px);z-index:2;pointer-events:none}
+.bow.l{left:-10px;transform:rotate(-14deg)}.bow.r{right:-10px;transform:rotate(14deg)}
+/* ladder: step card, lane slots, extra rungs */
+.stepc{display:flex;align-items:center;gap:clamp(10px,1.6vw,24px);background:linear-gradient(180deg,var(--card2),var(--card));border:3px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:24px;padding:12px clamp(14px,1.6vw,24px);margin:0 auto 6px;width:min(1400px,100%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.stepc .pill{flex:none;background:var(--gold);color:#1d1400;font-weight:900;border-radius:999px;padding:8px 18px;font-size:clamp(14px,1.2vw,20px);white-space:nowrap}
+.stepc .tx{flex:1;text-align:left}
+.stepc h2{margin:0;font-size:clamp(22px,2.4vw,40px);color:var(--ink)}
+.stepc h2 small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:.5em;opacity:.8;font-weight:700;margin-top:2px}
+.stepc p{margin:2px 0 0;color:var(--mute);font-size:clamp(14px,1.15vw,19px)}
+.stepc .bar{flex:none;margin:0;flex-wrap:wrap;justify-content:flex-end}
+.stepc .kick{font-size:clamp(12px,1vw,16px);color:var(--gold);font-weight:900;letter-spacing:.04em}
+@media (max-width:800px){.stepc{flex-wrap:wrap}.stepc .tx{flex-basis:100%}.lp.slot .sl2{display:none}.stepc .bar{width:100%;justify-content:stretch}.stepc .bar button{flex:1}}
+.lp.slot{border:3px dashed color-mix(in srgb,var(--gold) 60%,transparent);border-radius:18px;min-height:clamp(70px,8vw,112px);justify-content:center;color:var(--gold);font-weight:900;font-size:clamp(13px,1.1vw,19px);line-height:1.3}
+.lp.slot.can{background:color-mix(in srgb,var(--gold) 12%,transparent);animation:pulse 1.4s ease-in-out infinite}
+.lp.slot:disabled{opacity:.55}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 30%,transparent)}}
+.lp.turn .av{box-shadow:0 0 0 5px var(--gold),0 0 30px var(--gold)}
+.lfig .cand{cursor:pointer}
+.lfig .cand circle{animation:pulse2 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse2{50%{transform:scale(1.18)}}
+/* gift pop-up when a player lands on a stop */
+#gift{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(3,10,6,.74);backdrop-filter:blur(6px);padding:14px}
+.gcard{width:min(780px,94vw);max-height:94vh;overflow:auto;background:linear-gradient(180deg,#fffaf0,#f6ead2);color:#1b2a20;border:7px solid var(--gold);border-radius:36px;padding:clamp(18px,3vw,38px);text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.6);animation:gpop .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes gpop{from{transform:scale(.45) translateY(60px);opacity:0}}
+.gk{display:inline-block;background:#f3e2b0;color:#3a2a00;border-radius:999px;padding:8px 22px;font-weight:900;letter-spacing:.05em;font-size:clamp(15px,1.4vw,22px)}
+.gvis{display:flex;justify-content:center;align-items:center;gap:clamp(18px,3vw,44px);margin:clamp(14px,2vw,26px) 0 8px}
+:root[data-fest=holiday] .gvis{margin-top:clamp(40px,5vw,64px)}
+.gvis .av{width:clamp(84px,9vw,136px);height:clamp(84px,9vw,136px);font-size:clamp(38px,4vw,62px)}
+.gbox{position:relative;width:clamp(96px,10vw,150px);height:clamp(96px,10vw,150px);display:grid;place-items:center;font-size:clamp(76px,8vw,124px);line-height:1;animation:gshake .75s ease-in-out}
+.gbox span{position:relative;z-index:1}
+.gbox::before{content:"";position:absolute;inset:-70%;border-radius:50%;background:repeating-conic-gradient(rgba(242,193,78,.6) 0 9deg,transparent 9deg 27deg);-webkit-mask:radial-gradient(circle,#000 22%,transparent 68%);mask:radial-gradient(circle,#000 22%,transparent 68%);opacity:0;transform:scale(.2)}
+.gcard.open .gbox::before{animation:rays 1.6s ease-out forwards}
+.gcard.open .gbox span{animation:gjump .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gshake{0%,100%{transform:rotate(0)}12%{transform:rotate(-13deg) scale(1.04)}26%{transform:rotate(11deg)}40%{transform:rotate(-9deg) scale(1.08)}54%{transform:rotate(7deg)}68%{transform:rotate(-4deg) scale(1.1)}84%{transform:rotate(2deg)}}
+@keyframes rays{to{opacity:1;transform:scale(1) rotate(50deg)}}
+@keyframes gjump{40%{transform:scale(1.4) translateY(-16px)}}
+.grev{opacity:0;transform:translateY(18px) scale(.95);transition:opacity .4s,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.gcard.open .grev{opacity:1;transform:none}
+.gwho{font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#4d5d52;font-size:clamp(15px,1.4vw,22px)}
+.gtt b{display:block;font-family:var(--d);font-weight:400;font-size:clamp(38px,5vw,80px);line-height:1.08;color:#0f2a1d;margin:.12em 0;word-break:keep-all;overflow-wrap:anywhere}
+.gtt b.ko{color:#b3192c;font-size:clamp(30px,3.8vw,62px)}
+.gpts{display:inline-block;margin:10px 0 2px;font-family:var(--d);font-size:clamp(28px,3vw,48px);padding:4px 24px;border-radius:999px}
+.gpts.up{background:#d6f5e1;color:#0b7a3c}.gpts.dn{background:#fde0e3;color:#b3192c}
+.gsub{background:#fbf3e4;border:2px solid #eadbbd;border-radius:18px;padding:12px 16px;margin:14px 0 0;font-size:clamp(16px,1.4vw,22px);color:#3a3a2a}
+#gnext{margin-top:22px;width:100%;background:linear-gradient(180deg,#1f5238,#0f2a1d);border-color:#2f7550;box-shadow:0 6px 0 #04140b;color:#fff}
 </style>
 </head>
 <body>
@@ -2764,6 +2833,13 @@ le_gpq:["How are the grand prizes given out?","최종 상품은 어떻게 나눌
 le_przsub2:["After everyone goes down the ladder, the player with the most points picks a prize first, then the next highest, and so on. If there are fewer prizes than players, the rest get “Better luck next time”.","모두 사다리를 내려간 뒤, 점수가 가장 높은 사람부터 상품을 골라요. 상품이 참가자보다 적으면 나머지는 “꽝”이에요."],
 l_grandp:["Grand prizes: top scorer picks first","최종 상품: 1등부터 골라요"],l_pickgo:["Pick the grand prizes","최종 상품 고르기"],l_alldown:["Everyone's down!","모두 도착!"],l_alldowns:["Time to pick the grand prizes","이제 최종 상품을 골라요"],
 pk_turn:["{n}, pick your prize!","{n}님, 상품을 고르세요!"],pk_sub:["Most points picks first. Ties are in random order.","점수가 높은 사람부터 골라요. 동점이면 무작위 순서예요."],pk_done:["Here's who won what","최종 상품 결과"],pk_undo:["Undo last pick","마지막 선택 취소"],pk_board:["Back to the ladder","사다리로 돌아가기"],
+th_t:["Look","테마"],th_h:["🎄 Holiday","🎄 크리스마스"],th_c:["🎭 Classic","🎭 기본"],
+ls_step:["Step","단계"],ls_lane:["{n}, pick your starting lane!","{n}님, 출발할 줄을 고르세요!"],ls_lanesub:["Tap an open spot at the top of the ladder.","사다리 위쪽 빈칸을 누르세요."],
+ls_add:["{n}, add one extra rung?","{n}님, 가로줄 하나 추가할까요?"],ls_addsub:["Tap a glowing + on the ladder, or skip. Only one per player.","사다리 위 빛나는 +를 누르거나 건너뛰세요. 한 사람당 하나만!"],
+ls_skip:["No thanks","추가 안 함"],ls_auto:["Pick lanes for everyone","줄 자동 배정"],ls_quick:["Skip setup","설정 건너뛰기"],ls_lanew:["Lane","줄"],ls_open:["Pick","선택"],
+ls_go:["{n}'s turn!","{n}님 차례!"],ls_gosub:["Press Go to slide down the ladder.","출발을 누르면 사다리를 내려가요."],ls_gobtn:["Go","출발"],
+ls_end:["Everyone's at the bottom!","모두 도착했어요!"],ls_endsub:["Play again, or pick another ladder.","다시 하거나 다른 사다리를 골라요."],ls_endpk:["Time to pick the grand prizes, top score first.","이제 1등부터 최종 상품을 골라요."],
+g_land:["{n} landed on","{n}님이 도착한 곳"],g_stop:["🎁 SURPRISE STOP","🎁 깜짝 칸"],g_grand:["🏆 GRAND PRIZE","🏆 최종 상품"],g_bonus:["👑 BOTTOM BONUS","👑 도착 보너스"],g_cont:["Keep going","계속 가기"],g_next:["Next player","다음 사람"],g_done:["See the results","결과 보기"],
 le_need:["Add at least one stop, or go back and choose 0 stops","칸을 하나 이상 추가하거나, 0개로 바꾸세요"],le_saved:["Saved","저장했어요"],
 l_again:["New ladder, same setup","같은 설정으로 새 사다리"],l_other:["Choose another ladder","다른 사다리 고르기"],s_ladders:["Ladders","사다리"],s_ladnote:["Your saved ladders. Each has its own grand prizes and stops.","저장된 사다리예요. 사다리마다 최종 상품과 중간 칸이 따로 있어요."],l_stops:["Stops on the way","중간 칸 수"],l_grand:["Grand prize","최종 상품"],l_stop:["Stop!","도착!"],
 l_restart:["Make a new ladder with this many stops? The current one is cleared.","이 개수로 새 사다리를 만들까요? 지금 사다리는 지워져요."],
@@ -2778,7 +2854,7 @@ c_new:["Start a new game? Everyone's score goes back to 0.","새 게임을 시�
 end_q:["Finish the game and see who won?","게임을 끝내고 우승자를 볼까요?"],pod_new:["Start a new game","새 게임 시작"],
 };
 const HOW={
-ladder:[["Pick a saved ladder, or make a new one. Setup walks you through name, grand prizes and stops.","저장된 사다리를 고르거나 새로 만드세요. 이름, 최종 상품, 중간 칸을 차례로 안내해요."],["Tap a player's circle. On the way down, the line stops at surprise spots.","참가자 동그라미를 누르세요. 내려가는 길에 깜짝 칸에 멈춰요."],["At the bottom, they win their grand prize!","맨 아래에서 최종 상품을 받아요!"]],
+ladder:[["Pick a saved ladder, or make a new one.","저장된 사다리를 고르거나 새로 만드세요."],["Each player picks a starting lane, then may add one extra rung (or skip).","각자 출발할 줄을 고르고, 가로줄 하나를 추가하거나 건너뛰어요."],["Press Go! Every surprise stop pops open on the way down, and the bottom holds the grand prize.","출발! 내려가는 길에 깜짝 칸이 열리고, 맨 아래에 최종 상품이 있어요."]],
 wheel:[["Choose what goes on the wheel: players, prizes or your own list.","돌림판에 넣을 것을 골라요: 참가자, 상품, 직접 입력."],["Press the big SPIN button.","큰 '돌려라!' 버튼을 누르세요."],["Wherever the arrow stops wins!","화살표가 멈춘 곳이 당첨!"]],
 trivia:[["Read the question out loud.","문제를 소리 내어 읽어 주세요."],["Everyone shouts their answer, then press Reveal answer.","모두 답을 외친 다음 '정답 공개'를 누르세요."],["Tap the name of everyone who got it right. They get 1 point.","맞힌 사람 이름을 누르면 1점을 받아요."]],
 charades:[["One person acts. Only they tap the card to see the word.","한 사람이 설명해요. 그 사람만 카드를 눌러 단어를 봐요."],["Press Start and act it out. No talking!","'시작'을 누르고 몸으로 표현해요. 말하면 안 돼요!"],["Whoever guesses first: tap their name for 1 point.","먼저 맞힌 사람 이름을 누르면 1점!"]],
@@ -2815,7 +2891,7 @@ const main=p=>S.lang==="en"?(p[0]||p[1]):(p[1]||p[0]);
 /* ---------- state ---------- */
 function defS(){const st={v:3,lang:"both",players:["Player 1","Player 2","Player 3","Player 4","Player 5"].map((n,i)=>({n,c:PAL[i]})),
   prizes:["Gift card 상품권","Chocolate 초콜릿","₩10,000","Lottery ticket 복권","Face masks 마스크팩"],scores:[0,0,0,0,0],
-  qs:clone(DQS),words:clone(DWORDS),mins:clone(DMIN),sound:true,voice:false,night:false,seen:{},ladders:null,
+  qs:clone(DQS),words:clone(DWORDS),mins:clone(DMIN),sound:true,voice:false,night:false,theme:"holiday",seen:{},ladders:null,
   lad:null,wsrc:"players",wlist:"",wout:[],wrm:false,qord:[],qi:0,tsec:20,word:[],wi:0,csec:60,
   H:{g:null,r:0,ph:"idle",i:0,lot:0,co:{},res:[],msg:["",""],loc:{},last:null,liar:null,t:0}};
   return st}
@@ -2839,7 +2915,7 @@ const N=()=>S.players.length;
 const nm=i=>(S.players[i]?.n||"").trim()||(pick(["Player ","참가자 "])+(i+1));
 const col=i=>S.players[i]?.c||PAL[i%8];
 const ini=n=>{const m=/^(Player|참가자)\s*(\d+)$/.exec(String(n).trim());return esc(m?m[2]:([...String(n).trim()][0]||"?").toUpperCase())};
-const av=(i,cls="")=>`<span class="av ${cls}" style="--c:${col(i)}">${ini(nm(i))}</span>`;
+const av=(i,cls="")=>`<span class="av ${cls}" data-h="${i%4}" style="--c:${col(i)}">${ini(nm(i))}</span>`;
 
 /* ---------- sound ---------- */
 let AC=null;
@@ -3027,14 +3103,25 @@ function newLad(L){const n=N(),r=[],ROWS=rowsFor(L.ns);for(let row=0;row<ROWS;ro
   for(let c=0;c<n-1;c++)if(!r.some(x=>x[1]===c)){for(let tries=0;tries<30;tries++){const row=Math.random()*ROWS|0;if(!r.some(x=>x[0]===row&&Math.abs(x[1]-c)<=1)){r.push([row,c]);break}}}
   const st=stopsOf(L),stops=[];if(st.length){let bag=[];for(const b of bands(ci(L.ns,0,MAXSTOPS),ROWS))for(let c=0;c<n;c++){if(!bag.length)bag=shuffle([...st.keys()]);stops.push({b,c,k:bag.pop()})}}
   const pz=(L.prizes||[]).map(p=>String(p).trim()).filter(Boolean);
-  return{n,pid:L.id,name:L.name,rungs:r,done:[],ord:shuffle(Array.from({length:n},(_,i)=>i)),hide:L.hide!==false,stops,st,pz,ns:ci(L.ns,0,MAXSTOPS),rows:ROWS,gp:L.gp==='pick'?'pick':'luck'}}
+  return{n,pid:L.id,name:L.name,rungs:r,done:[],ord:shuffle(Array.from({length:n},(_,i)=>i)),hide:false,stops,st,pz,ns:ci(L.ns,0,MAXSTOPS),rows:ROWS,gp:L.gp==='pick'?'pick':'luck',sord:Array.from({length:n},(_,i)=>i),lane:{},add:{},xr:[],cand:{},bon:shuffle(Array.from({length:n},(_,k)=>BONK[k%BONK.length]))}}
 function ladPrize(slot){const k=S.lad.ord[slot];const p=(S.lad.pz?.[k]||"").trim();return p?P(splitBi(p)):pick(T.dud)}
-function trace(i){const ROWS=LROWS();let c=i;const pts=[[c,-1]],cols=[];for(let r=0;r<ROWS;r++){if(S.lad.rungs.some(x=>x[0]===r&&x[1]===c)){pts.push([c,r],[c+1,r]);c++}else if(S.lad.rungs.some(x=>x[0]===r&&x[1]===c-1)){pts.push([c,r],[c-1,r]);c--}cols.push(c)}pts.push([c,ROWS]);return{end:c,pts,cols}}
+function trace(i){const ROWS=LROWS();let c=S.lad.lane?.[i]??i;const pts=[[c,-1]],cols=[];for(let r=0;r<ROWS;r++){if(S.lad.rungs.some(x=>x[0]===r&&x[1]===c)){pts.push([c,r],[c+1,r]);c++}else if(S.lad.rungs.some(x=>x[0]===r&&x[1]===c-1)){pts.push([c,r],[c-1,r]);c--}cols.push(c)}pts.push([c,ROWS]);return{end:c,pts,cols}}
 const myStops=i=>{const tr=trace(i);return(S.lad.stops||[]).filter(s=>tr.cols[s.b]===s.c).sort((a,b)=>a.b-b.b)};
 let ladBusy=false,ladAnim=null,lstage="pick",ladNext=null,led=null,lstep=1;
 const ladLive=()=>S.lad&&S.lad.st&&S.lad.n===N();
-const ladInProgress=()=>ladLive()&&S.lad.done.length>0&&S.lad.done.length<S.lad.n;
-R.ladder=()=>{if(lstage==="edit"&&led)ladEdit();else if(lstage==="play"&&ladLive())(S.lad.pk?ladPicks():ladBoard());else{lstage="pick";ladPick()}if(view==="ladder")renderSB()};
+const ladInProgress=()=>ladLive()&&(S.lad.done.length>0||Object.keys(S.lad.lane||{}).length>0)&&S.lad.done.length<S.lad.n;
+function ladMig(){const L=S.lad;if(!L||L.lane)return;const id=Array.from({length:L.n},(_,i)=>i);L.sord=id;L.lane=Object.fromEntries(id.map(i=>[i,i]));L.add=Object.fromEntries(id.map(i=>[i,null]));L.xr=[];L.cand={};L.hide=false;L.bon=L.bon||shuffle(id.map(k=>BONK[k%BONK.length]))}
+/* bottom bonuses for the "top scorer picks" version */
+const BONK=["x2","p3","st","p2","z","p1","m1"];
+const BON={x2:["Double your points!","점수 2배!"],p3:["+3 bonus points","보너스 3점"],p2:["+2 bonus points","보너스 2점"],p1:["+1 bonus point","보너스 1점"],z:["Safe! No change","무사 통과!"],m1:["Oops! −1 point","앗! 1점 감점"],st:["Steal 1 point from the leader","1등에게서 1점 뺏기"]};
+const BONI={x2:"×2",p3:"+3",p2:"+2",p1:"+1",z:"0",m1:"−1",st:"⇄1"};
+function applyBonus(i,k){const s=S.scores[i];if(k==="x2"){const d=Math.max(0,s);if(d)addPts(i,d);return d}const m={p3:3,p2:2,p1:1,z:0,m1:-1}[k];if(m!=null){if(m)addPts(i,m);return m}
+  if(k==="st"){let L=-1;S.scores.forEach((v,j)=>{if(j!==i&&v>0&&(L<0||v>S.scores[L]))L=j});if(L>=0)addPts(L,-1);addPts(i,1);return 1}return 0}
+/* whose turn: setup (lane, then one extra rung or skip) for each player, then the run */
+function ladTurn(){const L=S.lad;for(const p of L.sord){if(L.lane[p]==null)return{k:"lane",p};if(!(p in L.add))return{k:"add",p}}const p=L.sord.find(q=>!L.done.includes(q));return p==null?{k:"end"}:{k:"go",p}}
+function ladCands(p){const L=S.lad;if(L.cand[p])return L.cand[p];const R=LROWS(),n=L.n,ok=[];for(let r=0;r<R;r++)for(let c=0;c<n-1;c++)if(!L.rungs.some(x=>x[0]===r&&Math.abs(x[1]-c)<=1))ok.push([r,c]);
+  const pick4=[],usedR=new Set();for(const sp of shuffle(ok)){if(pick4.length>=4)break;if(usedR.has(sp[0]))continue;usedR.add(sp[0]);pick4.push(sp)}return L.cand[p]=pick4}
+R.ladder=()=>{ladMig();if(lstage==="edit"&&led)ladEdit();else if(lstage==="play"&&ladLive())(S.lad.pk?ladPicks():ladBoard());else{lstage="pick";ladPick()}if(view==="ladder")renderSB()};
 function playLadder(id){const L=ladById(id);if(!L)return;S.lad=newLad(L);save();lstage="play";SND.whoosh();R.ladder()}
 function prepEdit(id){const L=id?ladById(id):null;led=L?clone(L):{id:"l"+Date.now().toString(36),name:"",prizes:Array.from({length:N()},()=>""),stops:DSTOPS.map(rowFromLine),ns:2,hide:true,_new:1};lstep=1;lstage="edit"}
 function editLadder(id){prepEdit(id);R.ladder()}
@@ -3082,26 +3169,42 @@ function ladEdit(){const L=led,steps=5,dots=`<div class="dots">${Array.from({len
 const nsDesc=n=>n?P(T.le_nsd.map(x=>x.replace("{n}",n))):P(T.le_ns0);
 
 /* the board */
-function ladBoard(){const n=N();
-  $("view").innerHTML=`<div class="v board"><p class="hint"><b style="color:var(--gold)">${esc(P(splitBi(S.lad.name)))}</b> · ${esc(pick(T.l_hint))}</p>
-  <div class="lgrid" id="ltop" style="--n:${n}"></div><div class="lfig" id="lfig" style="min-height:${240+S.lad.ns*22}px"><svg id="lsvg"></svg></div>
-  <div class="grand">${S.lad.gp==="pick"?"👑 "+esc(tp("l_grandp")):"🏆 "+esc(tp("l_grand"))}</div><div class="lgrid" id="lbot" style="--n:${n}"></div>
+function ladBoard(){const n=N(),L=S.lad,tu=ladTurn();
+  const nmT=(k,p)=>T[k].map(x=>x.replace("{n}",nm(p)));
+  const H=(pair,sub)=>`<h2>${esc(main(pair))}${S.lang==="both"?`<small>${esc(pair[0])}</small>`:""}</h2>${sub?`<p>${esc(P(sub))}</p>`:""}`;
+  let card="";const kick=`<div class="kick">${esc(P(splitBi(L.name)))}</div>`;
+  if(tu.k==="lane")card=`<span class="pill">${esc(P(T.ls_step))} ${L.sord.indexOf(tu.p)+1} / ${n}</span><div class="tx">${kick}${H(nmT("ls_lane",tu.p),T.ls_lanesub)}</div><div class="bar"><button class="gold big" id="lauto">🎲 ${t("ls_auto")}</button><button id="lquick">${t("ls_quick")}</button></div>`;
+  else if(tu.k==="add")card=`<span class="pill">${esc(P(T.ls_step))} ${L.sord.indexOf(tu.p)+1} / ${n}</span><div class="tx">${kick}${H(nmT("ls_add",tu.p),T.ls_addsub)}</div><div class="bar"><button class="big" id="lskip">${t("ls_skip")}</button><button id="lquick">${t("ls_quick")}</button></div>`;
+  else if(tu.k==="go")card=`<span class="pill">▶ ${L.done.length+1} / ${n}</span><div class="tx">${kick}${H(nmT("ls_go",tu.p),T.ls_gosub)}</div><div class="bar"><button class="pri big xl" id="lgo">▶ ${t("ls_gobtn")}</button></div>`;
+  else card=`<span class="pill">🏁</span><div class="tx">${kick}${H(T.ls_end,isPk()&&L.pz.length?T.ls_endpk:T.ls_endsub)}</div><div class="bar">${isPk()&&L.pz.length?`<button class="gold big" id="lpk">👑 ${t("l_pickgo")}</button>`:""}<button class="${isPk()&&L.pz.length?"":"pri big"}" id="lnew2">${t("l_again")}</button></div>`;
+  $("view").innerHTML=`<div class="v board"><div class="stepc">${card}</div>
+  <div class="lgrid" id="ltop" style="--n:${n}"></div><div class="lfig" id="lfig" style="min-height:${240+L.ns*22}px"><span class="bow l">🎀</span><span class="bow r">🎀</span><svg id="lsvg"></svg></div>
+  <div class="grand">${isPk()?"👑 "+esc(P(["Bottom bonus","도착 보너스"])):"🏆 "+esc(tp("l_grand"))}</div><div class="lgrid" id="lbot" style="--n:${n}"></div>
   <div class="lres" id="lres"></div>
-  <div class="bar">${S.lad.gp==="pick"&&S.lad.pz.length&&S.lad.done.length>=N()?`<button class="gold big" id="lpk">👑 ${t("l_pickgo")}</button>`:""}<button id="lnew">${t("l_again")}</button><button id="lpick">${t("l_other")}</button>
-  <label class="chk"><input type="checkbox" id="lhide" ${S.lad.hide?"checked":""}><span>${t("l_hide")}</span></label></div></div>`;
+  <div class="bar"><button id="lnew">${t("l_again")}</button><button id="lpick">${t("l_other")}</button></div></div>`;
   ladTop();ladBot();ladDraw();
-  $("ltop").onclick=e=>{const b=e.target.closest("[data-t]");if(b)ladGo(+b.dataset.t)};
-  $("lnew").onclick=()=>{if(ladBusy)return;const L=ladById(S.lad.pid)||{id:S.lad.pid,name:S.lad.name,prizes:S.lad.pz,stops:S.lad.st.map(s=>({x:s.t[0]===s.t[1]?s.t[0]:s.t.join(" / "),p:s.pts})),ns:S.lad.ns,hide:S.lad.hide,gp:S.lad.gp};S.lad=newLad(L);save();SND.whoosh();R.ladder()};
+  const again=()=>{if(ladBusy)return;const LL=ladById(L.pid)||{id:L.pid,name:L.name,prizes:L.pz,stops:L.st.map(s=>({x:s.t[0]===s.t[1]?s.t[0]:s.t.join(" / "),p:s.pts})),ns:L.ns,gp:L.gp};S.lad=newLad(LL);save();SND.whoosh();R.ladder()};
+  $("ltop").onclick=e=>{if(ladBusy)return;const sl=e.target.closest("[data-slot]"),b=e.target.closest("[data-t]");const tu=ladTurn();
+    if(sl&&tu.k==="lane"){L.lane[tu.p]=+sl.dataset.slot;save();ac();SND.join();ladBoard();return}
+    if(b&&(tu.k==="go"))ladGo(+b.dataset.t)};
+  $("lfig").onclick=e=>{const a=e.target.closest("[data-add]");const tu=ladTurn();if(!a||tu.k!=="add"||ladBusy)return;const [r,c]=a.dataset.add.split(":").map(Number);
+    L.rungs.push([r,c]);L.xr.push([r,c,tu.p]);L.add[tu.p]=[r,c];save();ac();SND.coin();SND.up();confetti(40);ladBoard()};
+  $("lauto")&&($("lauto").onclick=()=>{const free=shuffle(Array.from({length:n},(_,c)=>c).filter(c=>!Object.values(L.lane).includes(c)));for(const p of L.sord)if(L.lane[p]==null)L.lane[p]=free.pop();save();ac();SND.whoosh();ladBoard()});
+  $("lquick")&&($("lquick").onclick=()=>{const free=shuffle(Array.from({length:n},(_,c)=>c).filter(c=>!Object.values(L.lane).includes(c)));for(const p of L.sord){if(L.lane[p]==null)L.lane[p]=free.pop();if(!(p in L.add))L.add[p]=null}save();ac();SND.whoosh();ladBoard()});
+  $("lskip")&&($("lskip").onclick=()=>{L.add[ladTurn().p]=null;save();SND.tock();ladBoard()});
+  $("lgo")&&($("lgo").onclick=()=>{const tu=ladTurn();if(tu.k==="go")ladGo(tu.p)});
+  $("lnew").onclick=again;$("lnew2")&&($("lnew2").onclick=again);
   $("lpick").onclick=()=>{if(ladBusy)return;lstage="pick";SND.whoosh();R.ladder()};
-  $("lpk")&&($("lpk").onclick=()=>{if(S.lad.porder){S.lad.pk=true;save();SND.whoosh();R.ladder()}else pickStart()});
-  $("lhide").onchange=e=>{S.lad.hide=e.target.checked;const L=ladById(S.lad.pid);if(L)L.hide=S.lad.hide;save();ladDraw()};
+  $("lpk")&&($("lpk").onclick=()=>{if(L.porder){L.pk=true;save();SND.whoosh();R.ladder()}else pickStart()});
   ladRO.disconnect();ladRO.observe($("lfig"))}
 const ladRO=new ResizeObserver(()=>{if(!ladBusy&&$("lsvg"))ladDraw()});
-function ladTop(){$("ltop").innerHTML=S.players.map((p,i)=>`<button class="lp${S.lad.done.includes(i)?" done":""}" data-t="${i}">${av(i)}<span>${esc(nm(i))}</span></button>`).join("")}
+function ladTop(){const L=S.lad,tu=ladTurn(),own={};for(const [p,c] of Object.entries(L.lane))own[c]=+p;
+  $("ltop").innerHTML=Array.from({length:L.n},(_,c)=>{const i=own[c];if(i!=null)return`<button class="lp${L.done.includes(i)?" done":""}${tu.p===i?" turn":""}" data-t="${i}">${av(i)}<span>${esc(nm(i))}</span></button>`;
+    return`<button class="lp slot${tu.k==="lane"?" can":""}" data-slot="${c}" ${tu.k==="lane"?"":"disabled"}>${esc(P(T.ls_lanew.map(w=>w+" "+(c+1))))}<span class="sl2"><br>+ ${esc(P(T.ls_open))}</span></button>`}).join("")}
 const isPk=()=>S.lad?.gp==="pick";
 const pkPrize=i=>{const k=S.lad.picks?.[i];return k==null?"":k<0?pick(T.dud):P(splitBi(S.lad.pz[k]))};
 function ladBot(){const ends={};for(const i of S.lad.done)ends[trace(i).end]=i;
-  if(isPk()){$("lbot").innerHTML=S.players.map((_,c)=>c in ends?`<div class="box op" style="--c:${col(ends[c])}"><div><b>${esc(nm(ends[c]))}</b>${S.scores[ends[c]]} ${esc(pick(T.pts))}</div></div>`:`<div class="box cl">👑</div>`).join("");
+  if(isPk()){$("lbot").innerHTML=S.players.map((_,c)=>c in ends?`<div class="box op" style="--c:${col(ends[c])}"><div><b>${esc(nm(ends[c]))}</b>${esc(BONI[S.lad.bon[c]]||"")} · ${esc(P(BON[S.lad.bon[c]]||["",""]))}</div></div>`:`<div class="box cl">?</div>`).join("");
     $("lres").innerHTML=S.lad.done.map(i=>`<span style="--c:${col(i)}"><b>${esc(nm(i))}</b>${myStops(i).map(s=>{const it=stopIt(s);return it?` · ★ ${esc(stopText(it))}`:""}).join("")}${pkPrize(i)?` · 🏆 ${esc(pkPrize(i))}`:""}</span>`).join("");return}
   $("lbot").innerHTML=S.players.map((_,c)=>c in ends?`<div class="box op" style="--c:${col(ends[c])}"><div><b>${esc(nm(ends[c]))}</b>🏆 ${esc(ladPrize(c))}</div></div>`:`<div class="box cl">?</div>`).join("");
   $("lres").innerHTML=S.lad.done.map(i=>`<span style="--c:${col(i)}"><b>${esc(nm(i))}</b>${myStops(i).map(s=>{const it=stopIt(s);return it?` · ★ ${esc(stopText(it))}`:""}).join("")} · 🏆 ${esc(ladPrize(trace(i).end))}</span>`).join("")}
@@ -3110,11 +3213,15 @@ const stopY=(Y,b)=>(Y(b)+Y(b+1))/2;
 function stopsSvg(){const {X,Y}=ladGeom();const owner={};for(const i of S.lad.done)for(const s of myStops(i))owner[s.b+":"+s.c]=i;
   return(S.lad.stops||[]).map(s=>{const o=owner[s.b+":"+s.c];return stopMark(s,o==null?null:o,stopIt(s),X,Y)}).join("")}
 function stopMark(s,o,it,X,Y){const x=X(s.c),y=stopY(Y,s.b),open=o!=null,lab=open?stopIcon(it):"?",r=Math.max(10,Math.min(17,(Y(1)-Y(0))*.42));
+  if(!open&&FEST()){const f=v=>v.toFixed(1);return`<g class="stp" id="st-${s.b}-${s.c}"><rect x="${f(x-r)}" y="${f(y-r*.75)}" width="${f(2*r)}" height="${f(1.6*r)}" rx="${f(r*.22)}" fill="#d62839" stroke="#fff5ea" stroke-width="2.5"/><rect x="${f(x-r*.17)}" y="${f(y-r*.75)}" width="${f(r*.34)}" height="${f(1.6*r)}" fill="#f2c14e"/><rect x="${f(x-r)}" y="${f(y-r*.12)}" width="${f(2*r)}" height="${f(r*.3)}" fill="#f2c14e"/><ellipse cx="${f(x-r*.36)}" cy="${f(y-r*.95)}" rx="${f(r*.4)}" ry="${f(r*.25)}" fill="#f2c14e"/><ellipse cx="${f(x+r*.36)}" cy="${f(y-r*.95)}" rx="${f(r*.4)}" ry="${f(r*.25)}" fill="#f2c14e"/></g>`}
   return`<g class="stp${open?" open":""}" id="st-${s.b}-${s.c}"><circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${open?col(o):"#ffc93c"}" stroke="#fff5ea" stroke-width="3"/><text x="${x}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" font-family="Black Han Sans,sans-serif" font-size="${(r*(lab.length>1?.8:1)).toFixed(1)}" fill="#14070a">${esc(lab)}</text></g>`}
 function ladDraw(extra=""){const s=$("lsvg");if(!s)return;const {W,H,X,Y}=ladGeom();if(!W)return;const n=N();let h=`<defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
   for(let c=0;c<n;c++)h+=`<line x1="${X(c)}" y1="0" x2="${X(c)}" y2="${H}" stroke="#fff5ea" stroke-opacity=".75" stroke-width="6" stroke-linecap="round"/>`;
   const shown=new Set();if(S.lad.hide){for(const i of S.lad.done){const p=trace(i).pts;for(let k=1;k<p.length;k++)if(p[k][1]===p[k-1][1])shown.add(p[k][1]+":"+Math.min(p[k][0],p[k-1][0]))}}
-  for(const [r,c] of S.lad.rungs)if(!S.lad.hide||shown.has(r+":"+c))h+=`<line x1="${X(c)}" y1="${Y(r)}" x2="${X(c+1)}" y2="${Y(r)}" stroke="#fff5ea" stroke-opacity=".75" stroke-width="6" stroke-linecap="round"/>`;
+  const xr={};for(const [r,c,p] of (S.lad.xr||[]))xr[r+":"+c]=p;
+  for(const [r,c] of S.lad.rungs)if(xr[r+":"+c]!=null)h+=`<line x1="${X(c)}" y1="${Y(r)}" x2="${X(c+1)}" y2="${Y(r)}" stroke="${col(xr[r+":"+c])}" stroke-width="9" stroke-linecap="round"/><circle cx="${(X(c)+X(c+1))/2}" cy="${Y(r)}" r="9" fill="${col(xr[r+":"+c])}" stroke="#fff" stroke-width="2.5"/>`;
+  else if(!S.lad.hide||shown.has(r+":"+c))h+=`<line x1="${X(c)}" y1="${Y(r)}" x2="${X(c+1)}" y2="${Y(r)}" stroke="#fff5ea" stroke-opacity=".75" stroke-width="6" stroke-linecap="round"/>`;
+  const tu=ladTurn();if(tu.k==="add")for(const [r,c] of ladCands(tu.p)){const mx=(X(c)+X(c+1))/2,y=Y(r);h+=`<g class="cand" data-add="${r}:${c}"><line x1="${X(c)}" y1="${y}" x2="${X(c+1)}" y2="${y}" stroke="${FEST()?"#f2c14e":"#ffc93c"}" stroke-width="7" stroke-dasharray="10 9" stroke-linecap="round"/><line x1="${X(c)}" y1="${y}" x2="${X(c+1)}" y2="${y}" stroke="transparent" stroke-width="34"/><circle cx="${mx}" cy="${y}" r="17" fill="#f2c14e" stroke="#fff" stroke-width="3"/><text x="${mx}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" font-family="Black Han Sans,sans-serif" font-size="30" fill="#14070a">+</text></g>`}
   for(const i of S.lad.done)h+=`<path d="${ladPath(i)}" fill="none" stroke="${col(i)}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)"/>`;
   s.innerHTML=h+extra.replace(/<circle id="lc"[^>]*\/>/,"")+stopsSvg()+(extra.match(/<circle id="lc"[^>]*\/>/)||[""])[0]}
 function ladPath(i){const {X,Y}=ladGeom();return trace(i).pts.map(([c,r],k)=>(k?"L":"M")+X(c).toFixed(1)+" "+Y(r).toFixed(1)).join("")}
@@ -3137,16 +3244,19 @@ function ladPicks(){const L=S.lad,ord=L.porder||[],taken={};for(const [i,k] of O
   $("pknew")&&($("pknew").onclick=()=>{L.pk=false;const LL=ladById(L.pid)||{id:L.pid,name:L.name,prizes:L.pz,stops:L.st.map(s=>({x:s.t[0]===s.t[1]?s.t[0]:s.t.join(" / "),p:s.pts})),ns:L.ns,hide:L.hide,gp:L.gp};S.lad=newLad(LL);save();SND.whoosh();R.ladder()});
   $("pkother")&&($("pkother").onclick=()=>{L.pk=false;save();lstage="pick";SND.whoosh();R.ladder()})}
 /* pause on a stop: big card on screen, points added automatically */
-function stopHit(i,s,auto){return new Promise(res=>{const it=stopIt(s);if(!it){res();return}
+function giftPop({i,kick,title,pts,icon="🎁",btn,tone=0,sub=""}){return new Promise(res=>{let g=$("gift");if(!g){g=document.createElement("div");g.id="gift";g.hidden=true;document.body.appendChild(g)}
+  const tt=S.lang==="both"&&title[0]&&title[1]&&title[0]!==title[1]?`<b>${esc(title[0])}</b><b class="ko">${esc(title[1])}</b>`:`<b>${esc(pick(title))}</b>`;
+  g.innerHTML=`<div class="gcard" id="gcard"><div class="gk">${esc(P(kick))}</div><div class="gvis">${av(i)}<div class="gbox"><span>${icon}</span></div></div>
+    <div class="grev"><div class="gwho">${esc(P(T.g_land.map(x=>x.replace("{n}",nm(i)))))}</div><div class="gtt">${tt}</div>${pts?`<div class="gpts ${pts>0?"up":"dn"}">${pts>0?"+":"−"}${Math.abs(pts)} ${esc(P(T.pts))}</div>`:""}${sub?`<div class="gsub">${sub}</div>`:""}</div>
+    <button class="pri big xl" id="gnext">▶ ${t(btn)}</button></div>`;
+  g.hidden=false;ac();SND.drum(.75);
+  const tm=setTimeout(()=>{const c=$("gcard");if(!c)return;c.classList.add("open");if(tone<0)SND.oops();else if(tone>0){SND.fan();confetti(110)}else{SND.ding();SND.coin();confetti(50)}$("gnext").focus()},800);
+  $("gnext").onclick=()=>{clearTimeout(tm);g.hidden=true;g.innerHTML="";res()}})}
+function stopHit(i,s,auto){const it=stopIt(s);if(!it)return Promise.resolve();
   const el=$("st-"+s.b+"-"+s.c);if(el){const {X,Y}=ladGeom();el.outerHTML=stopMark(s,i,it,X,Y)}
   if(it.pts)addPts(i,it.pts);
-  if(it.pts<0)SND.oops();else if(it.pts>0){SND.coin();SND.ding()}else{SND.pop();SND.ding()}
-  $("banK").innerHTML=`★ ${esc(pick(T.l_stop))} · ${esc(nm(i))}`;$("banT").innerHTML=(it.t[0]||it.t[1])?B(it.t):esc(stopText(it));$("banT").style.fontSize="clamp(38px,6vw,110px)";
-  $("banS").innerHTML=it.pts?`<span style="color:${it.pts>0?"var(--ok)":"var(--bad)"};font-family:var(--d);font-size:1.6em">${it.pts>0?"+":""}${it.pts} ${esc(pick(T.pts))}</span>`:"";
-  $("ban").hidden=false;const inner=$("ban").firstElementChild;inner.style.animation="none";inner.offsetWidth;inner.style.animation="";
-  if(it.pts>0)confetti(50);clearTimeout(banT);
-  const done=()=>{$("ban").hidden=true;$("ban").removeEventListener("click",done);clearTimeout(banT);res()};
-  $("ban").addEventListener("click",done);banT=setTimeout(done,auto?1500:(it.pts?2400:3600))})}
+  const title=(it.t[0]||it.t[1])?it.t:[stopText(it),stopText(it)];
+  return giftPop({i,kick:T.g_stop,title,pts:it.pts,icon:"🎁",btn:"g_cont",tone:it.pts<0?-1:0})}
 function ladGo(i,auto){return new Promise(res=>{if(ladBusy||S.lad.done.includes(i)){res();return}ac();ladBusy=true;
   const tr=trace(i),{X,Y}=ladGeom(),pts=tr.pts.map(([c,r])=>[X(c),Y(r)]);
   ladDraw(`<path id="lp" d="${ladPath(i)}" fill="none" stroke="${col(i)}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"/><circle id="lc" r="14" fill="${col(i)}" stroke="#fff" stroke-width="4" filter="url(#gl)"/>`);
@@ -3162,10 +3272,10 @@ function ladGo(i,auto){return new Promise(res=>{if(ladBusy||S.lad.done.includes(
     if(hit){const so=stops[ns++],t1=performance.now();stopHit(i,so.s,auto).then(()=>{paused+=performance.now()-t1;if(view!=="ladder"||lstage!=="play"||!$("lp")){ladBusy=false;res();return}ladAnim=requestAnimationFrame(step)});return}
     if(p<1){ladAnim=requestAnimationFrame(step);return}
     S.lad.done.push(i);save();ladBusy=false;ladTop();ladBot();ladDraw();
-    if(isPk()){SND.ding();confetti(40);if(S.lad.done.length>=N()){ladBoard();if(S.lad.pz.length)banner("👑 "+esc(pick(T.l_alldown)),P(T.l_alldowns),"",3200)}res();return}
-    const prize=ladPrize(tr.end);SND.ding();
-    if(!auto){banner(`${esc(nm(i))} · 🏆 ${esc(pick(T.l_grand))}`,prize,"",3800);say([`${nm(i)} wins the grand prize: ${prize}!`,`${nm(i)}, 최종 상품 ${prize} 당첨!`])}else{confetti(60);SND.coin()}
-    setTimeout(res,auto?700:0)};
+    const last=S.lad.done.length>=N(),btn=last?"g_done":"g_next";let pr;
+    if(isPk()){const k=S.lad.bon[tr.end],d=applyBonus(i,k);pr=giftPop({i,kick:T.g_bonus,title:BON[k],pts:d,icon:"👑",btn,tone:d<0?-1:d>0?1:0})}
+    else{const k=S.lad.ord[tr.end],raw=(S.lad.pz?.[k]||"").trim(),title=raw?splitBi(raw):T.dud;pr=giftPop({i,kick:T.g_grand,title,icon:raw?"🏆":"🎈",btn,tone:raw?1:0});say([`${nm(i)} wins the grand prize: ${pick(title)}!`,`${nm(i)}, 최종 상품 ${title[1]||title[0]} 당첨!`])}
+    pr.then(()=>{if(view==="ladder"&&lstage==="play")ladBoard();res()})};
   ladAnim=requestAnimationFrame(step)})}
 
 /* ---------- wheel ---------- */
@@ -3383,7 +3493,7 @@ R.setup=()=>{const tabs=["players","prizes","ladders","trivia","words","more"];
   $("view").innerHTML=`<div class="v st"><nav class="stn" id="stn">${tabs.map(k=>`<button data-tab="${k}" aria-current="${stab===k}">${t("s_"+k)}</button>`).join("")}<button class="pri" data-go="home" style="margin-top:10px">${t("title")}</button></nav><div class="sp2" id="sp2"></div></div>`;
   $("stn").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;stab=b.dataset.tab;R.setup()};setupBody()};
 function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
-  if(stab==="players")h+=`<p class="note">${esc(tp("s_pnote"))}</p>${S.players.map((p,i)=>`<div class="row"><button class="av" data-col="${i}" style="--c:${col(i)}" aria-label="colour">${ini(nm(i))}</button><input type="text" id="pn${i}" data-pn="${i}" maxlength="24" value="${esc(p.n)}"><button class="x" data-delp="${i}" ${N()<=2?"disabled":""} aria-label="${esc(tp("del"))}">×</button></div>`).join("")}<div><button class="gold" id="addp" ${N()>=8?"disabled":""}>+ ${t("s_addp")}</button></div>`;
+  if(stab==="players")h+=`<div class="row"><span style="flex:1;font-weight:700;font-size:20px">${t("th_t")}</span><button data-th="holiday" class="${FEST()?"gold":""}">${t("th_h")}</button><button data-th="classic" class="${FEST()?"":"gold"}">${t("th_c")}</button></div><p class="note">${esc(tp("s_pnote"))}</p>${S.players.map((p,i)=>`<div class="row"><button class="av" data-col="${i}" style="--c:${col(i)}" aria-label="colour">${ini(nm(i))}</button><input type="text" id="pn${i}" data-pn="${i}" maxlength="24" value="${esc(p.n)}"><button class="x" data-delp="${i}" ${N()<=2?"disabled":""} aria-label="${esc(tp("del"))}">×</button></div>`).join("")}<div><button class="gold" id="addp" ${N()>=8?"disabled":""}>+ ${t("s_addp")}</button></div>`;
   if(stab==="prizes")h+=`<p class="note">${esc(tp("s_znote"))}</p>${S.prizes.map((p,i)=>`<div class="row"><span class="d" style="width:2em;color:var(--gold)">${i+1}</span><input type="text" id="zz${i}" data-pz="${i}" value="${esc(p)}"><button class="x" data-delz="${i}" aria-label="${esc(tp("del"))}">×</button></div>`).join("")}<div><button class="gold" id="addz">+ ${t("s_addz")}</button></div>`;
   if(stab==="trivia")h+=`<p class="note">${esc(tp("s_qnote"))}</p><div class="bar" style="justify-content:flex-start"><button class="gold" id="addq">+ ${t("s_addq")}</button><button id="sampq">${t("s_samples")}</button></div>${S.qs.map((q,i)=>`<details class="qe" ${q._open?"open":""} data-qi="${i}"><summary><b>${i+1}</b><span>${esc(pick(q.q)||"…")}</span></summary>
     <div class="two"><input type="text" id="q${i}e" data-q="${i}" data-f="q0" placeholder="${esc(tp("q_en"))}" value="${esc(q.q[0])}"><input type="text" id="q${i}k" data-q="${i}" data-f="q1" placeholder="${esc(tp("q_ko"))}" value="${esc(q.q[1])}"></div>
@@ -3394,6 +3504,7 @@ function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
   if(stab==="more")h+=`<p class="note">${esc(tp("s_mnote"))}</p><textarea id="mtx">${esc(S.mins.map(m=>m[0][0]+" / "+m[0][1]+" vs "+m[1][0]+" / "+m[1][1]).join("\n"))}</textarea>
     <h2 style="margin-top:14px">${t("s_bk")}</h2><p class="note">${esc(tp("s_bnote"))}</p><div class="bar" style="justify-content:flex-start"><button class="gold" id="bcopy">${t("s_copy")}</button></div><textarea id="btx" style="min-height:100px" placeholder="{ … }"></textarea><div class="bar" style="justify-content:flex-start"><button id="bload">${t("s_load")}</button><span class="sp"></span><button id="rsc">${t("s_rs")}</button><button id="rall">${t("s_all")}</button></div>`;
   el.innerHTML=h;
+  el.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyLang();setupBody()});
   el.oninput=e=>{const x=e.target;
     if(x.dataset.pn!=null){S.players[+x.dataset.pn].n=x.value;save();return}
     if(x.dataset.pz!=null){S.prizes[+x.dataset.pz]=x.value;save();return}
@@ -3415,9 +3526,13 @@ function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
     if(b.id==="rsc"||b.id==="rall"){const all=b.id==="rall";ask(all?"c_all":"c_reset",()=>{if(all){S=fix(defS());S.lad=null}else{S.scores=S.scores.map(()=>0);S.night=false}save();toast("✓");applyLang();R.setup()})}}}
 
 /* ---------- chrome ---------- */
+const FEST=()=>S.theme!=="classic";
+function applyTheme(){const h=FEST();document.documentElement.dataset.fest=h?"holiday":"classic";const li=$("logo")?.querySelector("i");if(li)li.textContent=h?"🎄":"家";
+  if(h&&!$("lights")){const L=document.createElement("div");L.id="lights";const cs=["#ff4d5e","#f2c14e","#3ddc84","#4d9bff","#ff7ac0"];L.innerHTML=Array.from({length:44},(_,k)=>`<i style="--b:${cs[k%5]};--d:${(k%7)*-.37}s"></i>`).join("");document.body.prepend(L);
+    const W=document.createElement("div");W.id="snow";W.innerHTML=Array.from({length:46},()=>{const sz=8+Math.random()*16;return`<i style="left:${Math.random()*100}%;font-size:${sz}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s;--x:${(Math.random()-.5)*160}px;opacity:${.35+Math.random()*.5}">${Math.random()<.5?"❄":"•"}</i>`}).join("");document.body.prepend(W)}}
 function applyLang(){document.documentElement.lang=S.lang==="en"?"en":"ko";for(const el of document.querySelectorAll("[data-i]"))el.innerHTML=B(T[el.dataset.i]);
   for(const el of document.querySelectorAll("[data-ib]")){const p=T[el.dataset.ib];el.innerHTML=S.lang==="both"?esc(p[1])+"<small>"+esc(p[0])+"</small>":esc(pick(p))}
-  for(const b of document.querySelectorAll(".seg button"))b.setAttribute("aria-pressed",b.dataset.l===S.lang);$("bSound").setAttribute("aria-pressed",!!S.sound);$("bVoice").setAttribute("aria-pressed",!!S.voice)}
+  for(const b of document.querySelectorAll(".seg button"))b.setAttribute("aria-pressed",b.dataset.l===S.lang);applyTheme();$("bSound").setAttribute("aria-pressed",!!S.sound);$("bVoice").setAttribute("aria-pressed",!!S.voice)}
 document.querySelector(".seg").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;S.lang=b.dataset.l;save();applyLang();route()};
 $("logo").onclick=()=>go("home");$("bHome").onclick=()=>{ac();SND.whoosh();go("home")};$("bSet").onclick=()=>go("setup");
 $("bHelp").onclick=()=>help(view);$("bEnd").onclick=()=>ask("end_q",()=>go("podium"));
