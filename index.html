@@ -174,8 +174,6 @@ label{font-weight:700}
 .hopt.ok{background:var(--ok);color:#06210f}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:auto}
 .tile{background:rgba(255,255,255,.06);border:2px solid transparent;border-top:6px solid var(--c);border-radius:18px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink)}
-button.tile{min-height:0}
-button.tile:hover{border-color:var(--gold)}
 .tile .av{width:46px;height:46px}
 .tile .tn{font-weight:700;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .tv.sm{font-size:clamp(18px,1.6vw,26px)}
@@ -188,9 +186,6 @@ button.tile:hover{border-color:var(--gold)}
 .join{display:flex;flex-direction:column;gap:12px}
 .qr{background:#fff;border-radius:18px;padding:12px;width:min(100%,240px);margin:0 auto}
 .qr svg{display:block;width:100%;height:auto}
-#joinPop .qr{width:min(100%,340px,42vh)}
-body:has(#mod:not([hidden]) #joinPop) #join .qr{visibility:hidden}
-@media(max-height:860px){#joinPop{gap:8px}#joinPop .qr{width:min(100%,30vh)}#joinPop .url{display:none}}
 .join h3{margin:0;font-size:clamp(22px,1.8vw,30px);text-align:center}
 .join ol{margin:0;padding-left:1.3em;color:var(--mute);font-size:15px}
 .url{font-size:12px;color:var(--mute);text-align:center;overflow-wrap:anywhere}
@@ -415,7 +410,8 @@ body{font-size:18px}
 #mod .in{width:min(680px,100%)}
 body.phone #bEnd,body.phone #bHelp{display:none}
 @media(max-width:1400px){.ctl .lb{display:none}}
-@media(max-width:700px){#bJoin span{display:none}}
+#bJoin .jt{flex-direction:row;align-items:center;gap:6px}
+@media(max-width:700px){#bJoin .jl{display:none}.ctl>#bJoin{width:auto}}
 @media(max-width:700px){#top{flex-wrap:wrap;gap:8px}.ctl{flex:1;flex-wrap:wrap;justify-content:flex-end}#bFull{display:none}.seg button{font-size:13px;white-space:nowrap}#bHome{font-size:17px;padding:6px 12px 6px 10px}#bHome small{display:none}#bEnd span{display:none}.startbtn{flex-direction:column;text-align:center}}
 @media(max-width:1100px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.lwrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.wwrap,.cwrap{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}.stn{position:static;flex-direction:row;flex-wrap:wrap}.qe .two{grid-template-columns:minmax(0,1fr)}.qe .oo{grid-template-columns:auto minmax(0,1fr)}.qe .oo input.ko{grid-column:2}}
@@ -462,7 +458,6 @@ body.phone #bEnd,body.phone #bHelp{display:none}
 .lp.slot:disabled{opacity:.55}
 @keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 30%,transparent)}}
 .lp.turn .av{box-shadow:0 0 0 5px var(--gold),0 0 30px var(--gold)}
-.lfig .cand{cursor:pointer}
 .lfig .cand circle{animation:pulse2 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse2{50%{transform:scale(1.18)}}
 /* gift pop-up when a player lands on a stop */
@@ -522,8 +517,27 @@ body.phone #bEnd,body.phone #bHelp{display:none}
 @keyframes vhit{15%{transform:scale(1.35,.5)}35%{transform:scale(.8,1.25)}55%{transform:scale(1.05,.95)}75%{transform:scale(1);opacity:1}100%{transform:scale(0) rotate(200deg);opacity:0}}
 .phbug{width:150px;margin:0 auto}
 @media(max-width:700px){#hum .hb{margin-bottom:70px}}
-.opt.miss{opacity:.6!important;filter:none!important;outline:5px dashed #fff;outline-offset:-10px;animation:shk .4s}
 .ghost.stepback{align-self:center}
+
+/* host screen: shows the game, phones play it */
+[inert]{cursor:default}
+.lgrid[inert] .lp,.lfig .cand{cursor:default}
+.pst{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 14px;font-size:clamp(14px,1.2vw,20px);font-weight:900;background:color-mix(in srgb,var(--ok) 24%,transparent);color:var(--ink);white-space:nowrap}
+.stepc .pst{margin-top:8px}
+.pst.off{background:color-mix(in srgb,var(--bad) 30%,transparent)}
+.lobby{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.5fr);gap:clamp(16px,2.4vw,36px);align-items:start}
+.lobby .join{gap:8px}.lobby .join .qr{width:min(100%,34vh)}.lobby .join ol,.lobby .join .url{display:none}
+@media(max-width:900px){.lobby{grid-template-columns:1fr}}
+#modIn .join{border:0;background:none;padding:0}#modIn .join .qr{width:min(100%,38vh)}
+@media(max-height:860px){#modIn .join{gap:8px}#modIn .join .qr{width:min(100%,30vh)}#modIn .join .url{display:none}}
+/* one code on screen at a time, so cameras don't hesitate */
+body:has(#mod:not([hidden]) .join) #view .qr{visibility:hidden}
+.inrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-weight:700}
+.inrow .aw{border:2px solid var(--c);opacity:.6}.inrow .aw.in{opacity:1;background:color-mix(in srgb,var(--c) 35%,transparent)}
+#wwho{margin:0 0 12px}#wwho p{margin:0 0 8px;font-weight:700;font-size:clamp(18px,1.6vw,28px)}
+#wwho .chips button{display:flex;align-items:center;gap:8px;border-color:var(--c)}#wwho .av{width:28px;height:28px;font-size:15px}
+.phtb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.phtb button{font-size:34px;min-height:72px;padding:4px}.phtb button:disabled{opacity:.35}
+.ph .nm1{display:flex;gap:10px}.ph .nm1 input{flex:1;font-size:22px;min-height:60px;font-weight:700}
 
 /* picture reveal */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -546,10 +560,6 @@ body:has(#pxc) #lights i{animation:none!important}
 .pxopts .opt b,.pxans b{background:var(--ink);color:var(--bg);font-family:var(--d)}
 .pxans b{flex:none;width:1.6em;height:1.6em;border-radius:12px;display:grid;place-items:center;font-weight:400}
 .pxans{border:4px solid var(--ok);font-size:clamp(26px,2.4vw,44px)}
-.pxopts .opt[aria-disabled=true]{cursor:default}
-.pxopts .opt.wrong{border-style:dashed;background:transparent;color:var(--mute);animation:shk .4s}
-.pxopts .opt.wrong span{text-decoration:line-through;text-decoration-thickness:3px}
-.pxopts .opt.wrong::after{content:"✕"/"";margin-left:auto}
 .pxctl{display:flex;flex-wrap:wrap;gap:12px}.pxctl button{flex:1 1 auto;font-size:clamp(18px,1.4vw,26px);min-height:56px}
 .pxside .award{justify-content:flex-start}.pxside .award>span{flex-basis:100%;font-size:clamp(18px,1.3vw,22px)}
 @keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
@@ -567,7 +577,7 @@ body:has(#pxc) #lights i{animation:none!important}
   <div id="gtitle"></div>
   <div class="ctl">
     <div class="seg" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="ko">한국어</button><button data-l="both">둘 다 · Both</button></div>
-    <button id="bJoin" class="navb" aria-label="Join with phones"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v3M14 21h3M21 21v-.01"/></svg><span data-ib="joinBtn">폰으로 참여하기</span></button>
+    <button id="bJoin" class="navb" aria-label="Join with phones"><span class="jt"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v3M14 21h3M21 21v-.01"/></svg><b id="jcode"></b></span><span class="jl" data-ib="joinBtn">폰으로 참여하기</span></button>
     <button id="bHelp" class="navb" hidden><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span class="lb" data-ib="help">게임 방법</span></button>
     <button id="bScore" class="navb" hidden aria-label="Scores"><svg class="ico" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6M3 20h18"/></svg><span class="lb" data-ib="scores">점수</span></button>
     <button id="bEnd" class="navb end" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/></svg><span data-ib="end">게임 끝내기</span></button>
@@ -2913,15 +2923,19 @@ g_setup:["Setup","설정"],g_play:["Play on your phone","폰으로 참여"],
 new:["New","신규"],setupBtn:["Players, prizes and questions","참가자 · 상품 · 문제 설정"],joinBtn:["Join with phones","폰으로 참여하기"],
 l_hint:["Tap a player to send them down the ladder.","참가자를 누르면 사다리를 타고 내려가요."],l_all:["Reveal everyone","모두 공개"],l_new:["New ladder","새 사다리"],l_hide:["Hide rungs","가로줄 숨기기"],dud:["Better luck next time","꽝"],
 w_spin:["SPIN!","돌려라!"],w_src:["On the wheel","돌림판 항목"],w_players:["Players","참가자"],w_prizes:["Prizes","상품"],w_custom:["My list","직접 입력"],w_rm:["Remove each winner","당첨된 항목은 빼기"],w_back:["Put everything back","모두 되돌리기"],w_list:["One item per line","한 줄에 하나씩"],w_empty:["Add items to spin","항목을 넣어 주세요"],w_all:["All picked! Tap “Put everything back” to go again","모두 뽑혔어요! ‘모두 되돌리기’를 누르면 다시 할 수 있어요"],w_win:["And the wheel says…","돌림판의 선택은…"],
-q:["Question","문제"],t_go:["Start timer","타이머 시작"],t_show:["Reveal answer","정답 공개"],t_next:["Next question","다음 문제"],t_prev:["Back","이전"],t_who:["Who got it right? Tap to give +1","맞힌 사람을 누르세요 (+1)"],t_up:["Time's up!","시간 끝!"],t_off:["No timer","타이머 없음"],t_none:["No questions yet. Add some in Setup.","문제가 없어요. 설정에서 추가하세요."],sec:["sec","초"],
+q:["Question","문제"],t_go:["Start timer","타이머 시작"],t_show:["Reveal answer","정답 공개"],t_next:["Next question","다음 문제"],t_prev:["Back","이전"],t_up:["Time's up!","시간 끝!"],t_off:["No timer","타이머 없음"],t_none:["No questions yet. Add some in Setup.","문제가 없어요. 설정에서 추가하세요."],sec:["sec","초"],
 c_tap:["Actor only! Tap to peek","설명하는 사람만! 눌러서 보기"],c_go:["Start","시작"],c_stop:["Stop","멈춤"],c_next:["Next word","다음 단어"],c_who:["Who guessed it? +1","맞힌 사람 +1"],
 lv_pick:["Pick a game","게임을 고르세요"],lv_start:["Start round","라운드 시작"],lv_rev:["Reveal!","공개!"],lv_undo:["Undo last round","지난 라운드 취소"],lv_ready:["Get ready…","준비하세요…"],
-lv_tap:["No phone? Tap your tile to answer secretly on this screen.","폰이 없으면? 내 타일을 눌러 이 화면에서 몰래 답하세요."],
-lv_in:["locked in","제출 완료"],lv_think:["thinking…","고민 중…"],lv_tapme:["tap to answer","눌러서 답하기"],
-j_title:["Join on your phone","폰으로 참여"],j1:["Scan with your phone camera","폰 카메라로 스캔"],j2:["Sign in to Claude if asked","Claude 로그인 (요청 시)"],j3:["Tap your name. Done!","내 이름을 누르면 끝!"],
-j_on:["phones connected","대 연결됨"],j_off:["Phones can't connect on this screen. Tap tiles to play on the TV.","이 화면에서는 폰 연결이 안 돼요. 타일을 눌러 TV로 진행하세요."],
-pass:["Pass the device to","기기를 건네주세요:"],look:["Everyone else, look away!","다른 사람은 보지 마세요!"],imme:["It's me, show me","나예요, 보여주세요"],cancel:["Cancel","취소"],saved:["Locked in!","제출 완료!"],
-p_who:["Who are you?","누구세요?"],p_wtv:["Waiting for the TV to start…","TV에서 시작하길 기다리는 중…"],p_wr:["Waiting for the next round…","다음 라운드를 기다리는 중…"],p_lock:["Sent! You can change it until the reveal.","제출 완료! 공개 전까지 바꿀 수 있어요."],p_off:["Can't connect. Make sure you're signed in to Claude and the page was shared with you.","연결할 수 없어요. Claude에 로그인했는지, 이 페이지를 공유받았는지 확인하세요."],p_sw:["Not you?","내가 아니에요?"],p_code:["Enter the room code on the TV","TV에 보이는 방 코드를 입력하세요"],p_join:["Join","참가"],p_nohost:["Can't find the TV. Check the code and that the TV is on the Mind games screen.","TV를 찾을 수 없어요. 코드와 TV의 두뇌 게임 화면을 확인하세요."],p_neterr:["Connection problem. Try reloading the page.","연결 문제가 있어요. 페이지를 새로 고침하세요."],p_chg:["Change code","코드 바꾸기"],j_code:["Room code","방 코드"],j_wait:["Starting…","준비 중…"],j_err:["Can't go online. Reload the page.","온라인 연결 실패. 새로 고침하세요."],j_wifi:["Phones work best on the home Wi-Fi. No sign-in needed.","폰은 집 와이파이에 연결하세요. 로그인 필요 없어요."],send:["Send","보내기"],coins:["coins","코인"],pts:["pts","점"],
+lv_tap:["Answer secretly on your phone.","폰으로 몰래 답하세요."],
+lv_in:["locked in","제출 완료"],lv_think:["thinking…","고민 중…"],lv_noph:["no phone","폰 없음"],
+j_title:["Join on your phone","폰으로 참여"],j1:["Scan with your phone camera","폰 카메라로 스캔"],j2:["Sign in to Claude if asked","Claude 로그인 (요청 시)"],j3:["Type or tap your name. Done!","이름을 적거나 누르면 끝!"],
+j_on:["phones connected","대 연결됨"],j_off:["Phones can't connect right now. Reload this page.","지금은 폰 연결이 안 돼요. 페이지를 새로 고침하세요."],
+ps_on:["on their phone","폰으로 진행 중"],ps_off:["phone not connected","폰 연결 안 됨"],pl_on:["Phone ready","폰 연결됨"],pl_off:["No phone yet","폰 없음"],auto_b:["No phone? Auto-play this turn","폰이 없나요? 이번 차례 자동 진행"],
+in_ans:["Answered","답한 사람"],fix_pts:["Fix points:","점수 고치기:"],
+p_new:["New here? Type your name","처음인가요? 이름을 적으세요"],p_nameph:["Your name","내 이름"],p_full:["To join with a new name, wait until this ladder or ceremony is over (8 players at most).","새 이름으로 참가하려면 지금 사다리나 시상식이 끝날 때까지 기다리세요 (최대 8명)."],p_in:["You're in! The host is choosing a game.","참가 완료! 진행자가 게임을 고르는 중이에요."],
+w_who:["{n}, spin it on your phone!","{n}님, 폰에서 돌리세요!"],w_next:["Who spins next?","다음은 누가 돌릴까요?"],
+cancel:["Cancel","취소"],saved:["Locked in!","제출 완료!"],
+p_who:["Who are you?","누구세요?"],p_wtv:["Waiting for the TV to start…","TV에서 시작하길 기다리는 중…"],p_wr:["Waiting for the next round…","다음 라운드를 기다리는 중…"],p_lock:["Sent! You can change it until the reveal.","제출 완료! 공개 전까지 바꿀 수 있어요."],p_off:["Can't connect. Make sure you're signed in to Claude and the page was shared with you.","연결할 수 없어요. Claude에 로그인했는지, 이 페이지를 공유받았는지 확인하세요."],p_sw:["Not you?","내가 아니에요?"],p_code:["Enter the room code on the TV","TV에 보이는 방 코드를 입력하세요"],p_join:["Join","참가"],p_nohost:["Can't find the TV. Check the code and that the game is open on the TV.","TV를 찾을 수 없어요. 코드를 확인하고 TV에 게임이 열려 있는지 확인하세요."],p_neterr:["Connection problem. Try reloading the page.","연결 문제가 있어요. 페이지를 새로 고침하세요."],p_chg:["Change code","코드 바꾸기"],j_code:["Room code","방 코드"],j_wait:["Starting…","준비 중…"],j_err:["Can't go online. Reload the page.","온라인 연결 실패. 새로 고침하세요."],j_wifi:["Phones work best on the home Wi-Fi. No sign-in needed.","폰은 집 와이파이에 연결하세요. 로그인 필요 없어요."],send:["Send","보내기"],coins:["coins","코인"],pts:["pts","점"],
 share:["Share","나눔"],steal:["Steal","배신"],nobody:["No points this round","이번 라운드는 점수 없음"],
 liar_you:["You are the LIAR","당신은 라이어!"],liar_cat:["Category","주제"],liar_word:["Secret word","제시어"],liar_vote:["Talk it over, then vote: who is the liar?","대화가 끝나면 투표: 라이어는 누구?"],liar_guess:["Liar guessed the word (+2)","라이어가 제시어를 맞힘 (+2)"],
 pod_rev:["Reveal the winners","우승자 발표"],pod_again:["Play again","다시 하기"],pod_reset:["Reset all scores","점수 모두 초기화"],place:["place","등"],champ:["Champion of the night","오늘의 챔피언"],
@@ -2946,18 +2960,18 @@ le_adds:["Add a stop","칸 추가"],le_sugg:["Add suggestions","추천 추가"],
 le_gpq:["How are the grand prizes given out?","최종 상품은 어떻게 나눌까요?"],le_gpl:["🍀 By luck","🍀 운으로"],le_gpls:["Win whatever is at the bottom of your path","도착한 칸의 상품을 받아요"],le_gpp:["👑 Top scorer picks first","👑 1등부터 고르기"],le_gpps:["After everyone goes down, most points picks first","모두 내려간 뒤 점수 높은 사람부터 골라요"],
 le_przsub2:["After everyone goes down the ladder, the player with the most points picks a prize first, then the next highest, and so on. If there are fewer prizes than players, the rest get “Better luck next time”.","모두 사다리를 내려간 뒤, 점수가 가장 높은 사람부터 상품을 골라요. 상품이 참가자보다 적으면 나머지는 “꽝”이에요."],
 l_grandp:["Grand prizes: top scorer picks first","최종 상품: 1등부터 골라요"],l_pickgo:["Pick the grand prizes","최종 상품 고르기"],l_alldown:["Everyone's down!","모두 도착!"],l_alldowns:["Time to pick the grand prizes","이제 최종 상품을 골라요"],
-pk_turn:["{n}, pick your prize!","{n}님, 상품을 고르세요!"],pk_sub:["Most points picks first. Ties are in random order.","점수가 높은 사람부터 골라요. 동점이면 무작위 순서예요."],pk_done:["Here's who won what","최종 상품 결과"],pk_undo:["Undo last pick","마지막 선택 취소"],pk_board:["Back to the ladder","사다리로 돌아가기"],
+pk_turn:["{n}, pick your prize!","{n}님, 상품을 고르세요!"],pk_sub:["Pick on your phone. Most points picks first. Ties are in random order.","폰에서 고르세요. 점수가 높은 사람부터 골라요. 동점이면 무작위 순서예요."],pk_done:["Here's who won what","최종 상품 결과"],pk_undo:["Undo last pick","마지막 선택 취소"],pk_board:["Back to the ladder","사다리로 돌아가기"],
 th_t:["Look","테마"],th_h:["🎄 Holiday","🎄 크리스마스"],th_c:["🎭 Classic","🎭 기본"],
-ls_step:["Step","단계"],scores:["Scores","점수"],ls_round:["Turn","차례"],ls_lane:["{n}, pick your starting lane!","{n}님, 출발할 줄을 고르세요!"],ls_lanesub:["Tap an open spot at the top of the ladder.","사다리 위쪽 빈칸을 누르세요."],
-ls_add:["{n}, add one extra rung?","{n}님, 가로줄 하나 추가할까요?"],ls_addsub:["Tap a glowing + on the ladder, or skip. Only one per player.","사다리 위 빛나는 +를 누르거나 건너뛰세요. 한 사람당 하나만!"],
-ls_skip:["No thanks","추가 안 함"],ls_auto:["Pick lanes for everyone","줄 자동 배정"],ls_quick:["Skip setup","설정 건너뛰기"],ls_lanew:["Lane","줄"],ls_open:["Pick","선택"],
-ls_go:["{n}'s turn!","{n}님 차례!"],ls_gosub:["Press Go to slide to your next stop.","출발을 누르면 다음 칸까지 내려가요."],ls_gobtn:["Go","출발"],
+ls_step:["Step","단계"],scores:["Scores","점수"],ls_round:["Turn","차례"],ls_lane:["{n}, pick your starting lane!","{n}님, 출발할 줄을 고르세요!"],ls_lanesub:["Choose an open lane on your phone.","폰에서 빈 줄을 고르세요."],
+ls_add:["{n}, add one extra rung?","{n}님, 가로줄 하나 추가할까요?"],ls_addsub:["Choose a glowing number on your phone, or skip. Only one per player.","폰에서 빛나는 번호를 고르거나 건너뛰세요. 한 사람당 하나만!"],
+ls_skip:["No thanks","추가 안 함"],ls_quick:["Skip setup","설정 건너뛰기"],ls_lanew:["Lane","줄"],ls_open:["Open","빈 줄"],
+ls_go:["{n}'s turn!","{n}님 차례!"],ls_gosub:["Press Go on your phone to slide to your next stop.","폰에서 출발을 누르면 다음 칸까지 내려가요."],ls_gobtn:["Go","출발"],
 ls_end:["Everyone's at the bottom!","모두 도착했어요!"],ls_endsub:["Play again, or pick another ladder.","다시 하거나 다른 사다리를 골라요."],ls_endpk:["Time to pick the grand prizes, top score first.","이제 1등부터 최종 상품을 골라요."],
 g_land:["{n} landed on","{n}님이 도착한 곳"],g_stop:["🎁 SURPRISE STOP","🎁 깜짝 칸"],g_grand:["🏆 GRAND PRIZE","🏆 최종 상품"],g_bonus:["👑 BOTTOM BONUS","👑 도착 보너스"],g_cont:["Keep going","계속 가기"],g_next:["Next player","다음 사람"],g_done:["See the results","결과 보기"],
 px_full:["This device is out of space for photos","사진 저장 공간이 부족해요"],g_pixel:["Picture reveal","그림 맞히기"],d_pixel:["A hidden picture appears bit by bit. Guess it first!","숨은 그림이 조금씩 나타나요. 먼저 맞혀요!"],
 px_start:["Start the reveal","공개 시작"],px_show:["Show answer","정답 보기"],px_next:["Next picture","다음 그림"],px_worth:["Worth {n} pts","{n}점짜리"],px_pic:["Picture","그림"],
-px_pause:["Pause","일시정지"],px_resume:["Keep going","계속하기"],px_hid:["Hidden picture","숨은 그림"],px_out:["{n} is not the answer","{n}, 정답이 아니에요"],px_is:["The answer is {n}","정답은 {n}"],
-px_who:["Who got it? Tap to give points:","누가 맞혔나요? 눌러서 점수 주기:"],px_ready:["Get ready… Press Start!","준비… 시작을 누르세요!"],px_phone:["Phones can answer too!","폰으로도 답할 수 있어요!"],
+px_pause:["Pause","일시정지"],px_resume:["Keep going","계속하기"],px_hid:["Hidden picture","숨은 그림"],px_is:["The answer is {n}","정답은 {n}"],
+px_ready:["Get ready… Press Start!","준비… 시작을 누르세요!"],px_phone:["answered","명 답함"],
 px_ans:["Pick your answer!","정답을 고르세요!"],px_locked:["Answer locked in","답을 냈어요"],px_right:["Correct!","정답!"],px_wrong:["Not this time","아쉬워요"],
 s_photos:["Photos","사진"],s_phnote:["Add your own photos for Picture reveal: family, pets, places. They stay on this device. Name each one, like “Grandma / 할머니”.","그림 맞히기에 쓸 사진을 추가하세요: 가족, 반려동물, 장소. 이 기기에만 저장돼요. “Grandma / 할머니”처럼 이름을 적으세요."],
 s_phadd:["+ Add photos","+ 사진 추가"],s_phbuilt:["Also use the built-in pictures","기본 그림도 같이 쓰기"],s_phname:["Name: English / 한국어","이름: English / 한국어"],
@@ -2970,24 +2984,24 @@ s_lstops:["Ladder stops","사다리 중간 칸"],s_lsnote:["One stop per line. S
 start_new:["Start a new game","새 게임 시작하기"],start_sub:["Choose who's playing, then pick a game","참가자를 정하고 게임을 골라요"],
 cont:["Game in progress","게임 진행 중"],cont_sub:["Pick the next game below, or finish to see who won","아래에서 다음 게임을 고르거나, 끝내고 우승자를 확인하세요"],
 pick_game:["Pick a game","게임 고르기"],pick_first:["What should we play first?","먼저 무슨 게임을 할까요?"],pick_hint:["Tap a game to start. You can always come back with the Home button.","게임을 누르면 시작해요. 언제든 '처음으로' 버튼으로 돌아올 수 있어요."],
-phone_join:["Join with phones (QR code)","폰으로 참여하기 (QR 코드)"],p_tv:["On the TV? Show the QR code instead","TV 화면인가요? QR 코드 보기"],
-n_title:["Who's playing tonight?","오늘 누가 하나요?"],n_sub:["Type each name. Tap a circle to change the colour.","이름을 적어 주세요. 동그라미를 누르면 색이 바뀌어요."],n_go:["Next","다음"],n_new:["New game","새 게임"],
+phone_join:["Show the QR code to join","참가용 QR 코드 보기"],p_tv:["On the TV? Show the QR code instead","TV 화면인가요? QR 코드 보기"],
+n_title:["Who's playing tonight?","오늘 누가 하나요?"],n_sub:["Everyone scans the code and types their name. You can edit names here too.","모두 코드를 스캔하고 이름을 적으세요. 여기서 이름을 고칠 수도 있어요."],n_go:["Next","다음"],n_new:["New game","새 게임"],
 got:["Got it!","알겠어요!"],yes:["Yes","네"],no:["No, go back","아니요"],
 c_new:["Start a new game? Everyone's score goes back to 0.","새 게임을 시작할까요? 모든 점수가 0이 돼요."],c_reset:["Reset all scores to 0?","모든 점수를 0으로 할까요?"],c_all:["Erase everything and start over with the samples?","모두 지우고 처음 상태로 돌아갈까요?"],
 song:["Play the theme song","주제가 듣기"],song_off:["Stop the music","음악 끄기"],c_lad:["A ladder is still being played. Start a new one?","아직 진행 중인 사다리가 있어요. 새로 시작할까요?"],lv_noans:["Nobody has answered yet","아직 아무도 답하지 않았어요"],p_badcode:["The code is 4 letters","코드는 영어 글자 4개예요"],champs:["Champions of the night","오늘의 공동 챔피언"],champ0:["Everyone ties at 0!","모두 0점, 무승부!"],stolen:["Taken from {n}","{n}님에게서 가져왔어요"],
 end_q:["Finish the game and see who won?","게임을 끝내고 우승자를 볼까요?"],pod_new:["Start a new game","새 게임 시작"],
 sp_big:["GAME TIME!","게임 시작!"],mus_on:["Music on","음악 켜짐"],mus_off:["Music off","음악 꺼짐"],
 tie_k:["It's a tie for first!","공동 1등이에요!"],tie_go:["Play the tie breaker","결승전으로 정하기"],tie_sh:["Share the crown","공동 우승"],
-tb_t:["Don't wake Santa!","산타를 깨우지 마세요!"],tb_tc:["Don't wake Grandpa!","할아버지를 깨우지 마세요!"],tb_s:["Take turns opening a present. Wake him up and you're out. Last one left wins!","차례대로 선물을 여세요. 깨우면 탈락! 마지막까지 남으면 우승!"],
+tb_t:["Don't wake Santa!","산타를 깨우지 마세요!"],tb_tc:["Don't wake Grandpa!","할아버지를 깨우지 마세요!"],tb_s:["Take turns opening a present on your phone. Wake him up and you're out. Last one left wins!","차례대로 폰에서 선물을 여세요. 깨우면 탈락! 마지막까지 남으면 우승!"],
 tb_turn:["{n}, pick a present!","{n}, 선물을 고르세요!"],tb_ok:["Phew… still asleep!","휴… 아직 자요!"],tb_bad:["HE'S AWAKE! {n} is out!","깼다! {n} 탈락!"],
 };
 const HOW={
-ladder:[["Pick a saved ladder, or make a new one.","저장된 사다리를 고르거나 새로 만드세요."],["Each player picks a starting lane, then may add one extra rung (or skip).","각자 출발할 줄을 고르고, 가로줄 하나를 추가하거나 건너뛰어요."],["Press Go! Every surprise stop pops open on the way down, and the bottom holds the grand prize.","출발! 내려가는 길에 깜짝 칸이 열리고, 맨 아래에 최종 상품이 있어요."]],
-wheel:[["Choose what goes on the wheel: players, prizes or your own list.","돌림판에 넣을 것을 골라요: 참가자, 상품, 직접 입력."],["Press the big SPIN button.","큰 '돌려라!' 버튼을 누르세요."],["Wherever the arrow stops wins!","화살표가 멈춘 곳이 당첨!"]],
-trivia:[["Read the question out loud.","문제를 소리 내어 읽어 주세요."],["Everyone shouts their answer, then press Reveal answer.","모두 답을 외친 다음 '정답 공개'를 누르세요."],["Tap the name of everyone who got it right. They get 1 point.","맞힌 사람 이름을 누르면 1점을 받아요."]],
-pixel:[["A picture is hidden under small tiles. They clear away bit by bit. Press Pause if you need more time.","작은 조각 밑에 그림이 숨어 있어요. 조각이 조금씩 사라져요. 시간이 더 필요하면 일시정지를 누르세요."],["Shout your guess, or tap it on your phone. Tap a wrong one on the TV to cross it out.","정답을 외치거나 폰으로 고르세요. 틀린 건 TV에서 눌러 지워요."],["The sooner you get it, the more points! Phone answers score themselves.","빨리 맞힐수록 점수가 커요! 폰으로 낸 답은 자동으로 채점돼요."]],
+ladder:[["Pick a saved ladder, or make a new one.","저장된 사다리를 고르거나 새로 만드세요."],["On their phone, each player picks a starting lane, then may add one extra rung (or skip).","각자 폰에서 출발할 줄을 고르고, 가로줄 하나를 추가하거나 건너뛰어요."],["Press Go on your phone! Every surprise stop pops open on the way down, and the bottom holds the grand prize.","폰에서 출발! 내려가는 길에 깜짝 칸이 열리고, 맨 아래에 최종 상품이 있어요."]],
+wheel:[["Choose what goes on the wheel: players, prizes or your own list.","돌림판에 넣을 것을 골라요: 참가자, 상품, 직접 입력."],["The player whose turn it is presses SPIN on their phone.","차례가 된 사람이 폰에서 '돌려라!'를 눌러요."],["Wherever the arrow stops wins!","화살표가 멈춘 곳이 당첨!"]],
+trivia:[["Read the question out loud.","문제를 소리 내어 읽어 주세요."],["Everyone answers on their phone, then the host presses Reveal answer. With a timer, it reveals by itself.","모두 폰으로 답하면 진행자가 '정답 공개'를 눌러요. 타이머를 쓰면 자동으로 공개돼요."],["Right answers get 1 point automatically.","맞힌 사람은 자동으로 1점을 받아요."]],
+pixel:[["A picture is hidden under small tiles. They clear away bit by bit. Press Pause if you need more time.","작은 조각 밑에 그림이 숨어 있어요. 조각이 조금씩 사라져요. 시간이 더 필요하면 일시정지를 누르세요."],["Tap your guess on your phone. You only get one!","폰에서 정답을 고르세요. 기회는 한 번뿐!"],["The sooner you get it, the more points! Points are added automatically.","빨리 맞힐수록 점수가 커요! 점수는 자동으로 더해져요."]],
 charades:[["One person acts. Only they tap the card to see the word.","한 사람이 설명해요. 그 사람만 카드를 눌러 단어를 봐요."],["Press Start and act it out. No talking!","'시작'을 누르고 몸으로 표현해요. 말하면 안 돼요!"],["Whoever guesses first: tap their name for 1 point.","먼저 맞힌 사람 이름을 누르면 1점!"]],
-live:[["Pick a game at the top, then press Start round.","위에서 게임을 고르고 '라운드 시작'을 누르세요."],["Everyone answers secretly: on their phone (scan the code), or by tapping their name on this screen.","모두 몰래 답해요: 폰으로(코드 스캔) 또는 이 화면에서 내 이름을 눌러서."],["When everyone has a ✓, press Reveal!","모두 ✓ 표시가 되면 '공개!'를 누르세요."]],
+live:[["Pick a game at the top, then press Start round.","위에서 게임을 고르고 '라운드 시작'을 누르세요."],["Everyone answers secretly on their phone. Scan the code to join.","모두 폰으로 몰래 답해요. 코드를 스캔해서 참가하세요."],["When everyone has a ✓, press Reveal!","모두 ✓ 표시가 되면 '공개!'를 누르세요."]],
 podium:[["Press Reveal the winners.","'우승자 발표'를 누르세요."],["Places appear from last to first.","꼴찌부터 1등까지 차례로 공개돼요."],["If first place is a tie, play the quick tie breaker or share the crown.","1등이 동점이면 짧은 결승전을 하거나 공동 우승을 하세요."],["Then start a new game, or go Home.","그다음 새 게임을 시작하거나 처음으로 가요."]]};
 const LG={
 auction:{n:["Secret auction","비밀 경매"],d:["Everyone starts with 20 coins. Bid secretly. Highest bid wins the points and pays the coins. A tie wins nothing.","모두 코인 20개로 시작. 몰래 입찰! 최고가가 점수를 얻고 코인을 냅니다. 동점이면 무효."]},
@@ -3008,6 +3022,7 @@ const $=id=>document.getElementById(id);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const ci=(v,a,b)=>{v=Math.round(Number(v));return Number.isFinite(v)?Math.min(b,Math.max(a,v)):a};
 const clone=o=>JSON.parse(JSON.stringify(o));
+const newId=()=>Math.random().toString(36).slice(2,10).padEnd(8,"0");
 let S;
 
 /* ---------- language ---------- */
@@ -3022,16 +3037,16 @@ function defS(){const st={v:3,lang:"both",players:["Player 1","Player 2","Player
   prizes:["Gift card 상품권","Chocolate 초콜릿","₩10,000","Lottery ticket 복권","Face masks 마스크팩"],scores:[0,0,0,0,0],
   qs:clone(DQS),words:clone(DWORDS),mins:clone(DMIN),sound:true,music:true,voice:false,night:false,theme:"holiday",sbOn:false,seen:{},ladders:null,
   lad:null,wsrc:"players",wlist:"",wout:[],wrm:false,qord:[],qi:0,tsec:20,word:[],wi:0,csec:60,
-  H:{g:null,r:Math.floor(Date.now()/1000)%1e8,ph:"idle",i:0,lot:0,co:{},res:[],msg:["",""],loc:{},last:null,liar:null,t:0}};
+  H:{g:null,r:Math.floor(Date.now()/1000)%1e8,ph:"idle",i:0,lot:0,co:{},res:[],msg:["",""],last:null,liar:null,t:0}};
   return st}
 function fix(st){const d=defS();for(const k in d)if(st[k]===undefined)st[k]=d[k];
   if(!Array.isArray(st.players)||st.players.length<2)st.players=d.players;
-  st.players=st.players.slice(0,8).map((p,i)=>({n:String(p?.n??"").slice(0,24),c:PAL.includes(p?.c)?p.c:PAL[i%8]}));
+  st.players=st.players.slice(0,8).map((p,i)=>({n:String(p?.n??"").slice(0,24),c:PAL.includes(p?.c)?p.c:PAL[i%8],id:/^[a-z0-9]{8}$/.test(p?.id)?p.id:newId()}));
   const n=st.players.length;st.scores=Array.from({length:n},(_,i)=>Number.isFinite(+st.scores?.[i])?+st.scores[i]:0);
   if(!Array.isArray(st.prizes))st.prizes=[];st.prizes=st.prizes.map(String);
   if(!Array.isArray(st.qs))st.qs=d.qs;st.qs=st.qs.filter(q=>q&&Array.isArray(q.q)&&Array.isArray(q.o)).map(q=>({...q,o:[0,1,2,3].map(k=>Array.isArray(q.o[k])?q.o[k]:["",""]),a:ci(q.a,0,3)}));if(!Array.isArray(st.words))st.words=d.words;if(!Array.isArray(st.mins))st.mins=d.mins;
   if(!["en","ko","both"].includes(st.lang))st.lang="both";
-  if(!st.H||typeof st.H!=="object")st.H=d.H;if(!st.H.loc)st.H.loc={};if(!st.H.co)st.H.co={};
+  if(!st.H||typeof st.H!=="object")st.H=d.H;if(!st.H.co)st.H.co={};
   if(!st.seen||typeof st.seen!=="object")st.seen={};
   if(!st.lv3){delete st.seen.ladder;st.lv3=1}
   if(!Array.isArray(st.ladders))st.ladders=exampleLadders(st);
@@ -3292,19 +3307,19 @@ function help(v){const st=HOW[v];if(!st)return;if(v==="pixel")pxPause(true);cons
   $("mod").hidden=false;$("hwok").onclick=modHide;$("hwok").focus()}
 const inProgress=()=>S.night||(!S.over&&S.scores.some(x=>x));
 /* forget which answers were marked, so an old mark can't take points off a new score */
-function clearMarks(){tShown=false;tMiss=-1;tAw=new Set();pxAw=new Map();pxWrong=new Set();pxLv=0;if(pxPh!=="ready"){pxPh="ready";pxR++;pxOpt=[]}}
+function clearMarks(){tNew();pxAw=new Map();pxLv=0;if(pxPh!=="ready"){pxPh="ready";pxR++;pxOpt=[]}}
 const freshH=()=>Object.assign(defS().H,{r:(S.H?.r||0)+1});
 function newNight(){clearMarks();S.scores=S.scores.map(()=>0);S.lad=null;S.wout=[];S.H=freshH();S.night=true;S.over=false;save()}
 function dropPlayer(i){S.players.splice(i,1);S.scores.splice(i,1);S.lad=null;S.H=freshH();clearMarks();save()}
 let view="home";
 function go(v){if(location.hash!=="#"+v)location.hash=v;else route()}
-function route(){const pv=view;let h=location.hash.slice(1);const jm=/^play-([A-Za-z]{4})$/.exec(h);if(jm){joinCode=jm[1].toUpperCase();h="play"}view=VIEWS.includes(h)?h:"home";if(view==="live")beHost();if(PEERMODE){if(view==="live"||(wasHost&&view!=="play"))netHost();else if(view==="play"&&joinCode)netJoin(joinCode)}stopTimers();$("splash")?.remove();if(view==="podium"&&pv!=="podium")podReset();else if(view!=="podium")podTok++;nwIn=view==="new"&&pv!=="new"&&nstep===1;document.body.classList.toggle("phone",view==="play");
+function route(){const pv=view;let h=location.hash.slice(1);const jm=/^play-([A-Za-z]{4})$/.exec(h);if(jm){joinCode=jm[1].toUpperCase();h="play"}view=VIEWS.includes(h)?h:"home";if(view!=="play"&&(PEERMODE||!["home","setup"].includes(view))){wasHost=true;try{sessionStorage.setItem("fgn26host","1")}catch(e){}}if(PEERMODE){if(view!=="play")netHost();else if(view==="play"&&joinCode)netJoin(joinCode)}stopTimers();$("splash")?.remove();if(view==="podium"&&pv!=="podium")podReset();else if(view!=="podium")podTok++;nwIn=view==="new"&&pv!=="new"&&nstep===1;document.body.classList.toggle("phone",view==="play");
   if(pv!==view){humHide();$("ban").hidden=true;$("gnext")?.closest("#gift")&&giftClose();if(!["home","new"].includes(view))themeStop()}
   if(view==="ladder"&&pv!=="ladder")lstage=ladNext||"pick";ladNext=null;
   const titles=TITLES;
   $("gtitle").innerHTML=titles[view]?(S.lang==="both"?esc(T[titles[view]][1])+"<small>"+esc(T[titles[view]][0])+"</small>":esc(tp(titles[view]))):"";
   $("logo").hidden=view!=="home";$("bHome").hidden=view==="home"||(view==="play"&&!!joinCode);$("bHelp").hidden=!HOW[view];$("bEnd").hidden=!SBV.has(view);
-  modHide();R[view]();renderSB();pushPresence();scrollTo(0,0);
+  modHide();R[view]();renderSB();joinTag();pushPresence();scrollTo(0,0);
   if(HOW[view]&&view!=="podium"&&!S.seen[view]){S.seen[view]=1;save();help(view)}}
 const R={};
 
@@ -3327,8 +3342,7 @@ R.home=()=>{const prog=inProgress();
   $("view").innerHTML=`<div class="v"><div class="hero sm"><div class="marq"><h1>${esc(main(T.title))}</h1><p>${S.lang==="both"?esc(T.title[0])+" · "+esc(T.sub[1]):esc(pick(T.sub))}</p></div></div>
   ${top}${secH("pick_game")}${gamesGrid()}
   <div class="homebar"><button class="big" id="hjoin">📱 ${t("phone_join")}</button><button class="big" id="hsong"></button></div></div>`;
-  themeBtn();$("hsong").onclick=()=>{if(TH)themeStop();else if(!S.sound){S.sound=true;save();applyLang();SND.theme()}else SND.theme()};
-  $("hjoin").onclick=joinPop;
+  $("hjoin").onclick=showJoin;themeBtn();$("hsong").onclick=()=>{if(TH)themeStop();else if(!S.sound){S.sound=true;save();applyLang();SND.theme()}else SND.theme()};
   $("hnew").onclick=()=>{nstep=1;ac();themeStop();if(inProgress())ask("c_new",()=>go("new"));else go("new")};
   $("hend")&&($("hend").onclick=()=>go("podium"))};
 
@@ -3344,10 +3358,10 @@ function splash(){songOn();if(!TH)SND.start();if(RM.matches)return 0;const el=do
 R.new=()=>{const dots=`<div class="dots"><i class="${nstep===1?"on":""}"></i><i class="${nstep===2?"on":""}"></i></div>`;
   if(nstep===2){$("view").innerHTML=`<div class="v wiz" style="max-width:1400px">${dots}<h1>${t("pick_first")}</h1><p class="wsub">${esc(tp("pick_hint"))}</p>${gamesGrid()}<button class="ghost big stepback" id="nback">← ${t("n_title")}</button></div>`;$("nback").onclick=()=>{nstep=1;R.new()};return}
   const ent=nwIn;nwIn=false;const wait=ent?splash():0;if(!ent)songOn();
-  $("view").innerHTML=`<div class="v wiz dance">${dots}<h1>${t("n_title")}</h1><p class="wsub">${esc(tp("n_sub"))}</p><div><button id="nmus" aria-pressed="${!!S.music}">🎵 ${t(S.music?"mus_on":"mus_off")}</button></div>
-  <div class="plist" id="plist">${S.players.map((p,i)=>`<div class="nrow${ent||i===nwAdd?" fly":""}" style="--c:${col(i)};--k:${ent?i:0};--w:${wait}s;--fx:${i%2?"":"-"}110vw"><button class="av" data-col="${i}" style="--c:${col(i)};--k:${i}" aria-label="colour">${ini(nm(i))}</button><input type="text" id="pn${i}" data-pn="${i}" maxlength="24" value="${esc(/^Player \d+$/.test(p.n)?"":p.n)}" placeholder="${esc(nm(i))}"><button class="x" data-delp="${i}" ${N()<=2?"disabled":""} aria-label="${esc(tp("del"))}">×</button></div>`).join("")}</div>
-  <div><button class="gold big" id="naddp" ${N()>=8?"disabled":""}>+ ${t("s_addp")}</button></div>
-  <div class="bar gobar"><button class="pri big xl" id="ngo">${t("n_go")}</button></div></div>`;
+  $("view").innerHTML=`<div class="v wiz dance" style="max-width:1300px">${dots}<h1>${t("n_title")}</h1><p class="wsub">${esc(tp("n_sub"))}</p>
+  <div class="lobby"><div><div class="plist" id="plist">${S.players.map((p,i)=>`<div class="nrow${ent||i===nwAdd?" fly":""}" style="--c:${col(i)};--k:${ent?i:0};--w:${wait}s;--fx:${i%2?"":"-"}110vw"><button class="av" data-col="${i}" style="--c:${col(i)};--k:${i}" aria-label="colour">${ini(nm(i))}</button><input type="text" id="pn${i}" data-pn="${i}" maxlength="24" value="${esc(/^Player \d+$/.test(p.n)?"":p.n)}" placeholder="${esc(nm(i))}">${pst(i,1)}<button class="x" data-delp="${i}" ${N()<=2?"disabled":""} aria-label="${esc(tp("del"))}">×</button></div>`).join("")}</div>
+  <div class="bar" style="margin-top:12px"><button id="nmus" aria-pressed="${!!S.music}">🎵 ${t(S.music?"mus_on":"mus_off")}</button><button class="gold" id="naddp" ${N()>=8?"disabled":""}>+ ${t("s_addp")}</button></div>
+  <div class="bar gobar"><button class="pri big xl" id="ngo">${t("n_go")}</button></div></div><aside class="panel join" data-join>${joinHTML()}</aside></div></div>`;
   nwAdd=-1;const pl=$("plist");
   $("nmus").onclick=()=>{S.music=!S.music;save();if(S.music)SND.theme();else themeStop();$("nmus").setAttribute("aria-pressed",S.music);$("nmus").innerHTML="🎵 "+t(S.music?"mus_on":"mus_off")};
   pl.oninput=e=>{const x=e.target;if(x.dataset.pn!=null){S.players[+x.dataset.pn].n=x.value;save();const a=x.parentNode.querySelector(".av");if(a)a.innerHTML=ini(nm(+x.dataset.pn))}};
@@ -3356,8 +3370,8 @@ R.new=()=>{const dots=`<div class="dots"><i class="${nstep===1?"on":""}"></i><i 
     if(b.dataset.delp!=null&&N()>2){const i=+b.dataset.delp;dropPlayer(i);SND.leave();R.new()}};
   pl.onchange=e=>{const x=e.target;if(x.dataset.pn!=null&&x.value.trim())SND.name()};
   pl.onkeydown=e=>{const x=e.target;if(e.key==="Enter"&&x.dataset.pn!=null){e.preventDefault();const nx=$("pn"+(+x.dataset.pn+1));if(nx)nx.focus();else x.blur()}};
-  $("naddp").onclick=()=>{if(N()>=8)return;const used=S.players.map(p=>p.c);S.players.push({n:"",c:PAL.find(c=>!used.includes(c))||PAL[0]});S.scores.push(0);S.lad=null;save();ac();SND.join();nwAdd=N()-1;R.new();$("pn"+(N()-1))?.focus()};
-  $("ngo").onclick=()=>{newNight();nstep=2;ac();SND.start();R.new()}};
+  $("naddp").onclick=()=>{if(N()>=8)return;const used=S.players.map(p=>p.c);S.players.push({n:"",c:PAL.find(c=>!used.includes(c))||PAL[0],id:newId()});S.scores.push(0);S.lad=null;save();ac();SND.join();nwAdd=N()-1;R.new();$("pn"+(N()-1))?.focus()};
+  $("ngo").onclick=()=>{/* leftover “Player 4” rows nobody claimed don't play */const on=phoneSet(),gone=S.players.map((p,i)=>blankP(p)&&!on.has(i)?i:-1).filter(i=>i>=0);if(N()-gone.length>=2)for(const i of gone.reverse())dropPlayer(i);newNight();nstep=2;ac();SND.start();R.new()}};
 $("view").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){ac();SND.whoosh();go(b.dataset.go)}});
 
 /* ---------- ladder ---------- */
@@ -3456,34 +3470,29 @@ function ladBoard(){const n=N(),L=S.lad;let tu=ladTurn();while(tu.k==="add"&&!la
   const nmT=(k,p)=>T[k].map(x=>x.replace("{n}",nm(p)));
   const H=(pair,sub)=>`<h2>${esc(main(pair))}${S.lang==="both"?`<small>${esc(pair[0])}</small>`:""}</h2>${sub?`<p>${esc(P(sub))}</p>`:""}`;
   let card="";const kick=`<div class="kick">${esc(P(splitBi(L.name)))}</div>`;
-  if(tu.k==="lane")card=`<span class="pill">${esc(P(T.ls_step))} ${L.sord.indexOf(tu.p)+1} / ${n}</span><div class="tx">${kick}${H(nmT("ls_lane",tu.p),T.ls_lanesub)}</div><div class="bar"><button class="gold big" id="lauto">🎲 ${t("ls_auto")}</button><button id="lquick">${t("ls_quick")}</button></div>`;
-  else if(tu.k==="add")card=`<span class="pill">${esc(P(T.ls_step))} ${L.sord.indexOf(tu.p)+1} / ${n}</span><div class="tx">${kick}${H(nmT("ls_add",tu.p),T.ls_addsub)}</div><div class="bar"><button class="big" id="lskip">${t("ls_skip")}</button><button id="lquick">${t("ls_quick")}</button></div>`;
-  else if(tu.k==="go")card=`<span class="pill">${esc(P(T.ls_round))} ${(L.prog[tu.p]||0)+1}</span><div class="tx">${kick}${H(nmT("ls_go",tu.p),T.ls_gosub)}</div><div class="bar"><button class="pri big xl" id="lgo">▶ ${t("ls_gobtn")}</button></div>`;
+  if(tu.k==="lane")card=`<span class="pill">${esc(P(T.ls_step))} ${L.sord.indexOf(tu.p)+1} / ${n}</span><div class="tx">${kick}${H(nmT("ls_lane",tu.p),T.ls_lanesub)}${pst(tu.p)}</div><div class="bar"><button id="lturn">⏭ ${t("auto_b")}</button><button id="lquick">${t("ls_quick")}</button></div>`;
+  else if(tu.k==="add")card=`<span class="pill">${esc(P(T.ls_step))} ${L.sord.indexOf(tu.p)+1} / ${n}</span><div class="tx">${kick}${H(nmT("ls_add",tu.p),T.ls_addsub)}${pst(tu.p)}</div><div class="bar"><button id="lturn">⏭ ${t("auto_b")}</button><button id="lquick">${t("ls_quick")}</button></div>`;
+  else if(tu.k==="go")card=`<span class="pill">${esc(P(T.ls_round))} ${(L.prog[tu.p]||0)+1}</span><div class="tx">${kick}${H(nmT("ls_go",tu.p),T.ls_gosub)}${pst(tu.p)}</div><div class="bar"><button id="lturn">⏭ ${t("auto_b")}</button></div>`;
   else card=`<span class="pill">🏁</span><div class="tx">${kick}${H(T.ls_end,isPk()&&L.pz.length?T.ls_endpk:T.ls_endsub)}</div><div class="bar">${isPk()&&L.pz.length?`<button class="gold big" id="lpk">👑 ${t("l_pickgo")}</button>`:""}<button class="${isPk()&&L.pz.length?"":"pri big"}" id="lnew2">${t("l_again")}</button></div>`;
   $("view").innerHTML=`<div class="v board"><div class="stepc">${card}</div>
-  <div class="lgrid" id="ltop" style="--n:${n}"></div><div class="lfig" id="lfig" style="min-height:${240+L.ns*22}px"><span class="bow l">🎀</span><span class="bow r">🎀</span><svg id="lsvg"></svg></div>
+  <div class="lgrid" id="ltop" inert style="--n:${n}"></div><div class="lfig" id="lfig" style="min-height:${240+L.ns*22}px"><span class="bow l">🎀</span><span class="bow r">🎀</span><svg id="lsvg"></svg></div>
   <div class="grand">${isPk()?"👑 "+esc(P(["Bottom bonus","도착 보너스"])):"🏆 "+esc(tp("l_grand"))}</div><div class="lgrid" id="lbot" style="--n:${n}"></div>
   <div class="lres" id="lres"></div>
   <div class="bar"><button id="lnew">${t("l_again")}</button><button id="lpick">${t("l_other")}</button></div></div>`;
   ladTop();ladBot();ladDraw();
   const again=()=>{if(ladBusy)return;const LL=ladById(L.pid)||{id:L.pid,name:L.name,prizes:L.pz,stops:L.st.map(s=>({x:s.t[0]===s.t[1]?s.t[0]:s.t.join(" / "),p:s.pts})),ns:L.ns,gp:L.gp};S.lad=newLad(LL);save();SND.whoosh();R.ladder()};
-  $("ltop").onclick=e=>{if(ladBusy)return;const sl=e.target.closest("[data-slot]"),b=e.target.closest("[data-t]");const tu=ladTurn();
-    if(sl&&tu.k==="lane"){L.lane[tu.p]=+sl.dataset.slot;save();ac();SND.join();ladBoard();return}
-    if(b&&(tu.k==="go"))ladGo(+b.dataset.t)};
-  $("lfig").onclick=e=>{const a=e.target.closest("[data-add]");const tu=ladTurn();if(!a||tu.k!=="add"||ladBusy)return;const [r,c]=a.dataset.add.split(":").map(Number);
-    L.rungs.push([r,c]);L.xr.push([r,c,tu.p]);L.add[tu.p]=[r,c];save();ac();SND.coin();SND.up();confetti(40);ladBoard()};
-  $("lauto")&&($("lauto").onclick=()=>{const free=shuffle(Array.from({length:n},(_,c)=>c).filter(c=>!Object.values(L.lane).includes(c)));for(const p of L.sord)if(L.lane[p]==null)L.lane[p]=free.pop();save();ac();SND.whoosh();ladBoard()});
   $("lquick")&&($("lquick").onclick=()=>{const free=shuffle(Array.from({length:n},(_,c)=>c).filter(c=>!Object.values(L.lane).includes(c)));for(const p of L.sord){if(L.lane[p]==null)L.lane[p]=free.pop();if(!(p in L.add))L.add[p]=null}save();ac();SND.whoosh();ladBoard()});
-  $("lskip")&&($("lskip").onclick=()=>{L.add[ladTurn().p]=null;save();SND.tock();ladBoard()});
-  $("lgo")&&($("lgo").onclick=()=>{const tu=ladTurn();if(tu.k==="go")ladGo(tu.p)});
+  /* host helper for a missing phone: plays the turn at random, never by choice */
+  $("lturn")&&($("lturn").onclick=()=>{if(ladBusy||giftNow)return;const tu=ladTurn();ac();if(tu.k==="lane"){L.lane[tu.p]=shuffle(ladFree())[0];save();SND.join();ladBoard()}else if(tu.k==="add"){L.add[tu.p]=null;save();SND.tock();ladBoard()}else if(tu.k==="go")ladGo(tu.p)});
   $("lnew").onclick=()=>{if(ladBusy)return;if(ladInProgress())ask("c_lad",again);else again()};$("lnew2")&&($("lnew2").onclick=again);
   $("lpick").onclick=()=>{if(ladBusy)return;lstage="pick";SND.whoosh();R.ladder()};
   $("lpk")&&($("lpk").onclick=()=>{if(L.porder){L.pk=true;save();SND.whoosh();R.ladder()}else pickStart()});
   ladRO.disconnect();ladRO.observe($("lfig"));pushPresence()}
+const ladFree=()=>{const L=S.lad;return Array.from({length:L.n},(_,c)=>c).filter(c=>!Object.values(L.lane).includes(c))};
 const ladRO=new ResizeObserver(()=>{if(!ladBusy&&$("lsvg"))ladDraw()});
 function ladTop(){const L=S.lad,tu=ladTurn(),own={};for(const [p,c] of Object.entries(L.lane))own[c]=+p;
   $("ltop").innerHTML=Array.from({length:L.n},(_,c)=>{const i=own[c];if(i!=null)return`<button class="lp${L.done.includes(i)?" done":""}${tu.p===i?" turn":""}" data-t="${i}">${av(i)}<span>${esc(nm(i))}</span></button>`;
-    return`<button class="lp slot${tu.k==="lane"?" can":""}" data-slot="${c}" ${tu.k==="lane"?"":"disabled"}>${esc(P(T.ls_lanew.map(w=>w+" "+(c+1))))}<span class="sl2"><br>+ ${esc(P(T.ls_open))}</span></button>`}).join("")}
+    return`<button class="lp slot${tu.k==="lane"?" can":""}" data-slot="${c}" ${tu.k==="lane"?"":"disabled"}>${esc(P(T.ls_lanew.map(w=>w+" "+(c+1))))}<span class="sl2"><br>${esc(P(T.ls_open))}</span></button>`}).join("")}
 const isPk=()=>S.lad?.gp==="pick";
 const pkPrize=i=>{const k=S.lad.picks?.[i];return k==null?"":k<0?pick(T.dud):P(splitBi(S.lad.pz[k]))};
 function ladBot(){const ends={};for(const i of S.lad.done)ends[trace(i).end]=i;
@@ -3519,22 +3528,26 @@ const tokSvg=(i,x,y)=>`<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1
 function ladPath(i){const {X,Y}=ladGeom();return trace(i).pts.map(([c,r],k)=>(k?"L":"M")+X(c).toFixed(1)+" "+Y(r).toFixed(1)).join("")}
 /* top scorer picks: order by score (ties shuffled), each player taps a prize */
 function pickStart(){const tie=shuffle(Array.from({length:N()},(_,i)=>i));S.lad.porder=tie.sort((a,b)=>S.scores[b]-S.scores[a]);S.lad.picks={};S.lad.pk=true;save();ac();SND.drum(1);R.ladder()}
+const pkLeft=()=>{const v=Object.values(S.lad.picks||{});return S.lad.pz.map((_,k)=>k).filter(k=>!v.includes(k))};
+const pkCur=()=>pkLeft().length?(S.lad.porder||[]).find(i=>S.lad.picks[i]==null):undefined;
+function pkPick(cur,k){const L=S.lad,pr=P(splitBi(L.pz[k]));ac();L.picks[cur]=k;(L.pkh=L.pkh||[]).push(cur);save();
+  banner(`👑 ${esc(nm(cur))}`,pr,"",2600);say([`${nm(cur)} picks ${pr}!`,`${nm(cur)}, ${pr} 선택!`]);ladPicks()}
 function ladPicks(){const L=S.lad,ord=L.porder||[],taken={};for(const [i,k] of Object.entries(L.picks||{}))if(k>=0)taken[k]=+i;
-  const left=L.pz.map((_,k)=>k).filter(k=>!(k in taken)),cur=left.length?ord.find(i=>L.picks[i]==null):undefined;
+  const cur=pkCur();
   if(cur==null)for(const i of ord)if(L.picks[i]==null)L.picks[i]=-1;
   const chips=`<div class="pkord">${ord.map((i,r)=>`<span class="${i===cur?"now":""}" style="--c:${col(i)}">${r+1}. ${esc(nm(i))} · ${S.scores[i]}${L.picks[i]!=null?" ✓":""}</span>`).join("")}</div>`;
-  const back=`<div class="bar">${Object.keys(L.picks).length?`<button id="pkundo">↶ ${t("pk_undo")}</button>`:""}<button id="pkboard">${t("pk_board")}</button>${cur==null?`<button class="pri big" id="pknew">${t("l_again")}</button><button id="pkother">${t("l_other")}</button>`:""}</div>`;
+  const back=`<div class="bar">${cur!=null?`${pst(cur)}<button id="pkauto">⏭ ${t("auto_b")}</button>`:""}${Object.keys(L.picks).length?`<button id="pkundo">↶ ${t("pk_undo")}</button>`:""}<button id="pkboard">${t("pk_board")}</button>${cur==null?`<button class="pri big" id="pknew">${t("l_again")}</button><button id="pkother">${t("l_other")}</button>`:""}</div>`;
   if(cur!=null)$("view").innerHTML=`<div class="v pkw"><h1>${av(cur)} ${esc(T.pk_turn[S.lang==="en"?0:1].replace("{n}",nm(cur)))}</h1>${S.lang==="both"?`<p class="wsub" style="font-size:1.3em;margin:0">${esc(T.pk_turn[0].replace("{n}",nm(cur)))}</p>`:""}<p class="wsub">${esc(tp("pk_sub"))}</p>${chips}
-    <div class="pkgrid" id="pkgrid">${L.pz.map((p,k)=>k in taken?`<button disabled style="--c:${col(taken[k])}">${B(splitBi(p))}<small>✓ ${esc(nm(taken[k]))}</small></button>`:`<button data-pz="${k}">🎁 ${B(splitBi(p))}</button>`).join("")}</div>${back}</div>`;
+    <div class="pkgrid" id="pkgrid" inert>${L.pz.map((p,k)=>k in taken?`<button disabled style="--c:${col(taken[k])}">${B(splitBi(p))}<small>✓ ${esc(nm(taken[k]))}</small></button>`:`<button data-pz="${k}">🎁 ${B(splitBi(p))}</button>`).join("")}</div>${back}</div>`;
   else $("view").innerHTML=`<div class="v pkw"><h1>🏆 ${esc(P(T.pk_done))}</h1>${S.lang==="both"?`<p class="wsub">${esc(T.pk_done[0])}</p>`:""}
     <div class="pkres">${ord.map(i=>`<div style="--c:${col(i)}">${av(i)}<b>${esc(nm(i))}</b><span>${L.picks[i]>=0?"🏆 "+esc(P(splitBi(L.pz[L.picks[i]]))):esc(pick(T.dud))}</span></div>`).join("")}</div>${back}</div>`;
   save();
-  $("pkgrid")&&($("pkgrid").onclick=e=>{const b=e.target.closest("[data-pz]");if(!b)return;const k=+b.dataset.pz,pr=P(splitBi(L.pz[k]));L.picks[cur]=k;(L.pkh=L.pkh||[]).push(cur);save();
-    banner(`👑 ${esc(nm(cur))}`,pr,"",2600);say([`${nm(cur)} picks ${pr}!`,`${nm(cur)}, ${pr} 선택!`]);ladPicks()});
+  $("pkauto")&&($("pkauto").onclick=()=>pkPick(cur,shuffle(pkLeft())[0]));
   $("pkundo")&&($("pkundo").onclick=()=>{const h=L.pkh||[];const last=h.pop();if(last!=null)delete L.picks[last];for(const i of Object.keys(L.picks))if(L.picks[i]<0)delete L.picks[i];if(!h.length)L.picks={};SND.tock();save();ladPicks()});
   $("pkboard").onclick=()=>{L.pk=false;save();SND.whoosh();R.ladder()};
   $("pknew")&&($("pknew").onclick=()=>{L.pk=false;const LL=ladById(L.pid)||{id:L.pid,name:L.name,prizes:L.pz,stops:L.st.map(s=>({x:s.t[0]===s.t[1]?s.t[0]:s.t.join(" / "),p:s.pts})),ns:L.ns,hide:L.hide,gp:L.gp};S.lad=newLad(LL);save();SND.whoosh();R.ladder()});
-  $("pkother")&&($("pkother").onclick=()=>{L.pk=false;save();lstage="pick";SND.whoosh();R.ladder()})}
+  $("pkother")&&($("pkother").onclick=()=>{L.pk=false;save();lstage="pick";SND.whoosh();R.ladder()});
+  pushPresence()}
 /* pause on a stop: big card on screen, points added automatically */
 let giftNow=null;
 let giftClose=()=>{};
@@ -3555,7 +3568,7 @@ function stopHit(i,s,auto){const it=stopIt(s);if(!it)return Promise.resolve();
   if(it.pts)addPts(i,it.pts,true);
   const title=(it.t[0]||it.t[1])?it.t:[stopText(it),stopText(it)];
   return giftPop({i,kick:T.g_stop,title,pts:it.pts,icon:"🎁",btn:"g_next",tone:it.pts<0?-1:0,hum:it.pts<0?["lose",i]:null})}
-function ladGo(i){return new Promise(res=>{if(ladBusy||S.lad.done.includes(i)||S.lad.lane?.[i]==null){res();return}ac();ladBusy=true;
+function ladGo(i){return new Promise(res=>{if(ladBusy||S.lad.done.includes(i)||S.lad.lane?.[i]==null){res();return}ac();ladBusy=true;pushPresence();
   const D=ladDist(i),p=S.lad.prog[i]||0,d0=p?D.stops[p-1].d:0,fin=p>=D.stops.length,d1=fin?D.L:D.stops[p].d,tr=trace(i);
   ladDraw(`<path id="lp" d="${ladPath(i)}" fill="none" stroke="${col(i)}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)" stroke-dasharray="${d0} ${D.L+60}"/><circle id="lc" r="16" fill="${col(i)}" stroke="#fff" stroke-width="4" filter="url(#gl)"/>`,i);
   const path=$("lp"),dot=$("lc");const dur=RM.matches?10:Math.min(4200,900+(d1-d0)*2.4);const t0=performance.now();let si=-1;
@@ -3576,14 +3589,18 @@ let wRot=0,wSpin=false;
 function wItems(){const src=S.wsrc==="players"?S.players.map((_,i)=>nm(i)):S.wsrc==="prizes"?S.prizes.map(s=>s.trim()).filter(Boolean):S.wlist.split("\n").map(x=>x.trim()).filter(Boolean);for(const x of S.wout){const k=src.indexOf(x);if(k>=0)src.splice(k,1)}return src}
 R.wheel=()=>{$("view").innerHTML=`<div class="v wwrap"><div class="wheel"><svg class="wptr" id="wptr" viewBox="0 0 30 40"><path d="M15 40 0 8a15 15 0 1 1 30 0z" fill="#fff5ea" stroke="#a3162a" stroke-width="3"/><circle cx="15" cy="12" r="5" fill="#e8283c"/></svg><svg viewBox="0 0 200 200"><g id="wh" style="transform-origin:100px 100px"></g><circle cx="100" cy="100" r="16" fill="#14070a" stroke="#ffc93c" stroke-width="4"/></svg></div>
   <div class="wside"><h2>${t("g_wheel")}</h2><p class="hint" style="text-align:left">${esc(pick(T.d_wheel))}</p><div class="wres" id="wres" aria-live="polite"></div>
-  <button class="pri big" id="wspin" style="width:100%;font-size:clamp(30px,3.4vw,56px)">${t("w_spin")}</button>
+  <div id="wwho"></div><button id="wspin">⏭ ${t("auto_b")}</button>
   <p style="margin:18px 0 8px;font-weight:700">${esc(tp("w_src"))}</p><div class="chips" id="wsrc">${["players","prizes","custom"].map(k=>`<button data-s="${k}" aria-pressed="${S.wsrc===k}">${t("w_"+k)}</button>`).join("")}</div>
   <div id="wcus" ${S.wsrc==="custom"?"":"hidden"} style="margin-top:10px"><label for="wlist">${esc(tp("w_list"))}</label><textarea id="wlist" style="min-height:110px">${esc(S.wlist)}</textarea></div>
   <label class="chk"><input type="checkbox" id="wrm" ${S.wrm?"checked":""}><span>${t("w_rm")}</span></label><button id="wback">${t("w_back")}</button></div></div>`;
   wDraw();
-  $("wspin").onclick=wGo;$("wsrc").onclick=e=>{const b=e.target.closest("[data-s]");if(!b||wSpin)return;S.wsrc=b.dataset.s;S.wout=[];save();R.wheel()};
+  $("wspin").onclick=wGo;$("wwho").onclick=e=>{const b=e.target.closest("[data-w]");if(!b||wSpin)return;wTurn=+b.dataset.w;SND.pop();wWhoDraw();pushPresence()};$("wsrc").onclick=e=>{const b=e.target.closest("[data-s]");if(!b||wSpin)return;S.wsrc=b.dataset.s;S.wout=[];save();R.wheel()};
   $("wlist").oninput=e=>{S.wlist=e.target.value;save();wDraw()};$("wrm").onchange=e=>{S.wrm=e.target.checked;save()};$("wback").onclick=()=>{S.wout=[];save();wDraw();$("wres").textContent=""}};
-function wDraw(){const it=wItems(),n=it.length,g=$("wh");if(!g)return;$("wspin").disabled=n<1||wSpin;for(const id of ["wlist","wback","wrm"])if($(id))$(id).disabled=wSpin;g.style.transform=`rotate(${wRot}deg)`;
+/* players take turns spinning on their phones; players without a phone are passed over */
+let wTurn=0;
+function wWho(){const on=phoneSet();for(let k=0;k<N();k++){const i=(wTurn+k)%N();if(!on.size||on.has(i))return i}return 0}
+function wWhoDraw(){const el=$("wwho");if(!el)return;const w=wWho(),on=phoneSet();el.innerHTML=`<p>${B(T.w_who.map(x=>x.replace("{n}",nm(w))))} ${pst(w)}</p><div class="chips" aria-label="${esc(tp("w_next"))}">${S.players.map((_,i)=>`<button data-w="${i}" style="--c:${col(i)}" aria-pressed="${i===w}" ${wSpin||(on.size&&!on.has(i))?"disabled":""}>${av(i)}${esc(nm(i))}</button>`).join("")}</div>`}
+function wDraw(){wWhoDraw();pushPresence();const it=wItems(),n=it.length,g=$("wh");if(!g)return;$("wspin").disabled=n<1||wSpin;for(const id of ["wlist","wback","wrm"])if($(id))$(id).disabled=wSpin;g.style.transform=`rotate(${wRot}deg)`;
   if(!n){g.innerHTML=`<circle cx="100" cy="100" r="98" fill="#2c161c"/>`;$("wres").textContent=tp(S.wout.length?"w_all":"w_empty");return}
   const pal=["#e8283c","#ffc93c","#2f6fe0","#fff5ea","#16a35a","#ff8a3d","#c07bff","#22d3ee"],seg=360/n;let h=`<circle cx="100" cy="100" r="99" fill="#14070a"/>`;
   const pt=(a,r=94)=>[100+r*Math.sin(a*Math.PI/180),100-r*Math.cos(a*Math.PI/180)];
@@ -3593,27 +3610,27 @@ function wDraw(){const it=wItems(),n=it.length,g=$("wh");if(!g)return;$("wspin")
     h+=`<text transform="rotate(${a0+seg/2-90} 100 100)" x="${n===1?160:186}" y="100" text-anchor="end" dominant-baseline="middle" font-family="Black Han Sans,sans-serif" font-size="${fs}" fill="${tc}">${esc(lab)}</text>`});
   for(let k=0;k<Math.max(n,12);k++){const [x,y]=pt(k*360/Math.max(n,12),97);h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8" fill="#ffc93c"/>`}
   g.innerHTML=h}
-function wGo(){const it=wItems(),src0=S.wsrc;if(!it.length||wSpin)return;ac();wSpin=true;wDraw();$("wres").textContent="…";
+function wGo(){const it=wItems(),src0=S.wsrc;if(!it.length||wSpin)return;ac();const who=wWho();wSpin=true;wDraw();$("wres").textContent="…";
   const n=it.length,seg=360/n,k=Math.random()*n|0,start=wRot,land=360-(k*seg+seg*(.15+Math.random()*.7));
   const end=start+360*7+(((land-start)%360)+360)%360;const dur=RM.matches?50:6200,t0=performance.now();let last=-1;
   const step=now=>{const g=$("wh");if(!g||S.wsrc!==src0){wSpin=false;if(g)wDraw();return}const p=Math.min(1,(now-t0)/dur),e=1-(1-p)**4;wRot=start+(end-start)*e;g.style.transform=`rotate(${wRot}deg)`;
     const top=((360-wRot%360)+360)%360,idx=Math.floor(top/seg)%n;if(idx!==last){last=idx;SND.tick();const pp=$("wptr");pp.classList.remove("wig");pp.offsetWidth;pp.classList.add("wig")}
     if(p<1)return requestAnimationFrame(step);
-    wRot%=360;wSpin=false;$("wres").textContent=it[k];banner(t("w_win"),it[k],"",3800);say([`${it[k]}!`,`${it[k]}!`]);
-    if(S.wrm){S.wout.push(it[k]);save();setTimeout(()=>{if(view==="wheel")wDraw()},1500)}else wDraw()};
+    wRot%=360;wSpin=false;wTurn=(who+1)%N();$("wres").textContent=it[k];banner(t("w_win"),it[k],"",3800);say([`${it[k]}!`,`${it[k]}!`]);
+    if(S.wrm){S.wout.push(it[k]);save();setTimeout(()=>{if(view==="wheel"&&!wSpin)wDraw()},1500);wWhoDraw();$("wspin").disabled=false;pushPresence()}else wDraw()};
   requestAnimationFrame(step)}
 
 /* ---------- picture reveal ---------- */
-const PXD=[["🐘","Elephant","코끼리"],["🍕","Pizza","피자"],["🎄","Christmas tree","크리스마스 트리"],["⛄","Snowman","눈사람"],["🚗","Car","자동차"],["🐶","Dog","강아지"],["🍉","Watermelon","수박"],["🎸","Guitar","기타"],["🦒","Giraffe","기린"],["🍔","Hamburger","햄버거"],["🌻","Sunflower","해바라기"],["🚀","Rocket","로켓"],["🐧","Penguin","펭귄"],["🍩","Donut","도넛"],["🎅","Santa","산타"],["🦊","Fox","여우"],["🍓","Strawberry","딸기"],["⚽","Soccer ball","축구공"],["🐢","Turtle","거북이"],["🍜","Ramen","라면"],["🦄","Unicorn","유니콘"],["🏰","Castle","성"],["🐙","Octopus","문어"],["🍙","Rice ball","주먹밥"],["🎁","Present","선물"],["🧸","Teddy bear","곰인형"],["🐯","Tiger","호랑이"],["🍦","Ice cream","아이스크림"],["🚲","Bicycle","자전거"],["🦀","Crab","게"],["🐼","Panda","판다"],["🍌","Banana","바나나"],["🎂","Birthday cake","생일 케이크"],["✈️","Airplane","비행기"],["🦋","Butterfly","나비"],["🍎","Apple","사과"],["🐳","Whale","고래"],["🌈","Rainbow","무지개"],["🦁","Lion","사자"],["🍗","Fried chicken","치킨"]];
+const PXD=[["🐘","Elephant","코끼리"],["🍕","Pizza","피자"],["🎄","Christmas tree","크리스마스 트리"],["⛄","Snowman","눈사람"],["🚗","Car","자동차"],["🐶","Dog","강아지"],["🍉","Watermelon","수박"],["🎸","Guitar","기타"],["🦒","Giraffe","기린"],["🍔","Hamburger","햄버거"],["🌻","Sunflower","해바라기"],["🚀","Rocket","로켓"],["🐧","Penguin","펭귄"],["🍩","Donut","도넛"],["🎅","Santa","산타"],["🦊","Fox","여우"],["🍓","Strawberry","딸기"],["⚽","Soccer ball","축구공"],["🐢","Turtle","거북이"],["🍜","Ramen","라면"],["🦄","Unicorn","유니콘"],["🏰","Castle","성"],["🐙","Octopus","문어"],["🍙","Rice ball","주먹밥"],["🎁","Present","선물"],["🧸","Teddy bear","곰인형"],["🐯","Tiger","호랑이"],["🍦","Ice cream","아이스크림"],["🚲","Bicycle","자전거"],["🦀","Crab","게"],["🐼","Panda","판다"],["🍌","Banana","바나나"],["🎂","Birthday cake","생일 케이크"],["✈️","Airplane","비행기"],["🦋","Butterfly","나비"],["🍎","Apple","사과"],["🐳","Whale","고래"],["🌈","Rainbow","무지개"],["🦁","Lion","사자"],["🍗","Fried chicken","치킨"],["🐰","Rabbit","토끼"],["🐸","Frog","개구리"],["🐵","Monkey","원숭이"],["🐷","Pig","돼지"],["🦉","Owl","부엉이"],["🐝","Bee","꿀벌"],["🦈","Shark","상어"],["🐊","Crocodile","악어"],["🦓","Zebra","얼룩말"],["🐫","Camel","낙타"],["🦩","Flamingo","홍학"],["🐍","Snake","뱀"],["🐌","Snail","달팽이"],["🦖","Dinosaur","공룡"],["🍇","Grapes","포도"],["🍍","Pineapple","파인애플"],["🥕","Carrot","당근"],["🌽","Corn","옥수수"],["🍄","Mushroom","버섯"],["🍟","French fries","감자튀김"],["🍿","Popcorn","팝콘"],["🍣","Sushi","초밥"],["🥟","Dumpling","만두"],["🌵","Cactus","선인장"],["🚒","Fire truck","소방차"],["🚂","Train","기차"],["🚁","Helicopter","헬리콥터"],["⛵","Sailboat","돛단배"],["🎈","Balloon","풍선"],["☂️","Umbrella","우산"],["👑","Crown","왕관"],["🎹","Piano","피아노"],["🥁","Drum","북"],["🏀","Basketball","농구공"],["🤖","Robot","로봇"],["👻","Ghost","유령"],["🔑","Key","열쇠"],["⏰","Alarm clock","알람 시계"],["👓","Glasses","안경"],["🎃","Pumpkin","호박"]];
 let PIX=[];try{PIX=JSON.parse(localStorage.getItem("fgn26pix")||"[]");if(!Array.isArray(PIX))PIX=[]}catch(e){PIX=[]}
 function pxSavePix(){try{localStorage.setItem("fgn26pix",JSON.stringify(PIX))}catch(e){toast(tp("px_full"))}}
 function pxLoadFile(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=540,sc=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.82))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(f)})}
 function pxDeck(){const d=PIX.filter(x=>x.img).map(x=>({img:x.img,t:splitBi(x.n||"?")}));if(S.pxBuilt!==false||!d.length)for(const [e,en,ko] of PXD)d.push({e,t:[en,ko]});return d}
 /* the reveal lasts PXN steps of PXMS; the step number sets how many points a guess is worth */
 const PXN=10,PXMS=2300,PXCOLS=40;
-let pxPh="ready",pxLv=0,pxT=0,pxR=Math.floor(Date.now()/1000)%1e8,pxOpt=[],pxWrong=new Set(),pxAw=new Map(),pxStamp={},pxWorth=3,pxSrc=null,pxG=null,pxT0=0,pxHeld=0,pxPaused=false,pxEnd=0,pxRaf=0,pxFor=-1;
+let pxPh="ready",pxLv=0,pxT=0,pxR=Math.floor(Date.now()/1000)%1e8,pxOpt=[],pxAw=new Map(),pxStamp={},pxWorth=3,pxSrc=null,pxG=null,pxT0=0,pxHeld=0,pxPaused=false,pxEnd=0,pxRaf=0,pxFor=-1;
 const pxPts=lv=>lv<=3?3:lv<=6?2:1;
-function pxCur(){const D=pxDeck();if(!Array.isArray(S.pxord)||S.pxord.length!==D.length){S.pxord=shuffle(D.map((_,i)=>i));S.pxi=0;if(pxPh!=="ready"){clearInterval(pxT);pxPh="ready";pxLv=0;pxR++;pxWrong=new Set();pxAw=new Map();pxOpt=[]}}S.pxi=ci(S.pxi||0,0,D.length-1);return{D,k:S.pxord[S.pxi]}}
+function pxCur(){const D=pxDeck();if(!Array.isArray(S.pxord)||S.pxord.length!==D.length){S.pxord=shuffle(D.map((_,i)=>i));S.pxi=0;if(pxPh!=="ready"){clearInterval(pxT);pxPh="ready";pxLv=0;pxR++;pxAw=new Map();pxOpt=[]}}S.pxi=ci(S.pxi||0,0,D.length-1);return{D,k:S.pxord[S.pxi]}}
 function pxOptsFor(D,k){if(pxFor===pxR+"_"+k&&pxOpt.length)return pxOpt;const same=D.map((_,i)=>i).filter(i=>i!==k&&(!!D[i].img)===(!!D[k].img));const other=D.map((_,i)=>i).filter(i=>i!==k&&!same.includes(i));
   const tl=o=>pxT_(D,o)[0].toLowerCase(),pool=shuffle(same).concat(shuffle(other)).concat(shuffle(PXD.map((_,j)=>"x"+j))).filter((o,j,a)=>a.findIndex(x=>tl(x)===tl(o))===j&&tl(o)!==tl(k));pxOpt=shuffle([k,...pool.slice(0,5)]);pxFor=pxR+"_"+k;return pxOpt}
 const pxT_=(D,o)=>typeof o==="string"?PXD[+o.slice(1)].slice(1,3):D[o].t;
@@ -3651,17 +3668,16 @@ const pxName=(k,o)=>P(T[k].map((x,j)=>x.replace("{n}",pxT_(pxDeck(),o)[j]||pxT_(
 const pxRO=new ResizeObserver(()=>{if(view==="pixel")pxLayout()});
 R.pixel=()=>{const {D,k}=pxCur(),it=D[k],opts=pxOptsFor(D,k),shown=pxPh==="shown",run=pxPh==="run";
   pxWorth=shown?pxWorth:pxPts(pxPh==="ready"?0:pxLv);
-  $("view").innerHTML=`<div class="v board pxw"><div class="pxtop"><span>${esc(P(T.px_pic))} <b>${S.pxi+1}</b> / ${D.length}${phoneCount()?` · 📱 ${esc(P(T.px_phone))}`:""}</span>${shown?"":`<span class="pxworth" id="pxw">${esc(pxWorthT())}</span>`}</div>
+  $("view").innerHTML=`<div class="v board pxw"><div class="pxtop"><span>${esc(P(T.px_pic))} <b>${S.pxi+1}</b> / ${D.length}<span id="pxin"></span></span>${shown?"":`<span class="pxworth" id="pxw">${esc(pxWorthT())}</span>`}</div>
   <div class="pxgrid"><div class="pxmain" id="pxmain"><canvas id="pxc" role="img" aria-label="${esc(shown?P(pxT_(D,k)):P(T.px_hid))}"></canvas>${pxPh==="ready"?`<div class="pxmid"><button class="pri big xl" id="pxgo">▶ ${t("px_start")}</button></div>`:""}</div>
   <div class="pxside">${shown?`<div class="pxans" id="pxans" tabindex="-1"><b>${"ABCDEF"[opts.indexOf(k)]}</b><span>${B(pxT_(D,k))}</span></div>
-  <div class="award" id="pxaw" role="group" aria-labelledby="pxwho"><span id="pxwho" style="font-weight:700">${esc(tp("px_who"))} (+${pxWorth})</span>${S.players.map((_,i)=>`<button class="aw" style="--c:${col(i)}" data-p="${i}" aria-pressed="${pxAw.has(i)}">${av(i)}${esc(nm(i))}</button>`).join("")}</div>
+  <div class="award" id="pxaw" role="group" aria-labelledby="pxwho"><span id="pxwho" style="font-weight:700">${esc(tp("fix_pts"))}</span>${S.players.map((_,i)=>`<button class="aw" style="--c:${col(i)}" data-p="${i}" aria-pressed="${pxAw.has(i)}">${av(i)}${esc(nm(i))}</button>`).join("")}</div>
   <div class="pxctl"><button class="pri" id="pxnext"><span>${t("px_next")}</span> ▶</button></div>`
-  :`<div class="pxopts" id="pxopts">${opts.map((o,j)=>`<button class="opt${pxWrong.has(o)?" wrong":""}" aria-disabled="${!run||pxWrong.has(o)}" data-px="${o}"><b>${"ABCDEF"[j]}</b><span>${B(pxT_(D,o))}</span></button>`).join("")}</div>${run?`<div class="pxctl"><button id="pxpause">${t(pxPaused?"px_resume":"px_pause")}</button><button class="gold" id="pxshow">${t("px_show")}</button></div>`:""}`}</div></div></div>`;
+  :`<div class="pxopts" id="pxopts" inert>${opts.map((o,j)=>`<button class="opt" data-px="${o}"><b>${"ABCDEF"[j]}</b><span>${B(pxT_(D,o))}</span></button>`).join("")}</div>${run?`<div class="pxctl"><button id="pxpause">${t(pxPaused?"px_resume":"px_pause")}</button><button class="gold" id="pxshow">${t("px_show")}</button></div>`:""}`}</div></div></div>`;
   pxG=null;pxRO.disconnect();pxSource(it,()=>{pxLayout();pxRO.observe($("pxmain"))});
   $("pxgo")&&($("pxgo").onclick=pxStart);$("pxshow")&&($("pxshow").onclick=pxShow);$("pxpause")&&($("pxpause").onclick=()=>pxPause(!pxPaused));$("pxnext")&&($("pxnext").onclick=pxNext);
-  $("pxopts")&&($("pxopts").onclick=e=>{const b=e.target.closest("[data-px]");if(!b||pxPh!=="run")return;const o=/^x/.test(b.dataset.px)?b.dataset.px:+b.dataset.px;if(o===k)pxShow();else if(!pxWrong.has(o)){pxWrong.add(o);b.classList.add("wrong");b.setAttribute("aria-disabled",true);pxSay(pxName("px_out",o));SND.buzz();humbug("wrong",null,{quiet:true})}});
   $("pxaw")&&($("pxaw").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const i=+b.dataset.p;if(pxAw.has(i)){const w=pxAw.get(i);pxAw.delete(i);SND.tock();addPts(i,-w,true)}else{pxAw.set(i,pxWorth);addPts(i,pxWorth);confetti(40)}b.setAttribute("aria-pressed",pxAw.has(i))});
-  pushPresence()};
+  inUpd();pushPresence()};
 function pxStart(){ac();pxPh="run";pxPaused=false;pxHeld=0;pxLv=0;pxT0=performance.now();pxStamp={};SND.whoosh();R.pixel();$("pxpause")?.focus();pxSay(pxWorthT());pxRun()}
 function pxRun(){clearInterval(pxT);
   pxT=setInterval(()=>{if(view!=="pixel"||pxPh!=="run"){clearInterval(pxT);return}const lv=Math.floor(pxElapsed()/PXMS);if(pxPaused||lv<=pxLv)return;pxLv=lv;if(pxLv>=PXN){pxShow();return}pxLv>=PXN-2?SND.tock():SND.tick();
@@ -3670,32 +3686,35 @@ function pxPause(on){if(pxPh!=="run"||on===pxPaused)return;if(on){pxHeld=pxElaps
 function pxShow(){clearInterval(pxT);if(pxPh==="shown")return;humHide();ac();pxWorth=pxPts(pxLv);pxHeld=pxElapsed();pxPaused=false;pxPh="shown";pxEnd=performance.now();
   const {D,k}=pxCur();for(const [i,v] of Object.entries(pxPhoneAns()))if(+v===k&&!pxAw.has(+i)){const pts=pxPts(pxStamp[i]??pxLv);pxAw.set(+i,pts);addPts(+i,pts,true)}
   const ph=Object.values(pxPhoneAns()),miss=ph.length&&!ph.some(v=>+v===k),r0=pxR;SND.drum(.6);setTimeout(()=>{if(view!=="pixel"||pxR!==r0)return;if(miss){SND.ding();setTimeout(()=>{if(view==="pixel"&&pxR===r0)humbug("wrong")},700)}else{SND.fan();confetti(120)}say([`It's ${D[k].t[0]}!`,`정답은 ${D[k].t[1]}!`])},600);R.pixel();if($("mod").hidden)$("pxans")?.focus({preventScroll:true});pxSay(pxName("px_is",k))}
-function pxNext(){S.pxi=(S.pxi||0)+1;const D=pxDeck();if(S.pxi>=D.length){S.pxi=0;S.pxord=shuffle(D.map((_,i)=>i))}pxPh="ready";pxLv=0;pxR++;pxWrong=new Set();pxAw=new Map();pxStamp={};pxOpt=[];save();SND.whoosh();R.pixel();$("pxgo")?.focus();pxSay(P(T.px_pic)+" "+(S.pxi+1))}
-function pxPhoneAns(){const out={};for(const pe of peers){const pr=pe.presence||{};if(pr.role!=="player")continue;const i=ci(pr.p,-1,7);if(i<0||i>=N())continue;const a=pr.ans;if(a&&typeof a==="object"&&a.r==="px"+pxR)out[i]=pxOpt[ci(a.v,0,5)]}return out}
+function pxNext(){S.pxi=(S.pxi||0)+1;const D=pxDeck();if(S.pxi>=D.length){/* every picture has been seen: reshuffle, but never show the last one twice in a row */const last=S.pxord[S.pxord.length-1];S.pxi=0;S.pxord=shuffle(D.map((_,i)=>i));if(D.length>1&&S.pxord[0]===last)S.pxord.push(S.pxord.shift())}pxPh="ready";pxLv=0;pxR++;pxAw=new Map();pxStamp={};pxOpt=[];save();SND.whoosh();R.pixel();$("pxgo")?.focus();pxSay(P(T.px_pic)+" "+(S.pxi+1))}
+const pxPhoneAns=()=>phoneAns("px"+pxR,v=>pxOpt[ci(v,0,5)]);
 
 /* ---------- trivia ---------- */
-let tShown=false,tMiss=-1,tRev=0,tAw=new Set(),tLeft=0,tTimer=0;
+let tShown=false,tR=Math.floor(Date.now()/1000)%1e8,tSnap=null,tRev=0,tAw=new Set(),tLeft=0,tTimer=0;
+const tNew=()=>{tShown=false;tR++;tSnap=null;tAw=new Set()};
+const tAns=()=>phoneAns("tq"+tR,v=>ci(v,0,3));
 /* questions without any text yet are skipped */
 const goodQ=q=>!!(q&&(String(q.q[0]||"")+String(q.q[1]||"")).trim());
-function tq(){const ok=S.qs.map((_,i)=>i).filter(i=>goodQ(S.qs[i]));if(!ok.length)return null;if(!Array.isArray(S.qord)||S.qord.length!==ok.length||S.qord.some(x=>!ok.includes(x))){S.qord=shuffle(ok);S.qi=0;tShown=false;tMiss=-1;tAw=new Set()}S.qi=ci(S.qi,0,ok.length-1);return S.qs[S.qord[S.qi]]}
+function tq(){const ok=S.qs.map((_,i)=>i).filter(i=>goodQ(S.qs[i]));if(!ok.length)return null;if(!Array.isArray(S.qord)||S.qord.length!==ok.length||S.qord.some(x=>!ok.includes(x))){S.qord=shuffle(ok);S.qi=0;tNew()}S.qi=ci(S.qi,0,ok.length-1);return S.qs[S.qord[S.qi]]}
 R.trivia=()=>{const q=tq();if(!q){$("view").innerHTML=`<div class="v board"><p class="hint" style="font-size:24px;margin-top:10vh">${esc(tp("t_none"))}</p><div class="bar"><button class="pri big" data-go="setup">${t("g_setup")}</button></div></div>`;return}
   const a=ci(q.a,0,3);
   $("view").innerHTML=`<div class="v board"><div class="qhead"><span>${esc(tp("q"))} <b>${S.qi+1}</b> / ${S.qord.length}</span><span class="chips" id="tsec">${[0,10,20,30].map(s=>`<button data-s="${s}" aria-pressed="${S.tsec===s}">${s?s+" "+esc(pick(T.sec)):esc(pick(T.t_off))}</button>`).join("")}</span></div>
   <div class="qcard"><p class="q">${B(q.q)}</p></div><div class="tbar" ${S.tsec?"":"hidden"}><i id="tbar"></i></div>
-  <div class="opts">${(q.o||[]).slice(0,4).map((o,i)=>`<button class="opt${tShown?(i===a?" yes":i===tMiss?" no miss":" no"):""}" style="--oc:${OPC[i]}" data-o="${i}"><b>${"ABCD"[i]}</b><span>${B(o)}</span></button>`).join("")}</div>
-  <div class="award" id="taw" ${tShown?"":"hidden"}><span style="font-weight:700;color:var(--mute)">${esc(tp("t_who"))}</span>${S.players.map((_,i)=>`<button class="aw" style="--c:${col(i)}" data-p="${i}" aria-pressed="${tAw.has(i)}">${av(i)}${esc(nm(i))}</button>`).join("")}</div>
+  <div class="opts" inert>${(q.o||[]).slice(0,4).map((o,i)=>`<button class="opt${tShown?(i===a?" yes":" no"):""}" style="--oc:${OPC[i]}" data-o="${i}"><b>${"ABCD"[i]}</b><span>${B(o)}</span></button>`).join("")}</div>
+  ${tShown?"":`<div class="inrow" id="tin"></div>`}<div class="award" id="taw" ${tShown?"":"hidden"}><span style="font-weight:700;color:var(--mute)">${esc(tp("fix_pts"))}</span>${S.players.map((_,i)=>`<button class="aw" style="--c:${col(i)}" data-p="${i}" aria-pressed="${tAw.has(i)}">${av(i)}${esc(nm(i))}</button>`).join("")}</div>
   <div class="bar"><button id="tprev" ${S.qi?"":"disabled"}>${t("t_prev")}</button><span class="sp"></span>${S.tsec&&!tShown?`<button id="tgo">${t("t_go")}</button>`:""}<button class="gold big" id="tshow" ${tShown?"hidden":""}>${t("t_show")}</button><button class="pri big" id="tnext">${t("t_next")}</button></div></div>`;
   $("tsec").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;S.tsec=+b.dataset.s;save();stopTimers();R.trivia()};
-  $("view").querySelector(".opts").onclick=e=>{const b=e.target.closest("[data-o]");if(b&&!tShown)tReveal(+b.dataset.o)};
-  $("tshow").onclick=()=>tReveal();$("tgo")&&($("tgo").onclick=tStart);
-  $("tnext").onclick=()=>{S.qi++;if(S.qi>=S.qord.length){S.qi=0;S.qord=shuffle(S.qord)}tShown=false;tMiss=-1;humHide();tAw=new Set();stopTimers();save();SND.whoosh();R.trivia()};
-  $("tprev").onclick=()=>{S.qi=Math.max(0,S.qi-1);tShown=false;tMiss=-1;humHide();tAw=new Set();stopTimers();save();R.trivia()};
+  $("tshow").onclick=()=>tReveal();$("tgo")&&($("tgo").onclick=tStart);inUpd();pushPresence();
+  $("tnext").onclick=()=>{S.qi++;if(S.qi>=S.qord.length){S.qi=0;S.qord=shuffle(S.qord)}stopTimers();tNew();humHide();save();SND.whoosh();R.trivia()};
+  $("tprev").onclick=()=>{S.qi=Math.max(0,S.qi-1);stopTimers();tNew();humHide();save();R.trivia()};
   $("taw").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const i=+b.dataset.p;if(tAw.has(i)){tAw.delete(i);SND.tock();addPts(i,-1,true)}else{tAw.add(i);addPts(i,1)}b.setAttribute("aria-pressed",tAw.has(i))}};
 function tStart(){ac();stopTimers();tLeft=S.tsec;const total=S.tsec;$("tgo").disabled=true;const bar=$("tbar");
-  tTimer=setInterval(()=>{tLeft-=.25;if(bar)bar.style.transform=`scaleX(${Math.max(0,tLeft/total)})`;if(Math.abs(tLeft-Math.round(tLeft))<.01&&tLeft>0)tLeft<=5?SND.tock():SND.tick();if(tLeft<=0){stopTimers();SND.buzz();toast(tp("t_up"));humbug("time",null,{quiet:true});if($("tgo"))$("tgo").disabled=false}},250)}
-function tReveal(o=-1){if(tShown||tRev)return;stopTimers();ac();SND.drum(1.1);const bt=$("tshow");if(bt)bt.disabled=true;
-  tRev=setTimeout(()=>{tRev=0;if(view!=="trivia")return;const q=tq(),a=ci(q.a,0,3),miss=o>=0&&o!==a;tShown=true;tMiss=miss?o:-1;if(miss){SND.buzz();humbug("wrong",null,{quiet:true})}else{SND.ding();if(o>=0)SND.fan();confetti(70)}
-    const ot=q.o[a]||["",""];say([`The answer is ${"ABCD"[a]}: ${ot[0]||ot[1]}`,`정답은 ${"ABCD"[a]}, ${ot[1]||ot[0]}!`]);R.trivia()},1150)}
+  tTimer=setInterval(()=>{tLeft-=.25;if(bar)bar.style.transform=`scaleX(${Math.max(0,tLeft/total)})`;if(Math.abs(tLeft-Math.round(tLeft))<.01&&tLeft>0)tLeft<=5?SND.tock():SND.tick();if(tLeft<=0){stopTimers();SND.buzz();toast(tp("t_up"));tReveal()}},250)}
+/* answers close when the drum roll starts, then right ones score by themselves */
+function tReveal(){if(tShown||tRev)return;const q=tq();if(!q)return;stopTimers();ac();SND.drum(1.1);const bt=$("tshow");if(bt)bt.disabled=true;if($("tgo"))$("tgo").disabled=true;tSnap=tAns();
+  tRev=setTimeout(()=>{tRev=0;if(view!=="trivia")return;const a=ci(q.a,0,3),A=Object.entries(tSnap||{}),win=A.filter(([,v])=>v===a).map(([i])=>+i).filter(i=>i<N());tShown=true;for(const i of win){tAw.add(i);addPts(i,1,true)}
+    SND.ding();if(win.length){SND.fan();confetti(70)}else if(A.length)humbug("wrong",null,{quiet:true});
+    const ot=q.o[a]||["",""];say([`The answer is ${"ABCD"[a]}: ${ot[0]||ot[1]}`,`정답은 ${"ABCD"[a]}, ${ot[1]||ot[0]}!`]);R.trivia()},1150);pushPresence()}
 
 /* ---------- charades ---------- */
 let cShow=false,cLeft=0,cTimer=0;
@@ -3715,7 +3734,7 @@ R.charades=()=>{const w=cw();if(!cTimer)cLeft=S.csec;
   $("csec").onclick=e=>{const b=e.target.closest("[data-s]");if(!b||cTimer)return;S.csec=+b.dataset.s;save();R.charades()};
   $("caw").onclick=e=>{const b=e.target.closest("[data-p]");if(b){addPts(+b.dataset.p,1);confetti(40)}}};
 function cRing(){const a=$("carc");if(!a)return;a.setAttribute("stroke-dashoffset",String(326.7*(1-cLeft/S.csec)));a.setAttribute("stroke",cLeft<=10?"#ff5468":"#ffc93c");$("ct").textContent=Math.max(0,cLeft);$("cring").classList.toggle("low",cLeft<=10&&cLeft>0)}
-function stopTimers(){clearInterval(pxT);clearTimeout(tRev);tRev=0;if(pxPh==="run")pxPh="ready";clearInterval(tTimer);tTimer=0;clearInterval(cTimer);cTimer=0;if(ladAnim){cancelAnimationFrame(ladAnim);ladAnim=null;ladBusy=false}}
+function stopTimers(){clearInterval(pxT);clearTimeout(tRev);tRev=0;tSnap=tShown?tSnap:null;if(pxPh==="run")pxPh="ready";clearInterval(tTimer);tTimer=0;clearInterval(cTimer);cTimer=0;if(ladAnim){cancelAnimationFrame(ladAnim);ladAnim=null;ladBusy=false}}
 
 /* ---------- live mind games (host on TV, players on phones or pass-and-play) ---------- */
 /* sign-in-free phone link for the copy hosted outside Claude: PeerJS (WebRTC) */
@@ -3725,54 +3744,85 @@ function onNet(){peers=room?room.peers():[];netAfter()}
 /* TV sounds for phones joining and answers coming in */
 let hadPh=0,hadAns="",hadN=0;
 function netSounds(){const p=phoneCount();if(p>hadPh)SND.join();else if(p<hadPh)SND.leave();hadPh=p;if(view==="live")ansSounds()}
-function ansSounds(){const h=H(),n=h.ph==="ask"?Object.keys(answers()).length:0,k=h.g+h.r;if(k!==hadAns){hadAns=k;hadN=0}if(n>hadN){if(n>=N())SND.allin();else SND.locked()}hadN=n}
-function netAfter(){joinPopFill();if(view==="live")renderLive();if(view==="play")renderPhone();if(wasHost&&view!=="play"){netSounds();tvActs();if(view==="pixel"&&pxPh==="run")for(const i in pxPhoneAns())if(pxStamp[i]==null)pxStamp[i]=pxLv}}
+function ansSounds(){const h=H(),n=h.ph==="ask"?Object.keys(answers()).length:0,k=h.g+h.r;if(k!==hadAns){hadAns=k;hadN=0}if(n>hadN){if(n>=phoneCount())SND.allin();else SND.locked()}hadN=n}
+function netAfter(){if(view==="live")renderLive();if(view==="play")renderPhone();if(wasHost&&view!=="play"){netSounds();tvActs();hostUpd();if(view==="pixel"&&pxPh==="run")for(const i in pxPhoneAns())if(pxStamp[i]==null)pxStamp[i]=pxLv}}
 function hostCode(){let c="";try{c=localStorage.getItem("fgn26code")||""}catch(e){}if(!/^[A-Z]{4}$/.test(c)){const L="ABCDEFGHJKMNPQRSTUVWXYZ";c=Array.from({length:4},()=>L[Math.random()*L.length|0]).join("");try{localStorage.setItem("fgn26code",c)}catch(e){}}return c}
+const QUIET=9000;
 function netHost(tries=0){if(NET&&NET.mode==="host")return;if(NET)NET.close();const code=hostCode();netState="wait";
-  const pr=new Peer("fgn26-"+code.toLowerCase(),window.FGN_PEER||{}),conns=new Map(),pres=new Map();let own=null;
-  const R={mode:"host",code,presence(p){own=p;for(const c of conns.values())if(c.open)try{c.send({t:"p",p})}catch(e){}return Promise.resolve()},peers(){return[{presence:own},...[...pres.values()].map(p=>({presence:p}))]},close(){try{pr.destroy()}catch(e){}}};
+  const pr=new Peer("fgn26-"+code.toLowerCase(),window.FGN_PEER||{}),conns=new Map(),pres=new Map(),seen=new Map();let own=null;
+  /* phones say hello every 3 seconds; one that has gone quiet shows as not connected, but its last answer still counts */
+  let offN=0;const isOff=k=>Date.now()-(seen.get(k)||0)>QUIET,beat=setInterval(()=>{const n=[...pres.keys()].filter(isOff).length;if(n!==offN){offN=n;onNet();pushPresence()}},1500);
+  const R={mode:"host",code,presence(p){own=p;for(const c of conns.values())if(c.open)try{c.send({t:"p",p})}catch(e){}return Promise.resolve()},peers(){return[{presence:own},...[...pres].map(([k,p])=>({presence:p,off:isOff(k)}))]},close(){clearInterval(beat);try{pr.destroy()}catch(e){}}};
   NET=R;room=R;roomTried=true;
   pr.on("open",()=>{netState="on";pushPresence();onNet()});
-  pr.on("connection",c=>{conns.set(c.peer,c);c.on("open",()=>{if(own)try{c.send({t:"p",p:own})}catch(e){}});c.on("data",d=>{if(d&&d.t==="p"&&d.p&&typeof d.p==="object"){pres.set(c.peer,d.p);onNet()}});c.on("close",()=>{conns.delete(c.peer);pres.delete(c.peer);onNet()});c.on("error",()=>{})});
+  pr.on("connection",c=>{conns.set(c.peer,c);c.on("open",()=>{if(own)try{c.send({t:"p",p:own})}catch(e){}});c.on("data",d=>{if(conns.get(c.peer)!==c)return;const was=seen.get(c.peer)||0;seen.set(c.peer,Date.now());if(d&&d.t==="p"&&d.p&&typeof d.p==="object"){pres.set(c.peer,d.p);onNet()}else if(Date.now()-was>QUIET)onNet()});c.on("close",()=>{if(conns.get(c.peer)!==c)return;conns.delete(c.peer);pres.delete(c.peer);seen.delete(c.peer);onNet();pushPresence()});c.on("error",()=>{})});
   pr.on("disconnected",()=>{try{pr.reconnect()}catch(e){}});
   pr.on("error",e=>{if(e&&e.type==="unavailable-id"){R.close();NET=null;if(tries>=3)try{localStorage.removeItem("fgn26code")}catch(x){}setTimeout(()=>netHost(tries+1),2500)}else{netState="err";onNet()}})}
 function netJoin(code){if(NET&&NET.mode==="phone"&&NET.code===code)return;if(NET)NET.close();netState="wait";
-  const pr=new Peer(window.FGN_PEER||{});let c=null,hostP=null,own=null,dead=false,retry=0;
-  const R={mode:"phone",code,presence(p){own=p;if(c&&c.open)try{c.send({t:"p",p})}catch(e){}return Promise.resolve()},peers(){return[{presence:own}].concat(hostP?[{presence:hostP}]:[])},close(){dead=true;clearTimeout(retry);try{pr.destroy()}catch(e){}}};
+  const pr=new Peer(window.FGN_PEER||{});let c=null,hostP=null,own=null,dead=false,retry=0;const beat=setInterval(()=>{if(c&&c.open)try{c.send({t:"h"})}catch(e){}},3000);
+  const R={mode:"phone",code,presence(p){own=p;if(c&&c.open)try{c.send({t:"p",p})}catch(e){}return Promise.resolve()},peers(){return[{presence:own}].concat(hostP?[{presence:hostP}]:[])},close(){dead=true;clearInterval(beat);clearTimeout(retry);try{pr.destroy()}catch(e){}}};
   NET=R;room=R;roomTried=true;
-  const connect=()=>{if(dead)return;c=pr.connect("fgn26-"+code.toLowerCase(),{reliable:true});
+  const connect=()=>{if(dead)return;const k=c=pr.connect("fgn26-"+code.toLowerCase(),{reliable:true});
     c.on("open",()=>{netState="on";if(own)try{c.send({t:"p",p:own})}catch(e){}onNet()});
     c.on("data",d=>{if(d&&d.t==="p"&&d.p&&typeof d.p==="object"){hostP=d.p;onNet()}});
-    c.on("close",()=>{hostP=null;netState="wait";onNet();clearTimeout(retry);retry=setTimeout(connect,2000)});c.on("error",()=>{})};
+    c.on("close",()=>{if(c!==k)return;hostP=null;netState="wait";onNet();clearTimeout(retry);retry=setTimeout(connect,2000)});c.on("error",()=>{})};
   pr.on("open",connect);
   pr.on("disconnected",()=>{try{pr.reconnect()}catch(e){}});
   pr.on("error",e=>{if(e&&e.type==="peer-unavailable"){netState="nohost";onNet();clearTimeout(retry);retry=setTimeout(connect,3000)}else{netState="err";onNet()}})}
-let roomTried=false,room=null,peers=[],myIdx=null,myAns=null,kpv="";
-try{myIdx=JSON.parse(localStorage.getItem("fgn26me")||"null")}catch(e){}
+let roomTried=false,room=null,peers=[],myId=null,myIdx=null,myAns=null,kpv="";
+/* a phone remembers its player by id; myIdx is where that player is in the TV's list right now */
+try{const v=localStorage.getItem("fgn26me");if(/^[a-z0-9]{8}$/.test(v||""))myId=v}catch(e){}
+const setMe=id=>{myId=id;try{id?localStorage.setItem("fgn26me",id):localStorage.removeItem("fgn26me")}catch(e){}};
+const pIdx=pr=>pr&&pr.role==="player"&&pr.pid?S.players.findIndex(p=>p.id===pr.pid):-1;
+function phoneSet(){const s=new Set();for(const pe of peers){const i=pe.off?-1:pIdx(pe.presence);if(i>=0)s.add(i)}return s}
+function phoneAns(r,f){const out={};for(const pe of peers){const pr=pe.presence||{},i=pIdx(pr),a=pr.ans;if(i>=0&&a&&typeof a==="object"&&a.r===r)out[i]=f(a.v)}return out}
+/* "is this player's phone here?" badge on the host screen */
+const pstIn=(i,lob)=>{const on=phoneSet().has(i);return{on,h:(on?"📱 ":"📵 ")+esc(P(T[lob?(on?"pl_on":"pl_off"):(on?"ps_on":"ps_off")]))}};
+const pst=(i,lob=0)=>{const x=pstIn(i,lob);return`<span class="pst${x.on?"":" off"}" data-ps="${i}" data-lob="${lob}">${x.h}</span>`};
+/* who has answered so far */
+function inUpd(){const a=view==="trivia"&&!tShown?tAns():null,on=phoneSet();if($("tin")&&a)$("tin").innerHTML=`<span>${esc(tp("in_ans"))}</span>`+S.players.map((_,i)=>`<span class="aw${i in a?" in":""}" style="--c:${col(i)}">${av(i)}${esc(nm(i))} ${i in a?"✓":on.has(i)?"…":"📵"}</span>`).join("");
+  if($("pxin"))$("pxin").textContent=` · 📱 ${Object.keys(pxPhoneAns()).length} / ${on.size} ${P(T.px_phone)}`}
+function hostUpd(){for(const el of document.querySelectorAll("[data-ps]")){const x=pstIn(+el.dataset.ps,+el.dataset.lob);el.classList.toggle("off",!x.on);el.innerHTML=x.h}
+  for(const el of document.querySelectorAll("[data-join]"))el.innerHTML=joinHTML();inUpd();joinTag();if(view==="wheel"&&!wSpin)wWhoDraw()}
+function joinTag(){$("jcode").textContent=(PEERMODE?hostCode()+" · ":"")+phoneCount()}
+function showJoin(){if(view==="pixel")pxPause(true);$("modIn").innerHTML=`<div class="join" data-join>${joinHTML()}</div><button class="pri big" id="jok" style="width:100%;margin-top:14px">${t("got")}</button>`;$("mod").hidden=false;$("jok").onclick=modHide}
+/* players joining from their phones */
+const blankP=p=>!p.n.trim()||/^Player \d+$/.test(p.n.trim());
+const canAdd=()=>N()<8&&!ladInProgress()&&view!=="podium"&&!(view==="ladder"&&lstage==="play");
+function joinAs(id,n){n=String(n||"").trim().slice(0,24);if(!n||!/^[a-z0-9]{8}$/.test(id)||S.players.some(p=>p.id===id))return;const on=phoneSet();
+  let k=S.players.findIndex((p,i)=>!on.has(i)&&p.n.trim().toLowerCase()===n.toLowerCase());if(k<0)k=S.players.findIndex((p,i)=>!on.has(i)&&blankP(p));
+  if(k<0){if(!canAdd())return;const used=S.players.map(p=>p.c);S.players.push({n:"",c:PAL.find(c=>!used.includes(c))||PAL[0]});S.scores.push(0);S.lad=null;k=N()-1}
+  S.players[k].n=n;S.players[k].id=id;save();SND.name();renderSB();
+  if(view==="new"&&nstep===1){const a=document.activeElement,f=a?.dataset?.pn!=null?a.id:null;nwAdd=k;R.new();if(f)$(f)?.focus()}else if(view==="home"&&$("mod").hidden)R.home();else if(view==="setup"&&stab==="players"&&!document.activeElement?.closest("input"))setupBody()}
 const H=()=>S.H;
-function hostSt(){const h=H();return{g:h.g,r:h.r,ph:h.ph,lot:h.lot,co:h.co,res:h.res,msg:h.msg,pl:S.players.map((p,i)=>({n:nm(i),c:col(i)})),sc:S.scores,q:h.g==="quiz"?h.q:null,m:h.g==="minority"?h.m:null,lw:h.g==="liar"&&h.liar?h.liar:null,t:h.t}}
-function beHost(){wasHost=true;try{sessionStorage.setItem("fgn26host","1")}catch(e){}}
+function hostSt(){const h=H();return{g:h.g,r:h.r,ph:h.ph,lot:h.lot,co:h.co,res:h.res,msg:h.msg,pl:(on=>S.players.map((p,i)=>({n:nm(i),c:col(i),id:p.id,on:on.has(i)})))(phoneSet()),add:canAdd()||S.players.some((p,i)=>blankP(p)),sc:S.scores,q:h.g==="quiz"?h.q:null,m:h.g==="minority"?h.m:null,lw:h.g==="liar"&&h.liar?h.liar:null,t:h.t}}
 let wasHost=false,myAct=null,actTm=0;const seenActs=new Set();
-function tvInfo(){if(view==="ladder"&&lstage==="play"&&ladLive()){const L=S.lad,tu=ladTurn();return{g:"ladder",k:tu.k,p:tu.p??null,free:tu.k==="lane"?Array.from({length:L.n},(_,c)=>c).filter(c=>!Object.values(L.lane).includes(c)):[],nc:tu.k==="add"?ladCands(tu.p).length:0,pop:giftNow}}
+function tvInfo(){if(view==="ladder"&&lstage==="play"&&ladLive()){const L=S.lad;if(L.pk){const p=pkCur();return{g:"ladder",k:p==null?"end":"pick",p:p??null,opts:pkLeft().map(k=>({k,t:splitBi(L.pz[k])}))}}const tu=ladBusy?{k:"busy"}:ladTurn();return{g:"ladder",k:tu.k,p:tu.p??null,free:tu.k==="lane"?ladFree():[],nc:tu.k==="add"?ladCands(tu.p).length:0,pop:giftNow}}
   if(view==="pixel"){const {D,k}=pxCur();return{g:"pixel",r:pxR,ph:pxPh,opts:pxOpt.map(o=>{try{return pxT_(D,o)}catch(e){return["",""]}}),ok:pxPh==="shown"?pxOpt.indexOf(k):-1}}
+  if(view==="trivia"){const q=tq();if(q)return{g:"trivia",r:tR,ph:tShown?"shown":tRev||tSnap?"lock":"ask",q:q.q,o:q.o.slice(0,4),ok:tShown?ci(q.a,0,3):-1}}
+  if(view==="wheel")return{g:"wheel",p:wWho(),busy:wSpin||!wItems().length};
+  if(view==="podium"&&podPh==="game"&&tb)return{g:"tb",p:tb.alive[tb.turn],ph:tb.st,box:tb.box.map(b=>b||0),out:tb.out};
   return{g:view}}
-function pushPresence(){if(!room)return;let p;if(view==="live")p={role:"host",st:hostSt()};else if(view==="play"&&myIdx!=null)p={role:"player",p:myIdx,ans:myAns,act:myAct};else if(wasHost)p={role:"host",st:Object.assign(hostSt(),{v:view,tv:tvInfo(),t:Date.now()})};else p={role:null};room.presence(p).catch(()=>{})}
+function pushPresence(){if(!room)return;let p;if(view==="live")p={role:"host",st:hostSt()};else if(view==="play")p=myId||myAct?{role:"player",pid:myId,ans:myAns,act:myAct}:{role:null};else if(wasHost)p={role:"host",st:Object.assign(hostSt(),{v:view,tv:tvInfo(),t:Date.now()})};else p={role:null};room.presence(p).catch(()=>{})}
 /* a phone asks the TV to do the current player's ladder move */
-function tvActs(){for(const pe of peers){const pr=pe.presence||{};if(pr.role!=="player"||!pr.act||typeof pr.act!=="object")continue;const a=pr.act;if(seenActs.has(a.id))continue;seenActs.add(a.id);tvAct(ci(pr.p,-1,7),String(a.a),+a.v);/* always answer, so a button on the phone never stays greyed out */pushPresence()}}
-function tvAct(i,a,v){if(view!=="ladder"||lstage!=="play"||!ladLive()||i<0)return;const L=S.lad,tu=ladTurn();
+function tvActs(){for(const pe of peers){const pr=pe.presence||{};if(pr.role!=="player"||!pr.act||typeof pr.act!=="object")continue;const a=pr.act;if(seenActs.has(a.id))continue;seenActs.add(a.id);if(a.a==="join")joinAs(String(pr.pid),a.n);else tvAct(pIdx(pr),String(a.a),+a.v);/* always answer, so a button on the phone never stays greyed out */pushPresence()}}
+function tvAct(i,a,v){if(i<0)return;
+  if(a==="spin"){if(view==="wheel"&&!wSpin&&wWho()===i)wGo();return}
+  if(a==="tb"){if(view==="podium"&&podPh==="game"&&tb?.st==="ask"&&tb.alive[tb.turn]===i&&v>=0&&v<tb.box.length)tbPick(v);return}
+  if(a==="pick"){if(view==="ladder"&&lstage==="play"&&ladLive()&&S.lad.pk&&pkCur()===i&&pkLeft().includes(v))pkPick(i,v);return}
+  if(view!=="ladder"||lstage!=="play"||!ladLive()||S.lad.pk)return;const L=S.lad,tu=ladTurn();
   if(a==="cont"){if(giftNow&&giftNow.i===i)$("gnext")?.click();return}
   if(ladBusy||giftNow||tu.p!==i)return;
   if(a==="lane"&&tu.k==="lane"&&!Object.values(L.lane).includes(v)&&v>=0&&v<L.n){L.lane[i]=v;save();ac();SND.join();ladBoard()}
   else if(a==="add"&&tu.k==="add"){const sp=ladCands(i)[v];if(sp){L.rungs.push(sp.slice());L.xr.push([sp[0],sp[1],i]);L.add[i]=sp.slice();save();ac();SND.coin();SND.up();confetti(40);ladBoard()}}
   else if(a==="skip"&&tu.k==="add"){L.add[i]=null;save();SND.tock();ladBoard()}
   else if(a==="go"&&tu.k==="go")ladGo(i)}
-function remote(){/* answers from phones for this round */const out={};for(const pe of peers){const pr=pe.presence||{};if(pr.role!=="player")continue;const i=ci(pr.p,-1,7);if(i<0||i>=N())continue;const a=pr.ans;if(a&&typeof a==="object"&&a.r===H().r)out[i]=a.v}return out}
-function phoneCount(){const s=new Set();for(const pe of peers){const pr=pe.presence||{};if(pr.role==="player"&&Number.isInteger(pr.p))s.add(pr.p)}return s.size}
-function answers(){const out={};const h=H();for(const k in h.loc){const a=h.loc[k];if(a&&a.r===h.r)out[k]=a.v}return Object.assign(out,remote())}
+const phoneCount=()=>phoneSet().size;
+const answers=()=>phoneAns(H().r,v=>v);
 function hostSync(){H().t=Date.now();save();pushPresence();if(view==="live")renderLive()}
 function promptOf(st){const g=st.g;if(g==="auction")return B([`This lot is worth ${st.lot} point${st.lot==1?"":"s"}!`,`이번 경매품은 ${st.lot}점!`]);if(g==="minority")return B(["Which side will FEWER people pick?","어느 쪽이 더 적을까?"]);if(g==="quiz"&&st.q)return B(st.q.q);if(g==="twothirds")return B(["Pick a number from 0 to 100","0부터 100 사이 숫자를 고르세요"]);if(g==="unique")return B(["Pick a number from 1 to 10","1부터 10 사이 숫자를 고르세요"]);if(g==="trust")return B(["Share or steal?","나눔? 배신?"]);if(g==="liar")return st.lw?B([`Category: ${st.lw.c[0]}`,`주제: ${st.lw.c[1]}`]):"";return""}
 function valText(st,v){const g=st.g;if(g==="minority"&&st.m)return pick(st.m[ci(v,0,1)]);if(g==="trust")return v==="steal"?pick(T.steal):pick(T.share);if(g==="quiz")return"ABCD"[ci(v,0,3)];if(g==="liar")return"→ "+(st.pl?.[ci(v,0,7)]?.n||"?");return String(ci(v,0,100))}
-function startRound(){const h=H();if(!h.g)return;ac();h.r++;h.ph="ask";h.res=[];h.msg=["",""];h.loc={};h.last=null;
+function startRound(){const h=H();if(!h.g)return;ac();h.r++;h.ph="ask";h.res=[];h.msg=["",""];h.last=null;
   if(h.g==="auction")h.lot=1+(Math.random()*5|0);
   if(h.g==="minority"){const M=S.mins.length?S.mins:DMIN;h.m=M[Math.random()*M.length|0]}
   if(h.g==="quiz"){const Q=S.qs.filter(goodQ),QQ=Q.length?Q:DQS,q=QQ[Math.random()*QQ.length|0];h.q={q:q.q,o:q.o,a:ci(q.a,0,3)}}
@@ -3793,13 +3843,13 @@ function reveal(){if(revealing)return;const h=H(),A=answers(),g=h.g;if(!Object.k
   save();revealing=true;SND.drum(1.4);setTimeout(()=>{revealing=false;hostSync();renderSB();if(view!=="live")return;const lost=R.filter(x=>x.d<0),won=R.some(x=>x.d>0);
     if(won){SND.fan();confetti(120)}else SND.oops();if(lost.length)setTimeout(()=>{if(view==="live")humbug("lose",lost[Math.random()*lost.length|0].i)},won?1200:900);else if(!won)setTimeout(()=>{if(view==="live")humbug("none")},900);say(msg)},1450)}
 function undoRound(){const h=H();if(!h.last)return;for(const [i,d] of h.last)if(i<N())S.scores[i]-=d;if(h.co0)h.co=h.co0;h.last=null;h.ph="ask";h.res=[];h.msg=["",""];SND.tock();hostSync();renderSB()}
-R.live=()=>{$("view").innerHTML=`<div class="v board"><div class="gpick" id="gpick"></div><div class="lwrap"><div class="stage" id="stage"></div><aside class="panel join" id="join"></aside></div>
+R.live=()=>{$("view").innerHTML=`<div class="v board"><div class="gpick" id="gpick"></div><div class="lwrap"><div class="stage" id="stage"></div><aside class="panel join" data-join></aside></div>
   <div class="bar"><button id="lundo">${t("lv_undo")}</button><span class="sp"></span><button class="gold big" id="lstart">${t("lv_start")}</button><button class="pri big" id="lrev">${t("lv_rev")}</button></div></div>`;
-  $("gpick").onclick=e=>{const b=e.target.closest("[data-lg]");if(!b||revealing)return;const h=H();h.g=b.dataset.lg;h.ph="idle";h.res=[];h.loc={};h.last=null;h.msg=["",""];if(h.g==="auction")h.co={};SND.pop();hostSync()};
+  $("gpick").onclick=e=>{const b=e.target.closest("[data-lg]");if(!b||revealing)return;const h=H();h.g=b.dataset.lg;h.ph="idle";h.res=[];h.last=null;h.msg=["",""];if(h.g==="auction")h.co={};SND.pop();hostSync()};
   $("lstart").onclick=startRound;$("lrev").onclick=()=>{reveal();if(revealing)$("lrev").disabled=true};$("lundo").onclick=()=>{if(!revealing)undoRound()};
-  $("stage").onclick=e=>{const b=e.target.closest("[data-pp]");if(b)passPlay(+b.dataset.pp);const lg=e.target.closest("#lguess");if(lg){const h=H();if(h.liar){S.scores[h.liar.x]+=2;h.last=(h.last||[]).concat([[h.liar.x,2]]);if(!h.res.some(r=>r[0]===h.liar.x))h.res.push([h.liar.x,h.liar.x,0]);h.res=h.res.map(r=>r[0]===h.liar.x?[r[0],r[1],r[2]+2]:r);S.over=false;lg.remove();SND.coin();SND.up();confetti(60);hostSync();renderSB()}}};
+  $("stage").onclick=e=>{const lg=e.target.closest("#lguess");if(lg){const h=H();if(h.liar){S.scores[h.liar.x]+=2;h.last=(h.last||[]).concat([[h.liar.x,2]]);if(!h.res.some(r=>r[0]===h.liar.x))h.res.push([h.liar.x,h.liar.x,0]);h.res=h.res.map(r=>r[0]===h.liar.x?[r[0],r[1],r[2]+2]:r);S.over=false;lg.remove();SND.coin();SND.up();confetti(60);hostSync();renderSB()}}};
   renderLive()};
-function renderLive(){if(view!=="live"||!$("stage")||revealing)return;const h=H(),st=hostSt(),A=answers();
+function renderLive(){if(view!=="live"||!$("stage")||revealing)return;const h=H(),st=hostSt(),A=answers(),on=phoneSet();
   $("gpick").innerHTML=LKEYS.map(k=>`<button data-lg="${k}" aria-pressed="${h.g===k}">${B(LG[k].n)}</button>`).join("");
   let s=`<div class="gn">${h.g?B(LG[h.g].n):""}</div>`;
   if(!h.g)s+=`<p class="pr">${t("lv_pick")}</p><p class="ds">${esc(pick(T.d_live))}</p>`;
@@ -3809,23 +3859,18 @@ function renderLive(){if(view!=="live"||!$("stage")||revealing)return;const h=H(
     if(h.g==="quiz"&&h.q)s+=`<div class="hopts">${h.q.o.map((o,k)=>`<span class="hopt${h.ph==="reveal"&&k===h.q.a?" ok":""}">${"ABCD"[k]}. ${B(o)}</span>`).join("")}</div>`;
     if(h.ph==="ask")s+=`<p class="ds">${B(LG[h.g].d)}</p><p class="ds" style="color:var(--gold)">${esc(pick(T.lv_tap))}</p>`;
     else s+=`<div class="ms">${B(h.msg)}</div>${h.g==="liar"&&h.liar&&!(h.last||[]).some(x=>x[0]===h.liar.x&&x[1]>0)?`<div><button class="gold" id="lguess">${t("liar_guess")}</button></div>`:""}`;
-    if(h.ph==="ask")s+=`<div class="tiles">${S.players.map((_,i)=>{const ok=i in A;return`<button class="tile${ok?" in":""}" style="--c:${col(i)}" data-pp="${i}">${av(i)}<div class="tn">${esc(nm(i))}</div><div class="tv">${ok?"✓":"…"}</div><small>${esc(pick(ok?T.lv_in:T.lv_tapme))}</small></button>`}).join("")}</div>`;
+    if(h.ph==="ask")s+=`<div class="tiles">${S.players.map((_,i)=>{const ok=i in A;return`<div class="tile${ok?" in":""}" style="--c:${col(i)}">${av(i)}<div class="tn">${esc(nm(i))}</div><div class="tv">${ok?"✓":on.has(i)?"…":"📵"}</div><small>${esc(pick(ok?T.lv_in:on.has(i)?T.lv_think:T.lv_noph))}</small></div>`}).join("")}</div>`;
     else s+=`<div class="tiles">${h.res.map(([i,v,d],k)=>`<div class="tile rv${d>0?" win":""}" style="--c:${col(i)};--k:${k}">${av(i)}<div class="tn">${esc(nm(i))}</div><div class="tv${h.g==="liar"?" sm":""}">${esc(valText(st,v))}</div><div class="td">${d>0?"+"+d:d<0?d:"·"}</div>${h.g==="auction"?`<small>${h.co[i]??COINS} ${esc(pick(T.coins))}</small>`:""}</div>`).join("")}</div>`}
   $("stage").innerHTML=s;
-  const pc=phoneCount();
-  $("join").innerHTML=joinHTML(pc);
+  for(const el of $("view").querySelectorAll("[data-join]"))el.innerHTML=joinHTML();
   $("lstart").disabled=!h.g||h.ph==="ask";$("lrev").disabled=h.ph!=="ask";$("lundo").disabled=!h.last}
 
-function joinHTML(pc){
-  if(PEERMODE){const url=location.href.split("#")[0]+"#play-"+(NET?.code||hostCode());return`<h3>${t("j_title")}</h3><div class="qr">${liveQR(url)}</div><div style="text-align:center"><div class="note">${esc(tp("j_code"))}</div><div class="d" style="font-size:clamp(40px,4vw,64px);letter-spacing:.15em;color:var(--gold)">${esc(NET?.code||hostCode())}</div></div><ol><li>${esc(tp("j1"))}</li><li>${esc(tp("j3"))}</li></ol><div style="text-align:center"><span class="pill${pc?" on":""}">${netState==="on"?pc+" "+esc(pick(T.j_on)):esc(pick(netState==="err"?T.j_err:T.j_wait))}</span></div><p class="note">${esc(tp("j_wifi"))}</p><div class="url">${esc(url)}</div>`}
-  return`<h3>${t("j_title")}</h3><div class="qr">${QR}</div><ol><li>${esc(tp("j1"))}</li><li>${esc(tp("j2"))}</li><li>${esc(tp("j3"))}</li></ol>${room?`<div style="text-align:center"><span class="pill${pc?" on":""}">${pc} ${esc(pick(T.j_on))}</span></div>`:`<p class="note">${esc(tp("j_off"))}</p>`}<div class="url">${esc(ARTURL)}</div>`;}
-/* the QR code as a pop-up, so phones can join from any screen */
-function joinPop(){beHost();if(PEERMODE)netHost();pushPresence();if(view==="pixel")pxPause(true);
-  $("modIn").innerHTML=`<div class="join" id="joinPop"></div><button class="pri big" id="jok" style="width:100%;margin-top:18px">${t("got")}</button>`;joinPopFill();
-  $("mod").hidden=false;$("jok").onclick=modHide;$("jok").focus({preventScroll:true})}
-function joinPopFill(){const el=$("joinPop");if(el)el.innerHTML=joinHTML(phoneCount())}
+/* QR code, room code and phone count */
+function joinHTML(){const pc=phoneCount();
+  if(PEERMODE){const code=hostCode(),url=location.href.split("#")[0]+"#play-"+code;return`<h3>${t("j_title")}</h3><div class="qr">${liveQR(url)}</div><div style="text-align:center"><div class="note">${esc(tp("j_code"))}</div><div class="d" style="font-size:clamp(40px,4vw,64px);letter-spacing:.15em;color:var(--gold)">${esc(code)}</div></div><ol><li>${esc(tp("j1"))}</li><li>${esc(tp("j3"))}</li></ol><div style="text-align:center"><span class="pill${pc?" on":""}">${netState==="on"?pc+" "+esc(pick(T.j_on)):esc(pick(netState==="err"?T.j_err:T.j_wait))}</span></div><p class="note">${esc(tp("j_wifi"))}</p><div class="url">${esc(url)}</div>`}
+  return`<h3>${t("j_title")}</h3><div class="qr">${QR}</div><ol><li>${esc(tp("j1"))}</li><li>${esc(tp("j2"))}</li><li>${esc(tp("j3"))}</li></ol>${room?`<div style="text-align:center"><span class="pill${pc?" on":""}">${pc} ${esc(pick(T.j_on))}</span></div>`:`<p class="note">${esc(tp("j_off"))}</p>`}<div class="url">${esc(ARTURL)}</div>`}
 function liveQR(url){if(typeof window.qrcode!=="function")return QR;try{const q=window.qrcode(0,"M");q.addData(url);q.make();const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return`<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges"><path fill="#14070a" d="${d}"/></svg>`}catch(e){return QR}}
-/* input pads, shared by phone and pass-and-play */
+/* input pads on the phone */
 function padHTML(st,i,mine){const g=st.g;let h="";
   if(g==="liar"&&st.lw){h+=i===st.lw.x?`<div class="secret liar"><small>${esc(tp("liar_cat"))}: ${esc(pick(st.lw.c))}</small>${t("liar_you")}</div>`:`<div class="secret"><small>${esc(tp("liar_word"))}</small>${B(st.lw.w)}</div>`;
     h+=`<p style="font-weight:700">${esc(tp("liar_vote"))}</p><div class="who">${(st.pl||[]).map((p,k)=>k===i?"":`<button data-v="${k}" class="${mine===k?"sel":""}" style="--c:${esc(p.c)}"><span class="av" style="--c:${esc(p.c)}">${ini(p.n)}</span>${esc(p.n)}</button>`).join("")}</div>`;return h}
@@ -3839,12 +3884,6 @@ function padHTML(st,i,mine){const g=st.g;let h="";
 function padClick(e,submit){const b=e.target.closest("button");if(!b)return;
   if(b.dataset.k!=null){const k=b.dataset.k;if(k==="c")kpv=kpv.slice(0,-1);else if(k==="ok"){if(kpv!==""){submit(ci(kpv,0,100));kpv=""}return}else if(kpv.length<3)kpv=String(Math.min(100,+(kpv+k)));const d=$("kpd");if(d)d.textContent=kpv||"–";SND.tick();return}
   if(b.dataset.v!=null){const v=/^\d+$/.test(b.dataset.v)?+b.dataset.v:b.dataset.v;submit(v)}}
-function passPlay(i){const h=H();if(h.ph!=="ask")return;kpv="";ac();const st=hostSt();
-  const mi=$("modIn");mi.innerHTML=`<div class="ph"><div class="me" style="--c:${col(i)}">${av(i)}<b>${esc(pick(T.pass))} ${esc(nm(i))}</b></div><p class="q">${esc(tp("look"))}</p><div class="bar"><button id="mx">${t("cancel")}</button><button class="pri big" id="mok">${t("imme")}</button></div></div>`;$("mod").hidden=false;
-  $("mx").onclick=()=>{$("mod").hidden=true};
-  $("mok").onclick=()=>{const cur=h.loc[i]&&h.loc[i].r===h.r?h.loc[i].v:null;mi.innerHTML=`<div class="ph"><div class="me" style="--c:${col(i)}">${av(i)}<b>${esc(nm(i))}</b></div><p class="q">${promptOf(st)}</p><div id="mpad">${padHTML(st,i,cur)}</div><div class="bar"><button id="mx">${t("cancel")}</button></div></div>`;
-    $("mx").onclick=()=>{$("mod").hidden=true};
-    $("mpad").onclick=e=>padClick(e,v=>{h.loc[i]={r:h.r,v};$("mod").hidden=true;if(h.ph!=="ask")return;toast(tp("saved"));hostSync();ansSounds()})}}
 
 /* phone view */
 function hostState(){let best=null;for(const pe of peers){const pr=pe.presence||{};if(pr.role==="host"&&pr.st&&typeof pr.st==="object"&&(!best||(+pr.st.t||0)>(+best.t||0)))best=pr.st}return best}
@@ -3855,7 +3894,11 @@ function renderPhone(){const el=$("pv");if(!el)return;const st=hostState();
   if(!room){el.innerHTML=`<p class="q">${t("g_play")}</p><div class="wait" style="font-size:20px">${roomTried?esc(tp("p_off")):"…"}</div>`;return}
   if(!st||!Array.isArray(st.pl)){el.innerHTML=`<div class="wait">${t("p_wtv")}</div>`;return}
   const pl=st.pl.slice(0,8);
-  if(myIdx==null||myIdx>=pl.length){el.innerHTML=`<p class="q">${t("p_who")}</p><div class="who">${pl.map((p,k)=>`<button data-me="${k}" style="--c:${esc(p.c)}"><span class="av" style="--c:${esc(p.c)}">${ini(p.n)}</span>${esc(p.n)}</button>`).join("")}</div>${PEERMODE?`<div class="bar"><button id="pcodechg">${t("p_chg")}</button></div>`:""}`;return}
+  const k0=pl.findIndex(p=>p&&p.id===myId);myIdx=k0<0?null:k0;
+  if(myIdx==null){/* keep the name box alive while the list around it changes */
+    if(!$("whoL")){el.innerHTML=`<div id="whoN"><p class="q">${t("p_new")}</p><div class="nm1"><input type="text" id="pname" maxlength="24" autocomplete="off" placeholder="${esc(tp("p_nameph"))}"><button class="pri big" id="pnew1">${t("p_join")}</button></div></div><p class="wait" id="whoF" style="font-size:18px;padding:6px 0">${esc(tp("p_full"))}</p><p class="q" id="whoQ">${t("p_who")}</p><div class="who" id="whoL"></div>${PEERMODE?`<div class="bar"><button id="pcodechg">${t("p_chg")}</button></div>`:""}`}
+    $("whoN").hidden=!st.add;$("whoF").hidden=!!st.add;const named=pl.filter(p=>!/^(Player|참가자) \d+$/.test(p.n));$("whoQ").hidden=!named.length;
+    const h=named.map(p=>`<button data-me="${esc(p.id)}" style="--c:${esc(p.c)}"><span class="av" style="--c:${esc(p.c)}">${ini(p.n)}</span>${esc(p.n)}${p.on?" 📱":""}</button>`).join("");if($("whoL")._h!==h){$("whoL")._h=h;$("whoL").innerHTML=h}return}
   phoneSounds(st);const me=pl[myIdx],g=LG[st.g]?st.g:null,sc=Array.isArray(st.sc)?+st.sc[myIdx]||0:0;
   let h=`<div class="me" style="--c:${esc(me.c)}"><span class="av" style="--c:${esc(me.c)}">${ini(me.n)}</span><b>${esc(me.n)}</b><span class="d">${sc}</span><span>${esc(pick(T.pts))}</span></div>`;
   if(st.v&&st.v!=="live"){h+=tvPhone(st);h+=`<div class="bar"><button id="psw">${t("p_sw")}</button></div>`;el.innerHTML=h;return}
@@ -3867,31 +3910,42 @@ function renderPhone(){const el=$("pv");if(!el)return;const st=hostState();
 let phHeard=null;
 function phoneSounds(st){let key="",d=0;const tv=st.tv||{};
   if(st.v==="pixel"&&tv.ph==="shown"&&myAns?.r==="px"+tv.r){key="px"+tv.r;d=myAns.v===tv.ok?1:-1}
+  else if(st.v==="trivia"&&tv.ph==="shown"&&myAns?.r==="tq"+tv.r){key="tq"+tv.r;d=myAns.v===tv.ok?1:-1}
   else if(!st.v||st.v==="live"){const r=st.ph==="reveal"&&Array.isArray(st.res)?st.res.find(x=>Array.isArray(x)&&x[0]===myIdx):null;if(r){key="lv"+st.g+st.r;d=+r[2]||0}}
   const first=phHeard===null;if(key===phHeard)return;phHeard=key;if(first||!key||!AC)return;if(d>0){SND.ding();confetti(60)}else if(d<0){SND.oops();setTimeout(()=>SND.grump(),900)}else SND.tock()}
 const phBug=()=>`<div class="phbug">${bugSvg("laugh")}</div>`;
 function tvPhone(st){const tv=st.tv||{},pn=k=>st.pl?.[k]?.n||"?",ttl=TITLES[tv.g]?`<div class="d" style="color:var(--gold);font-size:22px">${B(T[TITLES[tv.g]])}</div>`:"";
-  const look=`<div class="wait" style="font-size:26px">${t("tv_look")}</div>`;
+  const look=`<div class="wait" style="font-size:26px">${t("tv_look")}</div>`,turn=`<div class="res" style="font-size:44px;color:var(--gold)">${t("tv_your")}</div>`,others=`<p class="q">${esc(P(T.tv_turn.map(x=>x.replace("{n}",pn(tv.p)))))}</p>`;
+  if(["home","new","setup"].includes(tv.g))return`<div class="wait" style="font-size:26px">🎉<br>${t("p_in")}</div>`;
+  if(tv.g==="wheel"){if(tv.busy)return ttl+look;return tv.p===myIdx?`${ttl}${turn}<button class="pri big xl" data-act="spin" style="width:100%;min-height:140px;font-size:48px">${t("w_spin")}</button>`:ttl+look+others}
+  if(tv.g==="tb"){if(tv.p!==myIdx||tv.ph!=="ask")return look+(tv.ph==="ask"?others:"");return`${turn}<p class="q">${B(T.tb_turn.map(x=>x.replace("{n}",pn(tv.p))))}</p><div class="phtb">${(tv.box||[]).map((b,j)=>`<button data-act="tb" data-v="${j}" ${b?"disabled":""} aria-label="${j+1}">${b?esc(b):"🎁"}</button>`).join("")}</div>`}
+  if(tv.g==="trivia"&&tv.o){const mine=myAns&&myAns.r==="tq"+tv.r?myAns.v:null,sh=tv.ph==="shown";
+    return`${ttl}<p class="q" style="font-size:24px">${B(tv.q)}</p><div class="phopts">${tv.o.map((o,j)=>`<button data-ta="${j}" class="${sh?(j===tv.ok?"yes":"no"):mine===j?"on":""}" ${tv.ph!=="ask"?"disabled":""}><b>${"ABCD"[j]}</b> <span>${B(o)}</span></button>`).join("")}</div>${sh?(mine==null?"":`<p class="q">${mine===tv.ok?"🎉 "+t("px_right"):t("px_wrong")}</p>${mine===tv.ok?"":phBug()}`):mine!=null?`<p class="ok">${esc(tp("p_lock"))}</p>`:""}`}
   if(tv.g==="ladder"){if(tv.pop&&tv.pop.i===myIdx)return`${ttl}<p class="q">${t("tv_landed")}</p><div class="res" style="font-size:38px;line-height:1.15">${B(tv.pop.title||["",""])}</div><button class="pri big" data-act="cont">▶ ${t("g_next")}</button>`;
-    if(tv.p===myIdx&&!tv.pop){let h=`${ttl}<div class="res" style="font-size:44px;color:var(--gold)">${t("tv_your")}</div>`;
+    if(tv.p===myIdx&&!tv.pop&&tv.k!=="end"){let h=ttl+turn;
+      if(tv.k==="pick")h+=`<p class="q">${B(T.pk_turn.map(x=>x.replace("{n}",pn(tv.p))))}</p><div class="phopts">${(tv.opts||[]).map(o=>`<button data-act="pick" data-v="${+o.k}">🎁 <span>${B(o.t)}</span></button>`).join("")}</div>`;
       if(tv.k==="lane")h+=`<p class="q">${t("tv_lane")}</p><div class="who">${(tv.free||[]).map(c=>`<button data-act="lane" data-v="${c}">${esc(P(T.ls_lanew.map(w=>w+" "+(c+1))))}</button>`).join("")}</div>`;
       if(tv.k==="add")h+=`<p class="q">${t("tv_add")}</p><div class="who">${Array.from({length:tv.nc||0},(_,j)=>`<button data-act="add" data-v="${j}" style="font-family:var(--d);font-size:34px">${j+1}</button>`).join("")}</div><button data-act="skip">${t("ls_skip")}</button>`;
       if(tv.k==="go")h+=`<button class="pri big xl" data-act="go" style="width:100%;min-height:120px;font-size:44px">▶ ${t("ls_gobtn")}</button>`;
       return h}
-    return`${ttl}${look}${tv.p!=null&&tv.k!=="end"?`<p class="q">${esc(P(T.tv_turn.map(x=>x.replace("{n}",pn(tv.p)))))}</p>`:""}`}
+    return`${ttl}${look}${tv.p!=null&&tv.k!=="end"?others:""}`}
   if(tv.g==="pixel"){const mine=myAns&&myAns.r==="px"+tv.r?myAns.v:null;
     if(tv.ph==="run"||tv.ph==="shown"){let h=`${ttl}<p class="q">${tv.ph==="shown"?(mine==null?"":mine===tv.ok?"🎉 "+t("px_right"):t("px_wrong")+phBug()):mine!=null?t("px_locked"):t("px_ans")}</p><div class="phopts">`;
       h+=(tv.opts||[]).map((o,j)=>`<button data-pa="${j}" class="${tv.ph==="shown"?(j===tv.ok?"yes":"no"):mine===j?"on":""}" ${mine!=null||tv.ph==="shown"?"disabled":""}><b>${"ABCDEF"[j]}</b> ${B(o)}</button>`).join("");return h+"</div>"}
     return`${ttl}${look}<p class="q">${t("px_ready")}</p>`}
   return`${ttl}${look}`}
-let lastR=-1;
-function phoneClick(e){const b=e.target.closest("button");if(!b)return;ac();
-  if(b.dataset.act){myAct={id:Date.now()+"_"+Math.random().toString(36).slice(2,7),at:Date.now(),a:b.dataset.act,v:+(b.dataset.v||0)};SND.pop();pushPresence();clearTimeout(actTm);actTm=setTimeout(()=>{myAct=null;pushPresence()},5000);b.disabled=true;return}
+function phoneAct(a,x){myAct={id:Date.now()+"_"+Math.random().toString(36).slice(2,7),a,...x};SND.pop();pushPresence();clearTimeout(actTm);actTm=setTimeout(()=>{myAct=null;pushPresence()},5000)}
+/* a phone that falls asleep drops out of the game, so ask it to stay on */
+let wakeL=null;function stayAwake(){if(wakeL&&!wakeL.released)return;navigator.wakeLock?.request("screen").then(w=>{wakeL=w},()=>{})}
+function phoneClick(e){const b=e.target.closest("button");if(!b)return;ac();stayAwake();
+  if(b.dataset.act){phoneAct(b.dataset.act,{v:+(b.dataset.v||0)});b.disabled=true;return}
+  if(b.id==="pnew1"){const n=$("pname").value.trim();if(!n){$("pname").focus();return}setMe(newId());phoneAct("join",{n});return}
+  if(b.dataset.ta!=null){const st=hostState();if(st?.tv?.g!=="trivia"||st.tv.ph!=="ask")return;myAns={r:"tq"+st.tv.r,v:+b.dataset.ta};SND.coin();pushPresence();renderPhone();return}
   if(b.dataset.pa!=null){const st=hostState();if(!st?.tv||st.tv.ph!=="run")return;myAns={r:"px"+st.tv.r,v:+b.dataset.pa};SND.coin();pushPresence();renderPhone();return}
   if(b.id==="pgo"){const v=($("pcode").value||"").trim().toUpperCase();if(/^[A-Z]{4}$/.test(v)){SND.join();location.hash="play-"+v}else{toast(tp("p_badcode"));SND.tock();$("pcode").focus()}return}
   if(b.id==="pcodechg"){if(NET)NET.close();NET=null;room=null;joinCode="";location.hash="play";renderPhone();return}
-  if(b.dataset.me!=null){myIdx=+b.dataset.me;try{localStorage.setItem("fgn26me",String(myIdx))}catch(x){}SND.pop();pushPresence();renderPhone();return}
-  if(b.id==="psw"){myIdx=null;try{localStorage.removeItem("fgn26me")}catch(x){}pushPresence();renderPhone();return}
+  if(b.dataset.me!=null){setMe(b.dataset.me);SND.pop();pushPresence();renderPhone();return}
+  if(b.id==="psw"){setMe(null);myIdx=null;myAct=null;pushPresence();renderPhone();return}
   const st=hostState();if(!st||st.ph!=="ask")return;padClick(e,v=>{myAns={r:st.r,v};SND.coin();pushPresence();renderPhone()})}
 
 /* ---------- podium ---------- */
@@ -3934,8 +3988,8 @@ function tbDraw(){const n=tb.box.length,p=tb.alive[tb.turn],fest=FEST(),up=tb.st
   <div class="tbp">${tb.all.map(i=>`<span class="p${tb.out.includes(i)?" out":i===p?" now":""}">${av(i)}${esc(nm(i))}</span>`).join("")}</div>
   <div class="tbs ${up?"up":tb.st==="ok"?"stir":""}"><span class="f">${fest?"🎅":"👴"}</span><span class="z">${up?"❗❗":"💤"}</span></div>
   <div class="tbm" aria-live="polite">${esc(P(up?who(T.tb_bad):tb.st==="ok"?T.tb_ok:who(T.tb_turn)))}</div>
-  <div class="tbg" style="--c:${n>8?Math.ceil(n/2):Math.min(n,n===8?4:n)}">${tb.box.map((b,k)=>`<button data-tb="${k}" class="${b?"op":""}${b&&k===tb.bad?" bad":""}${tb.sus===k?" sus":""}" ${b||tb.st!=="ask"?"disabled":""} aria-label="${k+1}">${b||"🎁"}</button>`).join("")}</div></div>`;
-  tb.seen=1;$("view").querySelector(".tbg").onclick=e=>{const b=e.target.closest("[data-tb]");if(b&&tb?.st==="ask")tbPick(+b.dataset.tb)}}
+  <div class="tbg" inert style="--c:${n>8?Math.ceil(n/2):Math.min(n,n===8?4:n)}">${tb.box.map((b,k)=>`<button data-tb="${k}" class="${b?"op":""}${b&&k===tb.bad?" bad":""}${tb.sus===k?" sus":""}" ${b||tb.st!=="ask"?"disabled":""} aria-label="${k+1}">${b||"🎁"}</button>`).join("")}</div>${tb.st==="ask"?`<div class="bar">${pst(p)}<button id="tbauto">⏭ ${t("auto_b")}</button></div>`:""}</div>`;
+  tb.seen=1;$("tbauto")&&($("tbauto").onclick=()=>{if(tb?.st==="ask")tbPick(shuffle(tb.box.map((b,k)=>b?-1:k).filter(k=>k>=0))[0])});pushPresence()}
 async function tbPick(k){if(tb.box[k])return;const G=tb,tok=podTok,nap=ms=>new Promise(z=>setTimeout(z,ms)),live=()=>tb===G&&view==="podium"&&tok===podTok;
   ac();G.st="sus";G.sus=k;tbDraw();SND.drum(.7);await nap(800);if(!live())return;G.sus=-1;
   if(k!==G.bad){G.st="ok";G.box[k]=TBOK[Math.random()*TBOK.length|0];SND.ding();tbDraw();await nap(1100);if(!live())return;G.turn=(G.turn+1)%G.alive.length;G.st="ask";tbDraw();return}
@@ -3976,7 +4030,7 @@ function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
   el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
     if(b.dataset.col!=null){const i=+b.dataset.col,p=S.players[i];p.c=PAL[(PAL.indexOf(p.c)+1)%PAL.length];save();setupBody();return}
     if(b.dataset.delp!=null&&N()>2){const i=+b.dataset.delp;dropPlayer(i);SND.leave();setupBody();return}
-    if(b.id==="addp"&&N()<8){const used=S.players.map(p=>p.c);S.players.push({n:"",c:PAL.find(c=>!used.includes(c))||PAL[0]});S.scores.push(0);S.lad=null;save();SND.join();setupBody();$("pn"+(N()-1))?.focus();return}
+    if(b.id==="addp"&&N()<8){const used=S.players.map(p=>p.c);S.players.push({n:"",c:PAL.find(c=>!used.includes(c))||PAL[0],id:newId()});S.scores.push(0);S.lad=null;save();SND.join();setupBody();$("pn"+(N()-1))?.focus();return}
     if(b.dataset.delz!=null){S.prizes.splice(+b.dataset.delz,1);save();setupBody();return}
     if(b.id==="addz"){S.prizes.push("");save();setupBody();$("zz"+(S.prizes.length-1))?.focus();return}
     if(b.id==="addq"){S.qs.unshift({q:["",""],o:[["",""],["",""],["",""],["",""]],a:0,_open:1});S.qord=[];save();setupBody();$("q0e")?.focus();return}
@@ -3984,7 +4038,7 @@ function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
     if(b.id==="sampq"){S.qs=clone(DQS);S.qord=[];save();setupBody();return}
     if(b.dataset.delq!=null){S.qs.splice(+b.dataset.delq,1);S.qord=[];save();setupBody();return}
     if(b.id==="bcopy"){const out=clone(S);delete out.H;delete out.lad;const txt=JSON.stringify(out);$("btx").value=txt;navigator.clipboard?.writeText(txt).then(()=>toast(tp("s_copied")),()=>{$("btx").select()});return}
-    if(b.id==="bload"){try{const o=JSON.parse($("btx").value);if(!o||!Array.isArray(o.players))throw 0;const keepH=S.H;S=fix(o);S.H=keepH;S.H.r++;S.H.ph="idle";S.H.loc={};S.H.last=null;S.lad=null;clearMarks();save();toast(tp("s_loaded"));applyLang();R.setup()}catch(x){toast(tp("s_bad"))}return}
+    if(b.id==="bload"){try{const o=JSON.parse($("btx").value);if(!o||!Array.isArray(o.players))throw 0;const keepH=S.H;S=fix(o);S.H=keepH;S.H.r++;S.H.ph="idle";S.H.last=null;S.lad=null;clearMarks();save();toast(tp("s_loaded"));applyLang();R.setup()}catch(x){toast(tp("s_bad"))}return}
     if(b.id==="rsc"||b.id==="rall"){const all=b.id==="rall";ask(all?"c_all":"c_reset",()=>{if(all){S=fix(defS());S.lad=null}else{S.scores=S.scores.map(()=>0);S.night=false}clearMarks();save();toast("✓");applyLang();R.setup()})}}}
 
 /* ---------- chrome ---------- */
@@ -3998,19 +4052,18 @@ function applyLang(){document.documentElement.lang=S.lang==="en"?"en":"ko";for(c
 document.querySelector(".seg").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;S.lang=b.dataset.l;save();applyLang();
   /* changing language mid-picture keeps the round going */
   const run=view==="pixel"&&pxPh==="run",was=pxPaused;if(run)pxPause(true);route();if(run){pxPh="run";R.pixel();pxRun();if(!was)pxPause(false)}};
-$("logo").onclick=()=>go("home");$("bHome").onclick=()=>{ac();SND.whoosh();go("home")};$("bSet").onclick=()=>go("setup");
-$("bJoin").onclick=joinPop;$("bHelp").onclick=()=>help(view);$("bScore").onclick=()=>{S.sbOn=!S.sbOn;save();renderSB()};$("bEnd").onclick=()=>ask("end_q",()=>go("podium"));
+$("logo").onclick=()=>go("home");$("bHome").onclick=()=>{ac();SND.whoosh();go("home")};$("bSet").onclick=()=>go("setup");$("bJoin").onclick=()=>{ac();showJoin()};
+$("bHelp").onclick=()=>help(view);$("bScore").onclick=()=>{S.sbOn=!S.sbOn;save();renderSB()};$("bEnd").onclick=()=>ask("end_q",()=>go("podium"));
 $("mod").onclick=e=>{if(e.target.id==="mod")modHide()};
 $("bSound").onclick=()=>{S.sound=!S.sound;if(!S.sound)themeStop(.05);if(MIX)MIX.master.gain.value=S.sound?.9:0;save();applyLang();if(S.sound){ac();SND.ding();if(view==="new")songOn()}};
 $("bVoice").onclick=()=>{S.voice=!S.voice;save();applyLang();if(S.voice)say(["Announcer on","안내 음성 켜짐"])};
 $("bFull").onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
-addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="Escape"){$("ban").hidden=true;$("mod").hidden=true;humHide()}
-  if(e.key===" "&&view==="wheel"&&$("mod").hidden&&$("ban").hidden&&!e.target.closest("button")){e.preventDefault();wGo()}});
+addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="Escape"){$("ban").hidden=true;$("mod").hidden=true;humHide()}});
 addEventListener("hashchange",route);
 hvPlan(20,45);
-addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pcode")$("pgo")?.click()});
+addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pcode")$("pgo")?.click();if(e.key==="Enter"&&!e.isComposing&&e.target.id==="pname")$("pnew1")?.click()});
 
-function start(d){try{wasHost=sessionStorage.getItem("fgn26host")==="1"&&!/^#play/.test(location.hash)}catch(e){}S=d&&d.v===3?fix(d):load();window.claude?.hot?.snapshot?.(()=>S);applyLang();route();
+function start(d){try{wasHost=sessionStorage.getItem("fgn26host")==="1"&&!/^#play/.test(location.hash)}catch(e){}S=d&&d.v===3?fix(d):load();save();/* a phone opening the plain link is a player, not a second host */if(!location.hash&&matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<600)history.replaceState(null,"","#play");window.claude?.hot?.snapshot?.(()=>S);applyLang();route();
   if(!PEERMODE)(async()=>{try{room=window.claude?.use?await window.claude.use("room"):null}catch(e){room=null}roomTried=true;
     if(room){try{room.onPeers(list=>{peers=room.peers?room.peers():(Array.isArray(list)?list:[]);netAfter()},()=>{room=null;peers=[];if(view==="live")renderLive();if(view==="play")renderPhone()})}catch(e){}pushPresence()}
     if(view==="live")renderLive();if(view==="play")renderPhone()})();
