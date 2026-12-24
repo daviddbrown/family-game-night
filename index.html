@@ -371,9 +371,6 @@ details.qe summary b{color:var(--gold)}
 .pkres{display:grid;gap:10px;max-width:760px;margin:10px auto 20px;text-align:left}
 .pkres div{display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--c) 16%,transparent);border-left:7px solid var(--c);border-radius:12px;padding:10px 16px;font-size:clamp(19px,1.6vw,28px)}
 .pkres div b{flex:0 0 auto}.pkres div span{margin-left:auto;font-weight:700}
-.sumc{background:var(--card);border:3px solid var(--gold);border-radius:24px;padding:20px 24px;text-align:left}
-.sumc .ttl{font-family:var(--d);font-size:clamp(28px,2.8vw,42px);color:var(--gold)}
-.sumc p{font-size:clamp(17px,1.4vw,22px);margin:.5em 0 0}
 @media(max-width:700px){.nrow.srow{flex-wrap:wrap}.nrow.srow .num{display:none}.nrow.srow input[type=text]{flex:1 1 100%}.nrow.srow select{flex:1}}
 .lres span{font-size:clamp(15px,1.15vw,19px)}
 .lres span b{margin-right:4px}
@@ -3013,7 +3010,7 @@ le_step:["Step","단계"],le_name:["Name this ladder","사다리 이름을 정�
 le_prz:["Grand prizes at the bottom","맨 아래 최종 상품"],le_przsub:["You have {n} players. Each one wins one of these, shuffled. If there are fewer prizes than players, the rest get “Better luck next time”.","참가자는 {n}명이에요. 각자 하나씩 무작위로 받아요. 상품이 모자라면 나머지는 '꽝'이에요."],le_przph:["Type a prize","상품을 적으세요"],
 le_ns:["How many stops on the way down?","내려가는 길에 몇 번 멈출까요?"],le_nssub:["Every player stops the same number of times, up to 15. More stops make a taller ladder.","모든 참가자가 같은 횟수만큼 멈춰요. 최대 15번, 많을수록 사다리가 길어져요."],le_nsd:["Each player stops {n} times","한 사람당 {n}번 멈춰요"],le_ns0:["No stops, straight to the grand prize","중간 칸 없이 바로 최종 상품"],
 le_st:["What's at the stops?","중간 칸에는 뭐가 있나요?"],le_stsub:["Write as many as you like: a mission, a small prize or a surprise. Pick +1 or −1 if it should change the score. They're shuffled onto the ladder.","원하는 만큼 적으세요: 미션, 작은 상품, 깜짝 선물. 점수를 바꾸려면 +1이나 −1을 고르세요. 사다리에 섞여서 놓여요."],le_stph:["Type a stop","중간 칸 내용"],le_nopts:["No points","점수 없음"],
-le_adds:["Add a stop","칸 추가"],le_sugg:["Add suggestions","추천 추가"],le_ready:["Ready to go!","준비 완료!"],le_saveplay:["Save & play","저장하고 시작"],le_later:["Save for later","저장만 하기"],le_del:["Delete this ladder","이 사다리 삭제"],le_delq:["Delete this ladder?","이 사다리를 삭제할까요?"],
+le_adds:["Add a stop","칸 추가"],le_sugg:["Add suggestions","추천 추가"],le_play:["Let's play!","시작!"],le_later:["Save for later","저장만 하기"],le_del:["Delete this ladder","이 사다리 삭제"],le_delq:["Delete this ladder?","이 사다리를 삭제할까요?"],
 le_gpq:["How are the grand prizes given out?","최종 상품은 어떻게 나눌까요?"],le_gpl:["🍀 By luck","🍀 운으로"],le_gpls:["Win whatever is at the bottom of your path","도착한 칸의 상품을 받아요"],le_gpp:["👑 Top scorer picks first","👑 1등부터 고르기"],le_gpps:["After everyone goes down, most points picks first","모두 내려간 뒤 점수 높은 사람부터 골라요"],
 le_przsub2:["After everyone goes down the ladder, the player with the most points picks a prize first, then the next highest, and so on. If there are fewer prizes than players, the rest get “Better luck next time”.","모두 사다리를 내려간 뒤, 점수가 가장 높은 사람부터 상품을 골라요. 상품이 참가자보다 적으면 나머지는 “꽝”이에요."],
 l_grandp:["Grand prizes: top scorer picks first","최종 상품: 1등부터 골라요"],l_pickgo:["Pick the grand prizes","최종 상품 고르기"],l_alldown:["Everyone's down!","모두 도착!"],l_alldowns:["Time to pick the grand prizes","이제 최종 상품을 골라요"],
@@ -3479,16 +3476,13 @@ function ladPick(){const ip=ladInProgress();
 
 /* setup walk-through: one question per screen */
 const PTS=[0,1,2,3,-1,-2];
-function ladEdit(){const L=led,steps=5,dots=`<div class="dots">${Array.from({length:steps},(_,k)=>`<i class="${lstep===k+1?"on":""}"></i>`).join("")}</div><p class="wsub" style="margin:-6px 0 0">${esc(P([`${T.le_step[0]} ${lstep} of ${steps}`,`${T.le_step[1]} ${lstep} / ${steps}`]))}</p>`;
+function ladEdit(){const L=led,steps=L.ns?4:3,last=lstep===steps,dots=`<div class="dots">${Array.from({length:steps},(_,k)=>`<i class="${lstep===k+1?"on":""}"></i>`).join("")}</div><p class="wsub" style="margin:-6px 0 0">${esc(P([`${T.le_step[0]} ${lstep} of ${steps}`,`${T.le_step[1]} ${lstep} / ${steps}`]))}</p>`;
   let body="";
-  if(lstep===1)body=`<h1>${t("le_name")}</h1><p class="wsub">${esc(tp("le_namesub"))}</p><input type="text" id="lename" class="bigin" maxlength="40" value="${esc(L.name)}" placeholder="${esc(P(T.le_nameph))}">`;
+  if(lstep===1)body=`<h1>${t("le_name")}</h1><p class="wsub">${esc(tp("le_namesub"))}</p><input type="text" id="lename" class="bigin" maxlength="40" value="${esc(L.name)}" placeholder="${esc(P(T.le_nameph))}">${L._new?"":`<div class="bar"><button class="ghost" id="ledel">${t("le_del")}</button></div>`}`;
   if(lstep===2)body=`<h1>${t("le_prz")}</h1><p class="wsub" style="margin-bottom:0">${esc(tp("le_gpq"))}</p><div class="gpch"><button data-gp="luck" class="${L.gp!=="pick"?"on":""}">${B(T.le_gpl)}<small>${esc(P(T.le_gpls))}</small></button><button data-gp="pick" class="${L.gp==="pick"?"on":""}">${B(T.le_gpp)}<small>${esc(P(T.le_gpps))}</small></button></div><p class="wsub">${esc(P((L.gp==="pick"?T.le_przsub2:T.le_przsub).map(x=>x.replace("{n}",N()))))}</p><div class="plist">${L.prizes.map((p,i)=>`<div class="nrow" style="--c:var(--gold)"><span class="num">🏆</span><input type="text" data-pz="${i}" value="${esc(p)}" placeholder="${esc(P(T.le_przph))}"><button class="x" data-dz="${i}" aria-label="${esc(tp("del"))}">×</button></div>`).join("")}</div><div><button class="gold big" id="leaddz">+ ${t("s_addz")}</button></div>`;
   if(lstep===3)body=`<h1>${t("le_ns")}</h1><p class="wsub">${esc(tp("le_nssub"))}</p><div class="stepper"><button class="big" id="lensm" ${L.ns<=0?"disabled":""}>−</button><b id="lensv">${L.ns}</b><button class="big" id="lensp" ${L.ns>=MAXSTOPS?"disabled":""}>+</button></div><p class="wsub" id="lensd">${esc(nsDesc(L.ns))}</p>`;
   if(lstep===4)body=`<h1>${t("le_st")}</h1><p class="wsub">${esc(tp("le_stsub"))}</p><div class="plist">${L.stops.map((r,i)=>`<div class="nrow srow" style="--c:var(--gold)"><span class="num">★</span><input type="text" data-sx="${i}" value="${esc(r.x)}" placeholder="${esc(P(T.le_stph))}"><select data-sp="${i}" aria-label="${esc(tp("pts"))}">${PTS.map(v=>`<option value="${v}" ${ci(r.p,-9,9)===v?"selected":""}>${v?((v>0?"+":"−")+Math.abs(v)+" "+esc(pick(T.pts))):esc(P(T.le_nopts))}</option>`).join("")}</select><button class="x" data-ds="${i}" aria-label="${esc(tp("del"))}">×</button></div>`).join("")}</div><div class="bar"><button class="gold big" id="leadds">+ ${t("le_adds")}</button><button class="big" id="lesugg">${t("le_sugg")}</button></div>`;
-  if(lstep===5){const pz=(L.prizes||[]).filter(p=>String(p).trim()),st=stopsOf(L);
-    body=`<h1>${t("le_ready")}</h1><div class="sumc"><div class="ttl">${esc(P(splitBi(L.name))||P(T.le_nameph))}</div><p>${esc(P(L.gp==="pick"?T.le_gpp:T.le_gpl))}</p><p>🏆 ${pz.length?pz.map(p=>esc(P(splitBi(p)))).join(" · "):esc(pick(T.dud))}</p><p>★ ${esc(nsDesc(L.ns))}${L.ns&&st.length?": "+st.slice(0,6).map(s=>esc(stopText(s))).join(" · ")+(st.length>6?" …":""):""}</p></div>
-    <div class="bar"><button class="pri big xl" id="lesave">▶ ${t("le_saveplay")}</button><button class="big" id="lelater">${t("le_later")}</button></div>${L._new?"":`<div class="bar"><button class="ghost" id="ledel">${t("le_del")}</button></div>`}`}
-  const nav=lstep<5?`<div class="bar gobar"><button class="big" id="leback">${t(lstep===1?"cancel":"t_prev")}</button><button class="pri big xl" id="lenext">${t("n_go")}</button></div>`:`<div class="bar"><button class="big" id="leback">${t("t_prev")}</button></div>`;
+  const nav=`<div class="bar gobar"><button class="big" id="leback">${t(lstep===1?"cancel":"t_prev")}</button>${last?`<button id="lelater">${t("le_later")}</button><button class="pri big" id="lesave">▶ ${t("le_play")}</button>`:`<button class="pri big xl" id="lenext">${t("n_go")}</button>`}</div>`;
   $("view").innerHTML=`<div class="v wiz">${dots}${body}${nav}</div>`;
   const v=$("view").firstElementChild;
   v.oninput=e=>{const x=e.target;if(x.id==="lename")L.name=x.value;else if(x.dataset.pz!=null)L.prizes[+x.dataset.pz]=x.value;else if(x.dataset.sx!=null)L.stops[+x.dataset.sx].x=x.value};
@@ -3501,9 +3495,9 @@ function ladEdit(){const L=led,steps=5,dots=`<div class="dots">${Array.from({len
     if(id==="leadds"){L.stops.push({x:"",p:0});ladEdit();$("view").querySelectorAll("[data-sx]")[L.stops.length-1]?.focus();return}
     if(id==="lesugg"){const have=new Set(L.stops.map(r=>r.x.trim()));for(const r of XMAS_LAD().stops.concat(DSTOPS.map(rowFromLine),MISSIONS.map(x=>({x,p:0}))))if(!have.has(r.x))L.stops.push(r);ladEdit();return}
     if(id==="lensm"||id==="lensp"){L.ns=ci(L.ns+(id==="lensp"?1:-1),0,MAXSTOPS);SND.tick();ladEdit();return}
-    if(id==="leback"){if(lstep===1){led=null;lstage="pick";R.ladder();return}lstep-=(lstep===5&&!L.ns)?2:1;ladEdit();return}
-    if(id==="lenext"){if(lstep===4&&L.ns&&!stopsOf(L).length){toast(tp("le_need"));return}lstep+=(lstep===3&&!L.ns)?2:1;SND.pop();ladEdit();return}
-    if(id==="lesave"||id==="lelater"){const out=clone(L);delete out._new;if(!String(out.name).trim())out.name=main(T.le_nameph);out.stops=out.stops.filter(r=>String(r.x).trim()||r.p);
+    if(id==="leback"){if(lstep===1){led=null;lstage="pick";R.ladder();return}lstep--;ladEdit();return}
+    if(id==="lenext"){lstep++;SND.pop();ladEdit();return}
+    if(id==="lesave"||id==="lelater"){if(L.ns&&!stopsOf(L).length){toast(tp("le_need"));return}const out=clone(L);delete out._new;if(!String(out.name).trim())out.name=main(T.le_nameph);out.stops=out.stops.filter(r=>String(r.x).trim()||r.p);
       const k=S.ladders.findIndex(x=>x.id===out.id);if(k>=0)S.ladders[k]=out;else S.ladders.push(out);save();led=null;toast(tp("le_saved"));
       if(id==="lesave")playLadder(out.id);else{lstage="pick";R.ladder()}return}
     if(id==="ledel"){ask("le_delq",()=>{S.ladders=S.ladders.filter(x=>x.id!==L.id);save();led=null;lstage="pick";R.ladder()})}};
