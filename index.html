@@ -447,6 +447,25 @@ body.phone #bEnd,body.phone #bHelp{display:none}
 .gpts.up{background:#d6f5e1;color:#0b7a3c}.gpts.dn{background:#fde0e3;color:#b3192c}
 .gsub{background:#fbf3e4;border:2px solid #eadbbd;border-radius:18px;padding:12px 16px;margin:14px 0 0;font-size:clamp(16px,1.4vw,22px);color:#3a3a2a}
 #gnext{margin-top:22px;width:100%;background:linear-gradient(180deg,#1f5238,#0f2a1d);border-color:#2f7550;box-shadow:0 6px 0 #04140b;color:#fff}
+
+/* picture reveal */
+.pxw{max-width:1500px}
+.pxtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--mute);font-size:clamp(15px,1.2vw,20px)}
+.pxworth{background:var(--gold);color:#1d1400;border-radius:999px;padding:6px 18px;font-weight:900;font-size:clamp(16px,1.4vw,24px)}
+.pxmain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,2vw,30px);align-items:center;flex:1}
+.pxpic{position:relative;justify-self:center;width:min(100%,62vh);aspect-ratio:1;border-radius:28px;overflow:hidden;border:6px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.5);background:#000}
+.pxpic canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.pxpic .pxq{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--d);font-size:clamp(80px,12vw,200px);color:var(--gold);background:radial-gradient(circle,rgba(0,0,0,.2),rgba(0,0,0,.75));text-shadow:0 6px 0 rgba(0,0,0,.4)}
+.pxopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.pxopts .opt{font-size:clamp(20px,2vw,36px);min-height:clamp(70px,11vh,120px);word-break:keep-all}
+.pxopts .opt span small.al{color:rgba(255,255,255,.85)}
+.pxopts .opt.wrong{opacity:.25;filter:grayscale(1);animation:shk .4s}
+@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (max-width:800px){.pxmain{grid-template-columns:minmax(0,1fr)}.pxpic{width:min(100%,46vh)}}
+.phl{display:grid;gap:10px;margin:8px 0}
+.phl .row img{width:72px;height:72px;object-fit:cover;border-radius:12px;flex:none}
+.phopts{display:grid;gap:10px;margin-top:8px}.phopts button{text-align:left;font-size:22px;min-height:64px;display:flex;gap:10px;align-items:center}.phopts button b{flex:none;width:36px;height:36px;border-radius:10px;background:var(--gold);color:#1d1400;display:grid;place-items:center}
+.phopts button.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 20%,var(--card))}.phopts button.yes{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 25%,var(--card));opacity:1}.phopts button.no{opacity:.35}
 </style>
 </head>
 <body>
@@ -457,6 +476,7 @@ body.phone #bEnd,body.phone #bHelp{display:none}
   <div class="ctl">
     <div class="seg" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="ko">한국어</button><button data-l="both">둘 다 · Both</button></div>
     <button id="bHelp" class="navb" hidden><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span class="lb" data-ib="help">게임 방법</span></button>
+    <button id="bScore" class="navb" hidden aria-label="Scores"><svg class="ico" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6M3 20h18"/></svg><span class="lb" data-ib="scores">점수</span></button>
     <button id="bEnd" class="navb end" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/></svg><span data-ib="end">게임 끝내기</span></button>
     <button id="bSound" class="navb" aria-label="Sound"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span class="lb" data-ib="sound">소리</span></button>
     <button id="bVoice" aria-label="Announcer voice" hidden><svg class="ico" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
@@ -2834,12 +2854,20 @@ le_przsub2:["After everyone goes down the ladder, the player with the most point
 l_grandp:["Grand prizes: top scorer picks first","최종 상품: 1등부터 골라요"],l_pickgo:["Pick the grand prizes","최종 상품 고르기"],l_alldown:["Everyone's down!","모두 도착!"],l_alldowns:["Time to pick the grand prizes","이제 최종 상품을 골라요"],
 pk_turn:["{n}, pick your prize!","{n}님, 상품을 고르세요!"],pk_sub:["Most points picks first. Ties are in random order.","점수가 높은 사람부터 골라요. 동점이면 무작위 순서예요."],pk_done:["Here's who won what","최종 상품 결과"],pk_undo:["Undo last pick","마지막 선택 취소"],pk_board:["Back to the ladder","사다리로 돌아가기"],
 th_t:["Look","테마"],th_h:["🎄 Holiday","🎄 크리스마스"],th_c:["🎭 Classic","🎭 기본"],
-ls_step:["Step","단계"],ls_lane:["{n}, pick your starting lane!","{n}님, 출발할 줄을 고르세요!"],ls_lanesub:["Tap an open spot at the top of the ladder.","사다리 위쪽 빈칸을 누르세요."],
+ls_step:["Step","단계"],scores:["Scores","점수"],ls_round:["Turn","차례"],ls_lane:["{n}, pick your starting lane!","{n}님, 출발할 줄을 고르세요!"],ls_lanesub:["Tap an open spot at the top of the ladder.","사다리 위쪽 빈칸을 누르세요."],
 ls_add:["{n}, add one extra rung?","{n}님, 가로줄 하나 추가할까요?"],ls_addsub:["Tap a glowing + on the ladder, or skip. Only one per player.","사다리 위 빛나는 +를 누르거나 건너뛰세요. 한 사람당 하나만!"],
 ls_skip:["No thanks","추가 안 함"],ls_auto:["Pick lanes for everyone","줄 자동 배정"],ls_quick:["Skip setup","설정 건너뛰기"],ls_lanew:["Lane","줄"],ls_open:["Pick","선택"],
-ls_go:["{n}'s turn!","{n}님 차례!"],ls_gosub:["Press Go to slide down the ladder.","출발을 누르면 사다리를 내려가요."],ls_gobtn:["Go","출발"],
+ls_go:["{n}'s turn!","{n}님 차례!"],ls_gosub:["Press Go to slide to your next stop.","출발을 누르면 다음 칸까지 내려가요."],ls_gobtn:["Go","출발"],
 ls_end:["Everyone's at the bottom!","모두 도착했어요!"],ls_endsub:["Play again, or pick another ladder.","다시 하거나 다른 사다리를 골라요."],ls_endpk:["Time to pick the grand prizes, top score first.","이제 1등부터 최종 상품을 골라요."],
 g_land:["{n} landed on","{n}님이 도착한 곳"],g_stop:["🎁 SURPRISE STOP","🎁 깜짝 칸"],g_grand:["🏆 GRAND PRIZE","🏆 최종 상품"],g_bonus:["👑 BOTTOM BONUS","👑 도착 보너스"],g_cont:["Keep going","계속 가기"],g_next:["Next player","다음 사람"],g_done:["See the results","결과 보기"],
+px_full:["This device is out of space for photos","사진 저장 공간이 부족해요"],g_pixel:["Picture reveal","그림 맞히기"],d_pixel:["A blurry picture slowly gets clearer. Guess it first!","흐릿한 그림이 점점 선명해져요. 먼저 맞혀요!"],
+px_start:["Start the reveal","공개 시작"],px_show:["Show answer","정답 보기"],px_next:["Next picture","다음 그림"],px_worth:["Worth {n} pts","{n}점짜리"],px_pic:["Picture","그림"],
+px_who:["Who got it? Tap to give points:","누가 맞혔나요? 눌러서 점수 주기:"],px_ready:["Get ready… Press Start!","준비… 시작을 누르세요!"],px_phone:["Phones can answer too!","폰으로도 답할 수 있어요!"],
+px_ans:["Pick your answer!","정답을 고르세요!"],px_locked:["Answer locked in","답을 냈어요"],px_right:["Correct!","정답!"],px_wrong:["Not this time","아쉬워요"],
+s_photos:["Photos","사진"],s_phnote:["Add your own photos for Picture reveal: family, pets, places. They stay on this device. Name each one, like “Grandma / 할머니”.","그림 맞히기에 쓸 사진을 추가하세요: 가족, 반려동물, 장소. 이 기기에만 저장돼요. “Grandma / 할머니”처럼 이름을 적으세요."],
+s_phadd:["+ Add photos","+ 사진 추가"],s_phbuilt:["Also use the built-in pictures","기본 그림도 같이 쓰기"],s_phname:["Name: English / 한국어","이름: English / 한국어"],
+tv_look:["📺 Look at the TV!","📺 TV를 보세요!"],tv_now:["Now playing","지금 하는 게임"],tv_turn:["{n}'s turn","{n}님 차례"],tv_your:["Your turn!","내 차례!"],
+tv_lane:["Pick your starting lane","출발할 줄을 고르세요"],tv_add:["Add one extra rung? Pick a spot (numbers on the TV)","가로줄을 추가할까요? 자리를 고르세요 (TV의 숫자)"],tv_landed:["You landed on","도착한 곳"],
 le_need:["Add at least one stop, or go back and choose 0 stops","칸을 하나 이상 추가하거나, 0개로 바꾸세요"],le_saved:["Saved","저장했어요"],
 l_again:["New ladder, same setup","같은 설정으로 새 사다리"],l_other:["Choose another ladder","다른 사다리 고르기"],s_ladders:["Ladders","사다리"],s_ladnote:["Your saved ladders. Each has its own grand prizes and stops.","저장된 사다리예요. 사다리마다 최종 상품과 중간 칸이 따로 있어요."],l_stops:["Stops on the way","중간 칸 수"],l_grand:["Grand prize","최종 상품"],l_stop:["Stop!","도착!"],
 l_restart:["Make a new ladder with this many stops? The current one is cleared.","이 개수로 새 사다리를 만들까요? 지금 사다리는 지워져요."],
@@ -2857,6 +2885,7 @@ const HOW={
 ladder:[["Pick a saved ladder, or make a new one.","저장된 사다리를 고르거나 새로 만드세요."],["Each player picks a starting lane, then may add one extra rung (or skip).","각자 출발할 줄을 고르고, 가로줄 하나를 추가하거나 건너뛰어요."],["Press Go! Every surprise stop pops open on the way down, and the bottom holds the grand prize.","출발! 내려가는 길에 깜짝 칸이 열리고, 맨 아래에 최종 상품이 있어요."]],
 wheel:[["Choose what goes on the wheel: players, prizes or your own list.","돌림판에 넣을 것을 골라요: 참가자, 상품, 직접 입력."],["Press the big SPIN button.","큰 '돌려라!' 버튼을 누르세요."],["Wherever the arrow stops wins!","화살표가 멈춘 곳이 당첨!"]],
 trivia:[["Read the question out loud.","문제를 소리 내어 읽어 주세요."],["Everyone shouts their answer, then press Reveal answer.","모두 답을 외친 다음 '정답 공개'를 누르세요."],["Tap the name of everyone who got it right. They get 1 point.","맞힌 사람 이름을 누르면 1점을 받아요."]],
+pixel:[["A blurry picture appears and slowly gets clearer.","흐릿한 그림이 나타나 점점 선명해져요."],["Shout your guess, or tap it on your phone. Tap a wrong one on the TV to cross it out.","정답을 외치거나 폰으로 고르세요. 틀린 건 TV에서 눌러 지워요."],["The sooner you get it, the more points! Phone answers score themselves.","빨리 맞힐수록 점수가 커요! 폰으로 낸 답은 자동으로 채점돼요."]],
 charades:[["One person acts. Only they tap the card to see the word.","한 사람이 설명해요. 그 사람만 카드를 눌러 단어를 봐요."],["Press Start and act it out. No talking!","'시작'을 누르고 몸으로 표현해요. 말하면 안 돼요!"],["Whoever guesses first: tap their name for 1 point.","먼저 맞힌 사람 이름을 누르면 1점!"]],
 live:[["Pick a game at the top, then press Start round.","위에서 게임을 고르고 '라운드 시작'을 누르세요."],["Everyone answers secretly: on their phone (scan the code), or by tapping their name on this screen.","모두 몰래 답해요: 폰으로(코드 스캔) 또는 이 화면에서 내 이름을 눌러서."],["When everyone has a ✓, press Reveal!","모두 ✓ 표시가 되면 '공개!'를 누르세요."]],
 podium:[["Press Reveal the winners.","'우승자 발표'를 누르세요."],["Places appear from last to first.","꼴찌부터 1등까지 차례로 공개돼요."],["Then start a new game, or go Home.","그다음 새 게임을 시작하거나 처음으로 가요."]]};
@@ -2891,7 +2920,7 @@ const main=p=>S.lang==="en"?(p[0]||p[1]):(p[1]||p[0]);
 /* ---------- state ---------- */
 function defS(){const st={v:3,lang:"both",players:["Player 1","Player 2","Player 3","Player 4","Player 5"].map((n,i)=>({n,c:PAL[i]})),
   prizes:["Gift card 상품권","Chocolate 초콜릿","₩10,000","Lottery ticket 복권","Face masks 마스크팩"],scores:[0,0,0,0,0],
-  qs:clone(DQS),words:clone(DWORDS),mins:clone(DMIN),sound:true,voice:false,night:false,theme:"holiday",seen:{},ladders:null,
+  qs:clone(DQS),words:clone(DWORDS),mins:clone(DMIN),sound:true,voice:false,night:false,theme:"holiday",sbOn:false,seen:{},ladders:null,
   lad:null,wsrc:"players",wlist:"",wout:[],wrm:false,qord:[],qi:0,tsec:20,word:[],wi:0,csec:60,
   H:{g:null,r:0,ph:"idle",i:0,lot:0,co:{},res:[],msg:["",""],loc:{},last:null,liar:null,t:0}};
   return st}
@@ -2906,6 +2935,7 @@ function fix(st){const d=defS();for(const k in d)if(st[k]===undefined)st[k]=d[k]
   if(!st.seen||typeof st.seen!=="object")st.seen={};
   if(!st.lv3){delete st.seen.ladder;st.lv3=1}
   if(!Array.isArray(st.ladders))st.ladders=exampleLadders(st);
+  if(!st.xmas26){st.xmas26=1;if(!st.ladders.some(L=>L.id==="xmas"))st.ladders.unshift(XMAS_LAD())}
   return st}
 function load(){let st=null;try{st=JSON.parse(localStorage.getItem("fgn26v3")||"null")}catch(e){}
   if(!st){st=defS();try{const o=JSON.parse(localStorage.getItem("fgn26")||"null");if(o&&Array.isArray(o.names)){st.players=o.names.slice(0,8).map((n,i)=>({n:String(n),c:PAL[i]}));st.prizes=(o.prizes||st.prizes).map(String);st.scores=(o.scores||[]).map(Number);if(o.lang)st.lang=o.lang}}catch(e){}}
@@ -3014,15 +3044,15 @@ $("ban").onclick=()=>{$("ban").hidden=true};
 let toastT=0;function toast(m){let el=$("toast");if(!el){el=document.createElement("div");el.id="toast";document.body.append(el)}el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,1600)}
 
 /* ---------- scoreboard ---------- */
-const SBV=new Set(["ladder","wheel","trivia","charades","live"]);
-function renderSB(bump=-1){const show=SBV.has(view)&&!(view==="ladder"&&lstage!=="play");$("sb").hidden=!show;if(!show)return;const mx=Math.max(...S.scores);
+const SBV=new Set(["ladder","wheel","trivia","pixel","live"]);
+function renderSB(bump=-1){const can=SBV.has(view)&&!(view==="ladder"&&lstage!=="play");$("bScore").hidden=!SBV.has(view);$("bScore").setAttribute("aria-pressed",!!S.sbOn);const show=can&&S.sbOn;$("sb").hidden=!show;if(!show)return;const mx=Math.max(...S.scores);
   $("sb").innerHTML=S.players.map((p,i)=>`<div class="tok${mx>0&&S.scores[i]===mx?" lead":""}" style="--c:${col(i)}">${av(i)}<span class="nm">${esc(nm(i))}</span><span class="pt${i===bump?" bump":""}">${S.scores[i]}</span><span class="pm"><button data-sc="${i}" data-d="1" aria-label="plus">+</button><button data-sc="${i}" data-d="-1" aria-label="minus">−</button></span></div>`).join("")}
 $("sb").onclick=e=>{const b=e.target.closest("[data-sc]");if(!b)return;addPts(+b.dataset.sc,+b.dataset.d)};
 function addPts(i,d){if(i<0||i>=N())return;S.scores[i]=Math.max(-99,S.scores[i]+d);if(d>0)SND.up();else SND.tock();save();renderSB(i)}
 
 /* ---------- router ---------- */
-const VIEWS=["home","new","ladder","wheel","trivia","charades","live","podium","setup","play"];
-const TITLES={new:"n_new",ladder:"g_ladder",wheel:"g_wheel",trivia:"g_trivia",charades:"g_charades",live:"g_live",podium:"g_pod",setup:"g_setup",play:"g_play"};
+const VIEWS=["home","new","ladder","wheel","trivia","pixel","live","podium","setup","play"];
+const TITLES={new:"n_new",ladder:"g_ladder",wheel:"g_wheel",trivia:"g_trivia",pixel:"g_pixel",live:"g_live",podium:"g_pod",setup:"g_setup",play:"g_play"};
 /* modal helpers: one clear question, two big answers */
 const modHide=()=>{$("mod").hidden=true};
 function ask(qk,onYes){const mi=$("modIn");mi.innerHTML=`<div class="cf"><p class="q">${t(qk)}</p><div class="bar"><button class="big" id="cfn">${t("no")}</button><button class="pri big" id="cfy">${t("yes")}</button></div></div>`;$("mod").hidden=false;
@@ -3034,7 +3064,7 @@ const inProgress=()=>S.night||S.scores.some(x=>x);
 function newNight(){S.scores=S.scores.map(()=>0);S.lad=null;S.wout=[];S.H=defS().H;S.night=true;save()}
 let view="home";
 function go(v){if(location.hash!=="#"+v)location.hash=v;else route()}
-function route(){const pv=view;let h=location.hash.slice(1);const jm=/^play-([A-Za-z]{4})$/.exec(h);if(jm){joinCode=jm[1].toUpperCase();h="play"}view=VIEWS.includes(h)?h:"home";if(PEERMODE){if(view==="live")netHost();else if(view==="play"&&joinCode)netJoin(joinCode)}stopTimers();document.body.classList.toggle("phone",view==="play");
+function route(){const pv=view;let h=location.hash.slice(1);const jm=/^play-([A-Za-z]{4})$/.exec(h);if(jm){joinCode=jm[1].toUpperCase();h="play"}view=VIEWS.includes(h)?h:"home";if(view==="live")wasHost=true;if(PEERMODE){if(view==="live")netHost();else if(view==="play"&&joinCode)netJoin(joinCode)}stopTimers();document.body.classList.toggle("phone",view==="play");
   if(view==="ladder"&&pv!=="ladder")lstage=ladNext||"pick";ladNext=null;
   const titles=TITLES;
   $("gtitle").innerHTML=titles[view]?(S.lang==="both"?esc(T[titles[view]][1])+"<small>"+esc(T[titles[view]][0])+"</small>":esc(tp(titles[view]))):"";
@@ -3045,13 +3075,14 @@ const R={};
 
 /* ---------- home ---------- */
 const ART={
+pixel:`<svg viewBox="0 0 160 80"><rect x="44" y="4" width="72" height="72" rx="8" fill="#fff5ea"/>${[["#2ed47a","#3d8bff","#3d8bff","#2ed47a"],["#3d8bff","#ffc93c","#ff4d5e","#3d8bff"],["#2ed47a","#ff4d5e","#ffc93c","#2ed47a"],["#16a35a","#16a35a","#16a35a","#16a35a"]].map((r,y)=>r.map((c,x)=>`<rect x="${50+x*15}" y="${10+y*15}" width="15" height="15" fill="${c}"/>`).join("")).join("")}<circle cx="122" cy="16" r="13" fill="#ffc93c"/><text x="122" y="22" text-anchor="middle" font-family="Black Han Sans,sans-serif" font-size="18" fill="#14070a">?</text></svg>`,
 ladder:`<svg viewBox="0 0 160 80"><g stroke="#fff5ea" stroke-width="4" stroke-linecap="round" opacity=".9"><path d="M30 8v64M65 8v64M100 8v64M135 8v64M30 22h35M65 40h35M100 28h35M30 56h35M100 60h35"/></g><path d="M65 8v14h-35v34h35v16" fill="none" stroke="#ffc93c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="65" cy="8" r="7" fill="#ffc93c"/></svg>`,
 wheel:`<svg viewBox="0 0 160 80"><g transform="translate(80 42)"><circle r="36" fill="#14070a"/>${[0,1,2,3,4,5].map(k=>{const a=k*60*Math.PI/180,b=(k+1)*60*Math.PI/180;return`<path d="M0 0L${(33*Math.sin(a)).toFixed(1)} ${(-33*Math.cos(a)).toFixed(1)}A33 33 0 0 1 ${(33*Math.sin(b)).toFixed(1)} ${(-33*Math.cos(b)).toFixed(1)}Z" fill="${["#e8283c","#ffc93c","#2f6fe0","#fff5ea","#16a35a","#ff8a3d"][k]}"/>`}).join("")}<circle r="7" fill="#14070a" stroke="#fff" stroke-width="2"/></g><path d="M72 0h16l-8 14z" fill="#fff5ea"/></svg>`,
 trivia:`<svg viewBox="0 0 160 80"><rect x="34" y="4" width="92" height="34" rx="8" fill="#fff5ea"/><text x="80" y="31" text-anchor="middle" font-family="Black Han Sans,sans-serif" font-size="28" fill="#a3162a">?</text>${OPC.map((c,k)=>`<rect x="${k%2?84:30}" y="${k<2?44:62}" width="46" height="14" rx="4" fill="${c}"/>`).join("")}</svg>`,
 charades:`<svg viewBox="0 0 160 80"><circle cx="58" cy="16" r="9" fill="#ffc93c"/><path d="M58 26v24M58 32l-16-12M58 32l18-8M58 50l-12 22M58 50l12 22" stroke="#ffc93c" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="116" cy="42" r="24" fill="none" stroke="#fff5ea" stroke-width="5"/><path d="M116 42V26M116 42l10 6" stroke="#ff4d5e" stroke-width="5" stroke-linecap="round"/><path d="M110 12h12" stroke="#fff5ea" stroke-width="5" stroke-linecap="round"/></svg>`,
 live:`<svg viewBox="0 0 160 80"><rect x="18" y="6" width="34" height="62" rx="7" fill="#fff5ea"/><rect x="23" y="14" width="24" height="42" rx="3" fill="#e8283c"/><text x="35" y="42" text-anchor="middle" font-family="Black Han Sans,sans-serif" font-size="18" fill="#fff">7</text><rect x="62" y="10" width="80" height="50" rx="6" fill="#14070a" stroke="#ffc93c" stroke-width="3"/><g font-family="Black Han Sans,sans-serif" font-size="15" fill="#ffc93c" text-anchor="middle"><text x="82" y="40">?</text><text x="102" y="40">?</text><text x="122" y="40">?</text></g><path d="M90 66h24" stroke="#ffc93c" stroke-width="4" stroke-linecap="round"/></svg>`,
 podium:`<svg viewBox="0 0 160 80"><rect x="62" y="30" width="36" height="46" fill="#ffc93c"/><rect x="26" y="44" width="36" height="32" fill="#c9ced6"/><rect x="98" y="54" width="36" height="22" fill="#d9894a"/><path d="M80 4l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#fff5ea"/></svg>`};
-function gamesGrid(){const G=[["ladder","#3a0c16"],["wheel","#0d2147"],["trivia","#3a1606"],["charades","#0b2e1c"],["live","#1d0b2c",1],["podium","#2e2405",1]];
+function gamesGrid(){const G=[["ladder","#3a0c16"],["wheel","#0d2147"],["trivia","#3a1606"],["pixel","#0b2e1c"],["live","#1d0b2c",1],["podium","#2e2405",1]];
   return`<div class="games">${G.map(([k,g,w])=>`<button class="gc${w?" wide":""}" data-go="${k}" style="--g:${g}"><div class="art">${ART[k]}</div><div class="tx"><h3>${t(k==="podium"?"g_pod":"g_"+k)}</h3><p>${esc(pick(T["d_"+(k==="podium"?"pod":k)]))}</p></div></button>`).join("")}</div>`}
 const secH=k=>`<h2 class="sech">${esc(main(T[k]))}${S.lang==="both"?`<small>${esc(T[k][0])}</small>`:""}</h2>`;
 const miniScores=()=>`<div class="mini">${S.players.map((_,i)=>`<span class="m">${av(i)}${esc(nm(i))} <b>${S.scores[i]}</b></span>`).join("")}</div>`;
@@ -3089,7 +3120,8 @@ const MAXSTOPS=15,rowsFor=ns=>Math.max(10,ci(ns,0,MAXSTOPS)+3),LROWS=()=>S.lad?.
 const splitBi=x=>{const a=String(x||"").split("/").map(s=>s.trim());return a.length>1?[a[0],a.slice(1).join(" / ")]:[a[0]||"",a[0]||""]};
 const rowFromLine=l=>{const m=/^([+-]\d{1,2})\s*(.*)$/.exec(l.trim());return{x:m?m[2]:l.trim(),p:m?+m[1]:0}};
 const MISSIONS=["Sing one line of a song / 노래 한 소절 부르기","Show us your best aegyo / 애교 한 번 보여주기","Give everyone a compliment / 모두에게 칭찬 한마디","Dance for 10 seconds / 10초 동안 춤추기","Do an animal impression / 동물 흉내 내기","Tell a funny story / 웃긴 이야기 하나","Swap seats with someone / 아무하고 자리 바꾸기","Do 5 squats / 스쿼트 5번","Say something nice about the person on your left / 왼쪽 사람 칭찬하기","Make your silliest face / 제일 웃긴 표정 짓기"];
-function exampleLadders(st){return[
+const XMAS_LAD=()=>({id:"xmas",name:"Holiday Ladder Game / 홀리데이 사다리타기",prizes:["Lucky Cash Envelope ($40–$50) / 행운의 현금 봉투", "Universal Gift #1 ($10–$15) / 공용 선물 #1", "Scratch-Off Lottery Tickets ($5) / 스크래치 복권 세트", "Coffee or Treat Gift Card ($10) / 커피·디저트 기프트카드", "Festive Stocking Stuffer / 크리스마스 미니 선물 세트"],stops:["Unlock Gift for Mom! / 엄마 선물 개봉하기!", "Unlock Gift for Jin! / 진석 선물 개봉하기!", "Unlock Gift for David! / 데이비드 선물 개봉하기!", "Unlock Gift for Minji! / 민지 선물 개봉하기!", "Unlock Gift for Junghee! / 정희 선물 개봉하기!", "Open Gift #1 / 선물 #1 개봉", "Open Gift #2 / 선물 #2 개봉", "Open Gift #3 / 선물 #3 개봉", "Open Gift #4 / 선물 #4 개봉", "Open Gift #5 / 선물 #5 개봉", "Open Gift #6 / 선물 #6 개봉", "Open Gift #7 / 선물 #7 개봉", "Open Gift #8 / 선물 #8 개봉", "Open Gift #9 / 선물 #9 개봉", "Open Gift #10 / 선물 #10 개봉", "Sing one line of a Christmas carol / 크리스마스 캐롤 한 소절 부르기", "Give a 10-second compliment to Mom / 엄마에게 10초 동안 칭찬하기", "Do a silly holiday pose for a photo / 우스꽝스러운 크리스마스 포즈로 사진 찍기", "Show your best reindeer impression for 5 seconds / 5초 동안 루돌프 흉내 내기", "Give a quick holiday toast to the family / 가족을 위한 짧은 크리스마스 건배사 하기", "Do a 5-second celebratory holiday dance / 5초 동안 신나는 크리스마스 댄스 추기", "Take a sip of your drink / 음료 한 모금 마시기", "Santa's Tax: Everyone else takes a sip! / 산타 세금: 나머지 모두 한 모금 마시기!", "Cheers with the person on your right / 오른쪽 사람과 건배하고 마시기", "Double-Down: Take a drink to skip the wait and move again / 원샷 찬스: 한 모금 마시고 바로 한 번 더 이동!", "Pass: Wait until your next turn / 패스: 다음 차례까지 대기", "Swap ladders with any player / 원하는 사람과 사다리 자리 바꾸기", "Pick a gift for the person on your left / 왼쪽 사람을 위해 트리 아래 선물 하나 고르기", "Hijack! Trade an opened gift with someone else / 뺏기 찬스! 이미 연 선물 하나를 다른 사람과 바꾸기", "Bonus! Give a small treat/scratcher to someone who hasn't won yet / 보너스! 아직 선물 못 받은 사람에게 작은 선물/복권 양보하기"].map(x=>({x,p:0})),ns:6,gp:"luck"});
+function exampleLadders(st){return[XMAS_LAD(),
   {id:"fam",name:"Family prizes / 가족 상품 사다리",prizes:st.prizes.slice(),stops:(st.lstops?String(st.lstops).split("\n").filter(l=>l.trim()):DSTOPS).map(rowFromLine),ns:ci(st.lns??2,0,MAXSTOPS),hide:true},
   {id:"mis",name:"Mission ladder / 미션 사다리",prizes:["Pick tonight's dessert / 오늘 디저트 고르기","No dishes tonight / 오늘 설거지 면제","Choose the next game / 다음 게임 고르기","₩5,000","Hugs from everyone / 모두에게 포옹 받기"],stops:MISSIONS.map(x=>({x,p:0})).concat([{x:"Bonus point / 보너스 1점",p:1},{x:"Oops! / 앗!",p:-1}]),ns:4,hide:true}]}
 const ladName=L=>P(splitBi(L.name))||P(T.lp_untitled);
@@ -3103,14 +3135,14 @@ function newLad(L){const n=N(),r=[],ROWS=rowsFor(L.ns);for(let row=0;row<ROWS;ro
   for(let c=0;c<n-1;c++)if(!r.some(x=>x[1]===c)){for(let tries=0;tries<30;tries++){const row=Math.random()*ROWS|0;if(!r.some(x=>x[0]===row&&Math.abs(x[1]-c)<=1)){r.push([row,c]);break}}}
   const st=stopsOf(L),stops=[];if(st.length){let bag=[];for(const b of bands(ci(L.ns,0,MAXSTOPS),ROWS))for(let c=0;c<n;c++){if(!bag.length)bag=shuffle([...st.keys()]);stops.push({b,c,k:bag.pop()})}}
   const pz=(L.prizes||[]).map(p=>String(p).trim()).filter(Boolean);
-  return{n,pid:L.id,name:L.name,rungs:r,done:[],ord:shuffle(Array.from({length:n},(_,i)=>i)),hide:false,stops,st,pz,ns:ci(L.ns,0,MAXSTOPS),rows:ROWS,gp:L.gp==='pick'?'pick':'luck',sord:Array.from({length:n},(_,i)=>i),lane:{},add:{},xr:[],cand:{},bon:shuffle(Array.from({length:n},(_,k)=>BONK[k%BONK.length]))}}
+  return{n,pid:L.id,name:L.name,rungs:r,done:[],ord:shuffle(Array.from({length:n},(_,i)=>i)),hide:false,stops,st,pz,ns:ci(L.ns,0,MAXSTOPS),rows:ROWS,gp:L.gp==='pick'?'pick':'luck',sord:shuffle(Array.from({length:n},(_,i)=>i)),prog:{},lane:{},add:{},xr:[],cand:{},bon:shuffle(Array.from({length:n},(_,k)=>BONK[k%BONK.length]))}}
 function ladPrize(slot){const k=S.lad.ord[slot];const p=(S.lad.pz?.[k]||"").trim();return p?P(splitBi(p)):pick(T.dud)}
 function trace(i){const ROWS=LROWS();let c=S.lad.lane?.[i]??i;const pts=[[c,-1]],cols=[];for(let r=0;r<ROWS;r++){if(S.lad.rungs.some(x=>x[0]===r&&x[1]===c)){pts.push([c,r],[c+1,r]);c++}else if(S.lad.rungs.some(x=>x[0]===r&&x[1]===c-1)){pts.push([c,r],[c-1,r]);c--}cols.push(c)}pts.push([c,ROWS]);return{end:c,pts,cols}}
 const myStops=i=>{const tr=trace(i);return(S.lad.stops||[]).filter(s=>tr.cols[s.b]===s.c).sort((a,b)=>a.b-b.b)};
 let ladBusy=false,ladAnim=null,lstage="pick",ladNext=null,led=null,lstep=1;
 const ladLive=()=>S.lad&&S.lad.st&&S.lad.n===N();
 const ladInProgress=()=>ladLive()&&(S.lad.done.length>0||Object.keys(S.lad.lane||{}).length>0)&&S.lad.done.length<S.lad.n;
-function ladMig(){const L=S.lad;if(!L||L.lane)return;const id=Array.from({length:L.n},(_,i)=>i);L.sord=id;L.lane=Object.fromEntries(id.map(i=>[i,i]));L.add=Object.fromEntries(id.map(i=>[i,null]));L.xr=[];L.cand={};L.hide=false;L.bon=L.bon||shuffle(id.map(k=>BONK[k%BONK.length]))}
+function ladMig(){const L=S.lad;if(L&&!L.prog)L.prog={};if(!L||L.lane)return;const id=Array.from({length:L.n},(_,i)=>i);L.sord=id;L.lane=Object.fromEntries(id.map(i=>[i,i]));L.add=Object.fromEntries(id.map(i=>[i,null]));L.xr=[];L.cand={};L.hide=false;L.bon=L.bon||shuffle(id.map(k=>BONK[k%BONK.length]))}
 /* bottom bonuses for the "top scorer picks" version */
 const BONK=["x2","p3","st","p2","z","p1","m1"];
 const BON={x2:["Double your points!","점수 2배!"],p3:["+3 bonus points","보너스 3점"],p2:["+2 bonus points","보너스 2점"],p1:["+1 bonus point","보너스 1점"],z:["Safe! No change","무사 통과!"],m1:["Oops! −1 point","앗! 1점 감점"],st:["Steal 1 point from the leader","1등에게서 1점 뺏기"]};
@@ -3118,7 +3150,7 @@ const BONI={x2:"×2",p3:"+3",p2:"+2",p1:"+1",z:"0",m1:"−1",st:"⇄1"};
 function applyBonus(i,k){const s=S.scores[i];if(k==="x2"){const d=Math.max(0,s);if(d)addPts(i,d);return d}const m={p3:3,p2:2,p1:1,z:0,m1:-1}[k];if(m!=null){if(m)addPts(i,m);return m}
   if(k==="st"){let L=-1;S.scores.forEach((v,j)=>{if(j!==i&&v>0&&(L<0||v>S.scores[L]))L=j});if(L>=0)addPts(L,-1);addPts(i,1);return 1}return 0}
 /* whose turn: setup (lane, then one extra rung or skip) for each player, then the run */
-function ladTurn(){const L=S.lad;for(const p of L.sord){if(L.lane[p]==null)return{k:"lane",p};if(!(p in L.add))return{k:"add",p}}const p=L.sord.find(q=>!L.done.includes(q));return p==null?{k:"end"}:{k:"go",p}}
+function ladTurn(){const L=S.lad;for(const p of L.sord){if(L.lane[p]==null)return{k:"lane",p};if(!(p in L.add))return{k:"add",p}}let p=null;for(const q of L.sord)if(!L.done.includes(q)&&(p==null||(L.prog[q]||0)<(L.prog[p]||0)))p=q;return p==null?{k:"end"}:{k:"go",p}}
 function ladCands(p){const L=S.lad;if(L.cand[p])return L.cand[p];const R=LROWS(),n=L.n,ok=[];for(let r=0;r<R;r++)for(let c=0;c<n-1;c++)if(!L.rungs.some(x=>x[0]===r&&Math.abs(x[1]-c)<=1))ok.push([r,c]);
   const pick4=[],usedR=new Set();for(const sp of shuffle(ok)){if(pick4.length>=4)break;if(usedR.has(sp[0]))continue;usedR.add(sp[0]);pick4.push(sp)}return L.cand[p]=pick4}
 R.ladder=()=>{ladMig();if(lstage==="edit"&&led)ladEdit();else if(lstage==="play"&&ladLive())(S.lad.pk?ladPicks():ladBoard());else{lstage="pick";ladPick()}if(view==="ladder")renderSB()};
@@ -3175,7 +3207,7 @@ function ladBoard(){const n=N(),L=S.lad,tu=ladTurn();
   let card="";const kick=`<div class="kick">${esc(P(splitBi(L.name)))}</div>`;
   if(tu.k==="lane")card=`<span class="pill">${esc(P(T.ls_step))} ${L.sord.indexOf(tu.p)+1} / ${n}</span><div class="tx">${kick}${H(nmT("ls_lane",tu.p),T.ls_lanesub)}</div><div class="bar"><button class="gold big" id="lauto">🎲 ${t("ls_auto")}</button><button id="lquick">${t("ls_quick")}</button></div>`;
   else if(tu.k==="add")card=`<span class="pill">${esc(P(T.ls_step))} ${L.sord.indexOf(tu.p)+1} / ${n}</span><div class="tx">${kick}${H(nmT("ls_add",tu.p),T.ls_addsub)}</div><div class="bar"><button class="big" id="lskip">${t("ls_skip")}</button><button id="lquick">${t("ls_quick")}</button></div>`;
-  else if(tu.k==="go")card=`<span class="pill">▶ ${L.done.length+1} / ${n}</span><div class="tx">${kick}${H(nmT("ls_go",tu.p),T.ls_gosub)}</div><div class="bar"><button class="pri big xl" id="lgo">▶ ${t("ls_gobtn")}</button></div>`;
+  else if(tu.k==="go")card=`<span class="pill">${esc(P(T.ls_round))} ${(L.prog[tu.p]||0)+1}</span><div class="tx">${kick}${H(nmT("ls_go",tu.p),T.ls_gosub)}</div><div class="bar"><button class="pri big xl" id="lgo">▶ ${t("ls_gobtn")}</button></div>`;
   else card=`<span class="pill">🏁</span><div class="tx">${kick}${H(T.ls_end,isPk()&&L.pz.length?T.ls_endpk:T.ls_endsub)}</div><div class="bar">${isPk()&&L.pz.length?`<button class="gold big" id="lpk">👑 ${t("l_pickgo")}</button>`:""}<button class="${isPk()&&L.pz.length?"":"pri big"}" id="lnew2">${t("l_again")}</button></div>`;
   $("view").innerHTML=`<div class="v board"><div class="stepc">${card}</div>
   <div class="lgrid" id="ltop" style="--n:${n}"></div><div class="lfig" id="lfig" style="min-height:${240+L.ns*22}px"><span class="bow l">🎀</span><span class="bow r">🎀</span><svg id="lsvg"></svg></div>
@@ -3196,7 +3228,7 @@ function ladBoard(){const n=N(),L=S.lad,tu=ladTurn();
   $("lnew").onclick=again;$("lnew2")&&($("lnew2").onclick=again);
   $("lpick").onclick=()=>{if(ladBusy)return;lstage="pick";SND.whoosh();R.ladder()};
   $("lpk")&&($("lpk").onclick=()=>{if(L.porder){L.pk=true;save();SND.whoosh();R.ladder()}else pickStart()});
-  ladRO.disconnect();ladRO.observe($("lfig"))}
+  ladRO.disconnect();ladRO.observe($("lfig"));pushPresence()}
 const ladRO=new ResizeObserver(()=>{if(!ladBusy&&$("lsvg"))ladDraw()});
 function ladTop(){const L=S.lad,tu=ladTurn(),own={};for(const [p,c] of Object.entries(L.lane))own[c]=+p;
   $("ltop").innerHTML=Array.from({length:L.n},(_,c)=>{const i=own[c];if(i!=null)return`<button class="lp${L.done.includes(i)?" done":""}${tu.p===i?" turn":""}" data-t="${i}">${av(i)}<span>${esc(nm(i))}</span></button>`;
@@ -3211,19 +3243,28 @@ function ladBot(){const ends={};for(const i of S.lad.done)ends[trace(i).end]=i;
 function ladGeom(){const ROWS=LROWS(),s=$("lsvg");const W=s.clientWidth,H=s.clientHeight,n=N();return{W,H,X:c=>W*(c+.5)/n,Y:r=>r<0?0:r>=ROWS?H:H*(r+.5)/ROWS}}
 const stopY=(Y,b)=>(Y(b)+Y(b+1))/2;
 function stopsSvg(){const {X,Y}=ladGeom();const owner={};for(const i of S.lad.done)for(const s of myStops(i))owner[s.b+":"+s.c]=i;
+  for(const i of S.lad.sord||[]){const p=S.lad.prog?.[i]||0;if(p&&!S.lad.done.includes(i))for(const s of myStops(i).slice(0,p))owner[s.b+":"+s.c]=i}
   return(S.lad.stops||[]).map(s=>{const o=owner[s.b+":"+s.c];return stopMark(s,o==null?null:o,stopIt(s),X,Y)}).join("")}
 function stopMark(s,o,it,X,Y){const x=X(s.c),y=stopY(Y,s.b),open=o!=null,lab=open?stopIcon(it):"?",r=Math.max(10,Math.min(17,(Y(1)-Y(0))*.42));
   if(!open&&FEST()){const f=v=>v.toFixed(1);return`<g class="stp" id="st-${s.b}-${s.c}"><rect x="${f(x-r)}" y="${f(y-r*.75)}" width="${f(2*r)}" height="${f(1.6*r)}" rx="${f(r*.22)}" fill="#d62839" stroke="#fff5ea" stroke-width="2.5"/><rect x="${f(x-r*.17)}" y="${f(y-r*.75)}" width="${f(r*.34)}" height="${f(1.6*r)}" fill="#f2c14e"/><rect x="${f(x-r)}" y="${f(y-r*.12)}" width="${f(2*r)}" height="${f(r*.3)}" fill="#f2c14e"/><ellipse cx="${f(x-r*.36)}" cy="${f(y-r*.95)}" rx="${f(r*.4)}" ry="${f(r*.25)}" fill="#f2c14e"/><ellipse cx="${f(x+r*.36)}" cy="${f(y-r*.95)}" rx="${f(r*.4)}" ry="${f(r*.25)}" fill="#f2c14e"/></g>`}
   return`<g class="stp${open?" open":""}" id="st-${s.b}-${s.c}"><circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${open?col(o):"#ffc93c"}" stroke="#fff5ea" stroke-width="3"/><text x="${x}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" font-family="Black Han Sans,sans-serif" font-size="${(r*(lab.length>1?.8:1)).toFixed(1)}" fill="#14070a">${esc(lab)}</text></g>`}
-function ladDraw(extra=""){const s=$("lsvg");if(!s)return;const {W,H,X,Y}=ladGeom();if(!W)return;const n=N();let h=`<defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+function ladDraw(extra="",skip=-1){const s=$("lsvg");if(!s)return;const {W,H,X,Y}=ladGeom();if(!W)return;const n=N();let h=`<defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
   for(let c=0;c<n;c++)h+=`<line x1="${X(c)}" y1="0" x2="${X(c)}" y2="${H}" stroke="#fff5ea" stroke-opacity=".75" stroke-width="6" stroke-linecap="round"/>`;
   const shown=new Set();if(S.lad.hide){for(const i of S.lad.done){const p=trace(i).pts;for(let k=1;k<p.length;k++)if(p[k][1]===p[k-1][1])shown.add(p[k][1]+":"+Math.min(p[k][0],p[k-1][0]))}}
   const xr={};for(const [r,c,p] of (S.lad.xr||[]))xr[r+":"+c]=p;
   for(const [r,c] of S.lad.rungs)if(xr[r+":"+c]!=null)h+=`<line x1="${X(c)}" y1="${Y(r)}" x2="${X(c+1)}" y2="${Y(r)}" stroke="${col(xr[r+":"+c])}" stroke-width="9" stroke-linecap="round"/><circle cx="${(X(c)+X(c+1))/2}" cy="${Y(r)}" r="9" fill="${col(xr[r+":"+c])}" stroke="#fff" stroke-width="2.5"/>`;
   else if(!S.lad.hide||shown.has(r+":"+c))h+=`<line x1="${X(c)}" y1="${Y(r)}" x2="${X(c+1)}" y2="${Y(r)}" stroke="#fff5ea" stroke-opacity=".75" stroke-width="6" stroke-linecap="round"/>`;
-  const tu=ladTurn();if(tu.k==="add")for(const [r,c] of ladCands(tu.p)){const mx=(X(c)+X(c+1))/2,y=Y(r);h+=`<g class="cand" data-add="${r}:${c}"><line x1="${X(c)}" y1="${y}" x2="${X(c+1)}" y2="${y}" stroke="${FEST()?"#f2c14e":"#ffc93c"}" stroke-width="7" stroke-dasharray="10 9" stroke-linecap="round"/><line x1="${X(c)}" y1="${y}" x2="${X(c+1)}" y2="${y}" stroke="transparent" stroke-width="34"/><circle cx="${mx}" cy="${y}" r="17" fill="#f2c14e" stroke="#fff" stroke-width="3"/><text x="${mx}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" font-family="Black Han Sans,sans-serif" font-size="30" fill="#14070a">+</text></g>`}
+  const tu=ladTurn();if(tu.k==="add")for(const [ci_,[r,c]] of ladCands(tu.p).entries()){const mx=(X(c)+X(c+1))/2,y=Y(r);h+=`<g class="cand" data-add="${r}:${c}"><line x1="${X(c)}" y1="${y}" x2="${X(c+1)}" y2="${y}" stroke="${FEST()?"#f2c14e":"#ffc93c"}" stroke-width="7" stroke-dasharray="10 9" stroke-linecap="round"/><line x1="${X(c)}" y1="${y}" x2="${X(c+1)}" y2="${y}" stroke="transparent" stroke-width="34"/><circle cx="${mx}" cy="${y}" r="17" fill="#f2c14e" stroke="#fff" stroke-width="3"/><text x="${mx}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" font-family="Black Han Sans,sans-serif" font-size="24" fill="#14070a">${ci_+1}</text></g>`}
   for(const i of S.lad.done)h+=`<path d="${ladPath(i)}" fill="none" stroke="${col(i)}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)"/>`;
-  s.innerHTML=h+extra.replace(/<circle id="lc"[^>]*\/>/,"")+stopsSvg()+(extra.match(/<circle id="lc"[^>]*\/>/)||[""])[0]}
+  let toks="";for(const i of S.lad.sord||[]){const p=S.lad.prog?.[i]||0;if(i===skip||!p||S.lad.done.includes(i))continue;const D=ladDist(i),d=D.stops[p-1]?.d;if(d==null)continue;
+    h+=`<path d="${ladPath(i)}" fill="none" stroke="${col(i)}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)" stroke-dasharray="${d.toFixed(1)} ${(D.L+60).toFixed(0)}"/>`;const [x,y]=ptAt(D.pts,d);toks+=tokSvg(i,x,y)}
+  s.innerHTML=h+extra.replace(/<circle id="lc"[^>]*\/>/,"")+stopsSvg()+toks+(extra.match(/<circle id="lc"[^>]*\/>/)||[""])[0]}
+function ladDist(i){const tr=trace(i),{X,Y}=ladGeom(),pts=tr.pts.map(([c,r])=>[X(c),Y(r)]);let L=0;const seg=[];
+  for(let k=1;k<pts.length;k++){const d=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);seg.push({s:L,h:pts[k][1]===pts[k-1][1]});L+=d}
+  const stops=myStops(i).map(s=>{const y=stopY(Y,s.b);let a=0;for(let k=1;k<pts.length;k++){const [x0,y0]=pts[k-1],[x1,y1]=pts[k],d=Math.hypot(x1-x0,y1-y0);if(x1===x0&&y0<=y&&y<=y1)return{s,d:a+(y-y0)};a+=d}return{s,d:L}});
+  return{pts,L,seg,stops}}
+function ptAt(pts,d){for(let k=1;k<pts.length;k++){const [x0,y0]=pts[k-1],[x1,y1]=pts[k],l=Math.hypot(x1-x0,y1-y0);if(d<=l)return[x0+(x1-x0)*d/(l||1),y0+(y1-y0)*d/(l||1)];d-=l}return pts[pts.length-1]}
+const tokSvg=(i,x,y)=>`<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="19" fill="${col(i)}" stroke="#fff" stroke-width="4" filter="url(#gl)"/><text x="${x.toFixed(1)}" y="${(y+1).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-family="Black Han Sans,sans-serif" font-size="18" fill="#14070a">${esc(ini(nm(i)))}</text></g>`;
 function ladPath(i){const {X,Y}=ladGeom();return trace(i).pts.map(([c,r],k)=>(k?"L":"M")+X(c).toFixed(1)+" "+Y(r).toFixed(1)).join("")}
 /* top scorer picks: order by score (ties shuffled), each player taps a prize */
 function pickStart(){const tie=shuffle(Array.from({length:N()},(_,i)=>i));S.lad.porder=tie.sort((a,b)=>S.scores[b]-S.scores[a]);S.lad.picks={};S.lad.pk=true;save();ac();SND.drum(1);R.ladder()}
@@ -3244,33 +3285,29 @@ function ladPicks(){const L=S.lad,ord=L.porder||[],taken={};for(const [i,k] of O
   $("pknew")&&($("pknew").onclick=()=>{L.pk=false;const LL=ladById(L.pid)||{id:L.pid,name:L.name,prizes:L.pz,stops:L.st.map(s=>({x:s.t[0]===s.t[1]?s.t[0]:s.t.join(" / "),p:s.pts})),ns:L.ns,hide:L.hide,gp:L.gp};S.lad=newLad(LL);save();SND.whoosh();R.ladder()});
   $("pkother")&&($("pkother").onclick=()=>{L.pk=false;save();lstage="pick";SND.whoosh();R.ladder()})}
 /* pause on a stop: big card on screen, points added automatically */
-function giftPop({i,kick,title,pts,icon="🎁",btn,tone=0,sub=""}){return new Promise(res=>{let g=$("gift");if(!g){g=document.createElement("div");g.id="gift";g.hidden=true;document.body.appendChild(g)}
+let giftNow=null;
+function giftPop({i,kick,title,pts,icon="🎁",btn,tone=0,sub=""}){return new Promise(res=>{giftNow={i,title};pushPresence();let g=$("gift");if(!g){g=document.createElement("div");g.id="gift";g.hidden=true;document.body.appendChild(g)}
   const tt=S.lang==="both"&&title[0]&&title[1]&&title[0]!==title[1]?`<b>${esc(title[0])}</b><b class="ko">${esc(title[1])}</b>`:`<b>${esc(pick(title))}</b>`;
   g.innerHTML=`<div class="gcard" id="gcard"><div class="gk">${esc(P(kick))}</div><div class="gvis">${av(i)}<div class="gbox"><span>${icon}</span></div></div>
     <div class="grev"><div class="gwho">${esc(P(T.g_land.map(x=>x.replace("{n}",nm(i)))))}</div><div class="gtt">${tt}</div>${pts?`<div class="gpts ${pts>0?"up":"dn"}">${pts>0?"+":"−"}${Math.abs(pts)} ${esc(P(T.pts))}</div>`:""}${sub?`<div class="gsub">${sub}</div>`:""}</div>
     <button class="pri big xl" id="gnext">▶ ${t(btn)}</button></div>`;
   g.hidden=false;ac();SND.drum(.75);
   const tm=setTimeout(()=>{const c=$("gcard");if(!c)return;c.classList.add("open");if(tone<0)SND.oops();else if(tone>0){SND.fan();confetti(110)}else{SND.ding();SND.coin();confetti(50)}$("gnext").focus()},800);
-  $("gnext").onclick=()=>{clearTimeout(tm);g.hidden=true;g.innerHTML="";res()}})}
+  $("gnext").onclick=()=>{clearTimeout(tm);g.hidden=true;g.innerHTML="";giftNow=null;pushPresence();res()}})}
 function stopHit(i,s,auto){const it=stopIt(s);if(!it)return Promise.resolve();
   const el=$("st-"+s.b+"-"+s.c);if(el){const {X,Y}=ladGeom();el.outerHTML=stopMark(s,i,it,X,Y)}
   if(it.pts)addPts(i,it.pts);
   const title=(it.t[0]||it.t[1])?it.t:[stopText(it),stopText(it)];
-  return giftPop({i,kick:T.g_stop,title,pts:it.pts,icon:"🎁",btn:"g_cont",tone:it.pts<0?-1:0})}
-function ladGo(i,auto){return new Promise(res=>{if(ladBusy||S.lad.done.includes(i)){res();return}ac();ladBusy=true;
-  const tr=trace(i),{X,Y}=ladGeom(),pts=tr.pts.map(([c,r])=>[X(c),Y(r)]);
-  ladDraw(`<path id="lp" d="${ladPath(i)}" fill="none" stroke="${col(i)}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"/><circle id="lc" r="14" fill="${col(i)}" stroke="#fff" stroke-width="4" filter="url(#gl)"/>`);
-  const path=$("lp"),dot=$("lc"),L=path.getTotalLength();
-  const segs=[];let acc=0;for(let k=1;k<pts.length;k++){const d=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);segs.push({s:acc,h:pts[k][1]===pts[k-1][1],r:tr.pts[k][1],c:Math.min(tr.pts[k][0],tr.pts[k-1][0])});acc+=d}
-  /* distance along the path to each of this player's stops */
-  const stops=myStops(i).map(s=>{const y=stopY(Y,s.b);let a=0;for(let k=1;k<pts.length;k++){const [x0,y0]=pts[k-1],[,y1]=pts[k],d=Math.hypot(pts[k][0]-x0,y1-y0);if(pts[k][0]===x0&&y0<=y&&y<=y1)return{s,d:a+(y-y0)};a+=d}return{s,d:L}});
-  const dur=RM.matches?10:Math.min(5200,2600+L*1.2);const t0=performance.now();let si=-1,paused=0,ns=0;
-  const step=now=>{if(!$("lp")){ladBusy=false;res();return}const p=Math.min(1,(now-t0-paused)/dur),e=p<.5?2*p*p:1-(-2*p+2)**2/2;let l=e*L;
-    const hit=ns<stops.length&&l>=stops[ns].d;if(hit)l=stops[ns].d;
-    path.setAttribute("stroke-dashoffset",String(1000*(1-l/L)));const pt=path.getPointAtLength(l);dot.setAttribute("cx",pt.x);dot.setAttribute("cy",pt.y);
-    let k=segs.findIndex((s,j)=>l>=s.s&&(j===segs.length-1||l<segs[j+1].s));if(k!==si){si=k;if(segs[k]?.h){SND.tick();if(S.lad.hide){const {X,Y}=ladGeom();const s=segs[k];const ln=document.createElementNS("http://www.w3.org/2000/svg","line");ln.setAttribute("x1",X(s.c));ln.setAttribute("x2",X(s.c+1));ln.setAttribute("y1",Y(s.r));ln.setAttribute("y2",Y(s.r));ln.setAttribute("stroke","#fff5ea");ln.setAttribute("stroke-opacity",".75");ln.setAttribute("stroke-width","6");ln.setAttribute("stroke-linecap","round");$("lsvg").insertBefore(ln,path)}}else SND.tock()}
-    if(hit){const so=stops[ns++],t1=performance.now();stopHit(i,so.s,auto).then(()=>{paused+=performance.now()-t1;if(view!=="ladder"||lstage!=="play"||!$("lp")){ladBusy=false;res();return}ladAnim=requestAnimationFrame(step)});return}
-    if(p<1){ladAnim=requestAnimationFrame(step);return}
+  return giftPop({i,kick:T.g_stop,title,pts:it.pts,icon:"🎁",btn:"g_next",tone:it.pts<0?-1:0})}
+function ladGo(i){return new Promise(res=>{if(ladBusy||S.lad.done.includes(i)||S.lad.lane?.[i]==null){res();return}ac();ladBusy=true;
+  const D=ladDist(i),p=S.lad.prog[i]||0,d0=p?D.stops[p-1].d:0,fin=p>=D.stops.length,d1=fin?D.L:D.stops[p].d,tr=trace(i);
+  ladDraw(`<path id="lp" d="${ladPath(i)}" fill="none" stroke="${col(i)}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)" stroke-dasharray="${d0} ${D.L+60}"/><circle id="lc" r="16" fill="${col(i)}" stroke="#fff" stroke-width="4" filter="url(#gl)"/>`,i);
+  const path=$("lp"),dot=$("lc");const dur=RM.matches?10:Math.min(4200,900+(d1-d0)*2.4);const t0=performance.now();let si=-1;
+  const step=now=>{if(!$("lp")){ladBusy=false;res();return}const q=Math.min(1,(now-t0)/dur),e=q<.5?2*q*q:1-(-2*q+2)**2/2;const l=d0+(d1-d0)*e;
+    path.setAttribute("stroke-dasharray",`${l.toFixed(1)} ${D.L+60}`);const [x,y]=ptAt(D.pts,l);dot.setAttribute("cx",x);dot.setAttribute("cy",y);
+    const k=D.seg.findIndex((s,j)=>l>=s.s&&(j===D.seg.length-1||l<D.seg[j+1].s));if(k!==si){si=k;if(D.seg[k]?.h)SND.tick();else SND.tock()}
+    if(q<1){ladAnim=requestAnimationFrame(step);return}
+    if(!fin){S.lad.prog[i]=p+1;save();ladBusy=false;stopHit(i,D.stops[p].s).then(()=>{if(view==="ladder"&&lstage==="play")ladBoard();res()});return}
     S.lad.done.push(i);save();ladBusy=false;ladTop();ladBot();ladDraw();
     const last=S.lad.done.length>=N(),btn=last?"g_done":"g_next";let pr;
     if(isPk()){const k=S.lad.bon[tr.end],d=applyBonus(i,k);pr=giftPop({i,kick:T.g_bonus,title:BON[k],pts:d,icon:"👑",btn,tone:d<0?-1:d>0?1:0})}
@@ -3310,6 +3347,47 @@ function wGo(){const it=wItems();if(!it.length||wSpin)return;ac();wSpin=true;$("
     if(S.wrm){S.wout.push(it[k]);save();setTimeout(()=>{if(view==="wheel")wDraw()},1500)}else wDraw()};
   requestAnimationFrame(step)}
 
+/* ---------- picture reveal ---------- */
+const PXD=[["🐘","Elephant","코끼리"],["🍕","Pizza","피자"],["🎄","Christmas tree","크리스마스 트리"],["⛄","Snowman","눈사람"],["🚗","Car","자동차"],["🐶","Dog","강아지"],["🍉","Watermelon","수박"],["🎸","Guitar","기타"],["🦒","Giraffe","기린"],["🍔","Hamburger","햄버거"],["🌻","Sunflower","해바라기"],["🚀","Rocket","로켓"],["🐧","Penguin","펭귄"],["🍩","Donut","도넛"],["🎅","Santa","산타"],["🦊","Fox","여우"],["🍓","Strawberry","딸기"],["⚽","Soccer ball","축구공"],["🐢","Turtle","거북이"],["🍜","Ramen","라면"],["🦄","Unicorn","유니콘"],["🏰","Castle","성"],["🐙","Octopus","문어"],["🍙","Rice ball","주먹밥"],["🎁","Present","선물"],["🧸","Teddy bear","곰인형"],["🐯","Tiger","호랑이"],["🍦","Ice cream","아이스크림"],["🚲","Bicycle","자전거"],["🦀","Crab","게"],["🐼","Panda","판다"],["🍌","Banana","바나나"],["🎂","Birthday cake","생일 케이크"],["✈️","Airplane","비행기"],["🦋","Butterfly","나비"],["🍎","Apple","사과"],["🐳","Whale","고래"],["🌈","Rainbow","무지개"],["🦁","Lion","사자"],["🍗","Fried chicken","치킨"]];
+let PIX=[];try{PIX=JSON.parse(localStorage.getItem("fgn26pix")||"[]");if(!Array.isArray(PIX))PIX=[]}catch(e){PIX=[]}
+function pxSavePix(){try{localStorage.setItem("fgn26pix",JSON.stringify(PIX))}catch(e){toast(tp("px_full"))}}
+function pxLoadFile(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=360,sc=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.82))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(f)})}
+function pxDeck(){const d=PIX.filter(x=>x.img).map(x=>({img:x.img,t:splitBi(x.n||"?")}));if(S.pxBuilt!==false||!d.length)for(const [e,en,ko] of PXD)d.push({e,t:[en,ko]});return d}
+const PXLV=[4,6,8,11,15,20,27,36,50,70,0];
+let pxPh="ready",pxLv=0,pxT=0,pxR=0,pxOpt=[],pxWrong=new Set(),pxAw=new Set(),pxStamp={},pxWorth=3,pxSrcC=null,pxFor=-1;
+const pxPts=lv=>lv<=3?3:lv<=6?2:1;
+function pxCur(){const D=pxDeck();if(!Array.isArray(S.pxord)||S.pxord.length!==D.length){S.pxord=shuffle(D.map((_,i)=>i));S.pxi=0}S.pxi=ci(S.pxi||0,0,D.length-1);return{D,k:S.pxord[S.pxi]}}
+function pxOptsFor(D,k){if(pxFor===pxR+"_"+k&&pxOpt.length)return pxOpt;const same=D.map((_,i)=>i).filter(i=>i!==k&&(!!D[i].img)===(!!D[k].img));const other=D.map((_,i)=>i).filter(i=>i!==k&&!same.includes(i));
+  const tl=o=>pxT_(D,o)[0].toLowerCase(),pool=shuffle(same).concat(shuffle(other)).concat(shuffle(PXD.map((_,j)=>"x"+j))).filter((o,j,a)=>a.findIndex(x=>tl(x)===tl(o))===j&&tl(o)!==tl(k));pxOpt=shuffle([k,...pool.slice(0,5)]);pxFor=pxR+"_"+k;return pxOpt}
+const pxT_=(D,o)=>typeof o==="string"?PXD[+o.slice(1)].slice(1,3):D[o].t;
+function pxSource(it,cb){const c=document.createElement("canvas");c.width=c.height=512;const g=c.getContext("2d");
+  if(it.img){const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height);g.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,512,512);cb(c)};im.src=it.img;return}
+  const hue=[...it.t[0]].reduce((a,ch)=>a+ch.charCodeAt(0),0)%360;const gr=g.createLinearGradient(0,0,512,512);gr.addColorStop(0,`hsl(${hue},70%,72%)`);gr.addColorStop(1,`hsl(${(hue+50)%360},65%,52%)`);g.fillStyle=gr;g.fillRect(0,0,512,512);
+  g.font='360px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';g.textAlign="center";g.textBaseline="middle";g.fillText(it.e,256,282);cb(c)}
+function pxDraw(){const cv=$("pxc");if(!cv||!pxSrcC)return;const g=cv.getContext("2d"),W=cv.width,n=PXLV[Math.min(pxLv,PXLV.length-1)];
+  if(!n||pxPh==="shown"){g.imageSmoothingEnabled=true;g.drawImage(pxSrcC,0,0,W,W);return}
+  const tc=document.createElement("canvas");tc.width=tc.height=n;const tg=tc.getContext("2d");tg.imageSmoothingEnabled=true;tg.drawImage(pxSrcC,0,0,n,n);g.imageSmoothingEnabled=false;g.drawImage(tc,0,0,n,n,0,0,W,W)}
+R.pixel=()=>{const {D,k}=pxCur(),it=D[k],opts=pxOptsFor(D,k);const OC=["#e8283c","#2f6fe0","#e0a100","#16a35a","#9b4dff","#ff7a1a"];
+  pxWorth=pxPh==="shown"?pxWorth:pxPts(pxLv);
+  $("view").innerHTML=`<div class="v board pxw"><div class="pxtop"><span>${esc(P(T.px_pic))} <b>${S.pxi+1}</b> / ${D.length}${phoneCount()?` · 📱 ${esc(P(T.px_phone))}`:""}</span><span class="pxworth" id="pxw">${pxPh==="shown"?"✓":esc(P(T.px_worth.map(x=>x.replace("{n}",pxWorth))))}</span></div>
+  <div class="pxmain"><div class="pxpic"><canvas id="pxc" width="640" height="640"></canvas>${pxPh==="ready"?`<div class="pxq">?</div>`:""}</div>
+  <div class="pxopts" id="pxopts">${opts.map((o,j)=>`<button class="opt${pxPh==="shown"?(o===k?" yes":" no"):pxWrong.has(o)?" wrong":""}" style="--oc:${OC[j]}" data-px="${o}"><b>${"ABCDEF"[j]}</b><span>${B(pxT_(D,o))}</span></button>`).join("")}</div></div>
+  <div class="award" id="pxaw" ${pxPh==="shown"?"":"hidden"}><span style="font-weight:700;color:var(--mute)">${esc(tp("px_who"))} (+${pxWorth})</span>${S.players.map((_,i)=>`<button class="aw" style="--c:${col(i)}" data-p="${i}" aria-pressed="${pxAw.has(i)}">${av(i)}${esc(nm(i))}</button>`).join("")}</div>
+  <div class="bar">${pxPh==="ready"?`<button class="pri big xl" id="pxgo">▶ ${t("px_start")}</button>`:""}${pxPh==="run"?`<button class="gold big" id="pxshow">${t("px_show")}</button>`:""}${pxPh==="shown"?`<button class="pri big xl" id="pxnext">${t("px_next")} ▶</button>`:""}</div></div>`;
+  pxSrcC=null;pxSource(it,c=>{pxSrcC=c;pxDraw()});
+  $("pxgo")&&($("pxgo").onclick=pxStart);$("pxshow")&&($("pxshow").onclick=pxShow);$("pxnext")&&($("pxnext").onclick=pxNext);
+  $("pxopts").onclick=e=>{const b=e.target.closest("[data-px]");if(!b||pxPh!=="run")return;const o=/^x/.test(b.dataset.px)?b.dataset.px:+b.dataset.px;if(o===k)pxShow();else if(!pxWrong.has(o)){pxWrong.add(o);b.classList.add("wrong");SND.buzz()}};
+  $("pxaw").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const i=+b.dataset.p;if(pxAw.has(i)){pxAw.delete(i);addPts(i,-pxWorth)}else{pxAw.add(i);addPts(i,pxWorth);confetti(40)}b.setAttribute("aria-pressed",pxAw.has(i))};
+  pushPresence()};
+function pxStart(){ac();pxPh="run";pxLv=0;pxStamp={};SND.whoosh();R.pixel();clearInterval(pxT);
+  pxT=setInterval(()=>{if(view!=="pixel"||pxPh!=="run"){clearInterval(pxT);return}pxLv++;if(pxLv>=PXLV.length-1){pxShow();return}pxDraw();pxLv>=PXLV.length-3?SND.tock():SND.tick();
+    const w=pxPts(pxLv);if(w!==pxWorth){pxWorth=w;const el=$("pxw");if(el)el.textContent=P(T.px_worth.map(x=>x.replace("{n}",w)));SND.pop()}pushPresence()},2300)}
+function pxShow(){clearInterval(pxT);if(pxPh==="shown")return;ac();pxWorth=pxPts(pxLv);pxPh="shown";
+  const {D,k}=pxCur();for(const [i,v] of Object.entries(pxPhoneAns()))if(+v===k&&!pxAw.has(+i)){const pts=pxPts(pxStamp[i]??pxLv);pxAw.add(+i);addPts(+i,pts)}
+  SND.drum(.6);setTimeout(()=>{if(view!=="pixel")return;SND.fan();confetti(120);say([`It's ${D[k].t[0]}!`,`정답은 ${D[k].t[1]}!`])},600);R.pixel()}
+function pxNext(){S.pxi=(S.pxi||0)+1;const D=pxDeck();if(S.pxi>=D.length){S.pxi=0;S.pxord=shuffle(D.map((_,i)=>i))}pxPh="ready";pxLv=0;pxR++;pxWrong=new Set();pxAw=new Set();pxStamp={};pxOpt=[];save();SND.whoosh();R.pixel()}
+function pxPhoneAns(){const out={};for(const pe of peers){const pr=pe.presence||{};if(pr.role!=="player")continue;const i=ci(pr.p,-1,7);if(i<0||i>=N())continue;const a=pr.ans;if(a&&typeof a==="object"&&a.r==="px"+pxR)out[i]=pxOpt[ci(a.v,0,5)]}return out}
+
 /* ---------- trivia ---------- */
 let tShown=false,tAw=new Set(),tLeft=0,tTimer=0;
 function tq(){if(!S.qs.length)return null;if(!Array.isArray(S.qord)||S.qord.length!==S.qs.length||S.qord.some(x=>x>=S.qs.length)){S.qord=shuffle(S.qs.map((_,i)=>i));S.qi=0}S.qi=ci(S.qi,0,S.qs.length-1);return S.qs[S.qord[S.qi]]}
@@ -3348,13 +3426,14 @@ R.charades=()=>{const w=cw();if(!cTimer)cLeft=S.csec;
   $("csec").onclick=e=>{const b=e.target.closest("[data-s]");if(!b||cTimer)return;S.csec=+b.dataset.s;save();R.charades()};
   $("caw").onclick=e=>{const b=e.target.closest("[data-p]");if(b){addPts(+b.dataset.p,1);confetti(40)}}};
 function cRing(){const a=$("carc");if(!a)return;a.setAttribute("stroke-dashoffset",String(326.7*(1-cLeft/S.csec)));a.setAttribute("stroke",cLeft<=10?"#ff5468":"#ffc93c");$("ct").textContent=Math.max(0,cLeft);$("cring").classList.toggle("low",cLeft<=10&&cLeft>0)}
-function stopTimers(){clearInterval(tTimer);tTimer=0;clearInterval(cTimer);cTimer=0;if(ladAnim){cancelAnimationFrame(ladAnim);ladAnim=null;ladBusy=false}}
+function stopTimers(){clearInterval(pxT);if(pxPh==="run")pxPh="ready";clearInterval(tTimer);tTimer=0;clearInterval(cTimer);cTimer=0;if(ladAnim){cancelAnimationFrame(ladAnim);ladAnim=null;ladBusy=false}}
 
 /* ---------- live mind games (host on TV, players on phones or pass-and-play) ---------- */
 /* sign-in-free phone link for the copy hosted outside Claude: PeerJS (WebRTC) */
 const PEERMODE=!(window.claude&&window.claude.use)&&typeof window.Peer==="function";
 let NET=null,joinCode="",netState="";
-function onNet(){peers=room?room.peers():[];if(view==="live")renderLive();if(view==="play")renderPhone()}
+function onNet(){peers=room?room.peers():[];netAfter()}
+function netAfter(){if(view==="live")renderLive();if(view==="play")renderPhone();if(wasHost&&view!=="play"){tvActs();if(view==="pixel"&&pxPh==="run")for(const i in pxPhoneAns())if(pxStamp[i]==null)pxStamp[i]=pxLv}}
 function hostCode(){let c="";try{c=localStorage.getItem("fgn26code")||""}catch(e){}if(!/^[A-Z]{4}$/.test(c)){const L="ABCDEFGHJKMNPQRSTUVWXYZ";c=Array.from({length:4},()=>L[Math.random()*L.length|0]).join("");try{localStorage.setItem("fgn26code",c)}catch(e){}}return c}
 function netHost(tries=0){if(NET&&NET.mode==="host")return;if(NET)NET.close();const code=hostCode();netState="wait";
   const pr=new Peer("fgn26-"+code.toLowerCase(),window.FGN_PEER||{}),conns=new Map(),pres=new Map();let own=null;
@@ -3379,7 +3458,20 @@ let roomTried=false,room=null,peers=[],myIdx=null,myAns=null,kpv="";
 try{myIdx=JSON.parse(localStorage.getItem("fgn26me")||"null")}catch(e){}
 const H=()=>S.H;
 function hostSt(){const h=H();return{g:h.g,r:h.r,ph:h.ph,lot:h.lot,co:h.co,res:h.res,msg:h.msg,pl:S.players.map((p,i)=>({n:nm(i),c:col(i)})),sc:S.scores,q:h.g==="quiz"?h.q:null,m:h.g==="minority"?h.m:null,lw:h.g==="liar"&&h.liar?h.liar:null,t:h.t}}
-function pushPresence(){if(!room)return;let p;if(view==="live")p={role:"host",st:hostSt()};else if(view==="play"&&myIdx!=null)p={role:"player",p:myIdx,ans:myAns};else p={role:null};room.presence(p).catch(()=>{})}
+let wasHost=false,myAct=null,actTm=0;const seenActs=new Set();
+function tvInfo(){if(view==="ladder"&&lstage==="play"&&ladLive()){const L=S.lad,tu=ladTurn();return{g:"ladder",k:tu.k,p:tu.p??null,free:tu.k==="lane"?Array.from({length:L.n},(_,c)=>c).filter(c=>!Object.values(L.lane).includes(c)):[],nc:tu.k==="add"?ladCands(tu.p).length:0,pop:giftNow}}
+  if(view==="pixel"){const {D,k}=pxCur();return{g:"pixel",r:pxR,ph:pxPh,opts:pxOpt.map(o=>{try{return pxT_(D,o)}catch(e){return["",""]}}),ok:pxPh==="shown"?pxOpt.indexOf(k):-1}}
+  return{g:view}}
+function pushPresence(){if(!room)return;let p;if(view==="live")p={role:"host",st:hostSt()};else if(view==="play"&&myIdx!=null)p={role:"player",p:myIdx,ans:myAns,act:myAct};else if(wasHost)p={role:"host",st:Object.assign(hostSt(),{v:view,tv:tvInfo(),t:Date.now()})};else p={role:null};room.presence(p).catch(()=>{})}
+/* a phone asks the TV to do the current player's ladder move */
+function tvActs(){for(const pe of peers){const pr=pe.presence||{};if(pr.role!=="player"||!pr.act||typeof pr.act!=="object")continue;const a=pr.act;if(seenActs.has(a.id))continue;seenActs.add(a.id);if(Math.abs(Date.now()-(+a.at||0))>30000)continue;tvAct(ci(pr.p,-1,7),String(a.a),+a.v)}}
+function tvAct(i,a,v){if(view!=="ladder"||lstage!=="play"||!ladLive()||i<0)return;const L=S.lad,tu=ladTurn();
+  if(a==="cont"){if(giftNow&&giftNow.i===i)$("gnext")?.click();return}
+  if(ladBusy||giftNow||tu.p!==i)return;
+  if(a==="lane"&&tu.k==="lane"&&!Object.values(L.lane).includes(v)&&v>=0&&v<L.n){L.lane[i]=v;save();ac();SND.join();ladBoard()}
+  else if(a==="add"&&tu.k==="add"){const sp=ladCands(i)[v];if(sp){L.rungs.push(sp.slice());L.xr.push([sp[0],sp[1],i]);L.add[i]=sp.slice();save();ac();SND.coin();SND.up();confetti(40);ladBoard()}}
+  else if(a==="skip"&&tu.k==="add"){L.add[i]=null;save();SND.tock();ladBoard()}
+  else if(a==="go"&&tu.k==="go")ladGo(i)}
 function remote(){/* answers from phones for this round */const out={};for(const pe of peers){const pr=pe.presence||{};if(pr.role!=="player")continue;const i=ci(pr.p,-1,7);if(i<0||i>=N())continue;const a=pr.ans;if(a&&typeof a==="object"&&a.r===H().r)out[i]=a.v}return out}
 function phoneCount(){const s=new Set();for(const pe of peers){const pr=pe.presence||{};if(pr.role==="player"&&Number.isInteger(pr.p))s.add(pr.p)}return s.size}
 function answers(){const out={};const h=H();for(const k in h.loc){const a=h.loc[k];if(a&&a.r===h.r)out[k]=a.v}return Object.assign(out,remote())}
@@ -3463,12 +3555,29 @@ function renderPhone(){const el=$("pv");if(!el)return;const st=hostState();
   if(myIdx==null||myIdx>=pl.length){el.innerHTML=`<p class="q">${t("p_who")}</p><div class="who">${pl.map((p,k)=>`<button data-me="${k}" style="--c:${esc(p.c)}"><span class="av" style="--c:${esc(p.c)}">${ini(p.n)}</span>${esc(p.n)}</button>`).join("")}</div>`;return}
   const me=pl[myIdx],g=LG[st.g]?st.g:null,sc=Array.isArray(st.sc)?+st.sc[myIdx]||0:0;
   let h=`<div class="me" style="--c:${esc(me.c)}"><span class="av" style="--c:${esc(me.c)}">${ini(me.n)}</span><b>${esc(me.n)}</b><span class="d">${sc}</span><span>${esc(pick(T.pts))}</span></div>`;
+  if(st.v&&st.v!=="live"){h+=tvPhone(st);h+=`<div class="bar"><button id="psw">${t("p_sw")}</button></div>`;el.innerHTML=h;return}
   if(!g||st.ph==="idle")h+=`<div class="wait">${g?B(LG[g].n)+"<br><br>":""}${t("p_wr")}</div>`;
   else if(st.ph==="ask"){const mine=myAns&&myAns.r===st.r?myAns.v:null;h+=`<div class="d" style="color:var(--gold);font-size:20px">${B(LG[g].n)}</div><p class="q">${promptOf(st)}</p>${padHTML(st,myIdx,mine)}${mine!=null?`<p class="ok">${esc(tp("p_lock"))}</p>`:""}`}
   else{const r=Array.isArray(st.res)?st.res.find(x=>Array.isArray(x)&&x[0]===myIdx):null;const d=r?+r[2]||0:0;h+=`<div class="res" style="color:${d>0?"var(--ok)":d<0?"var(--bad)":"var(--mute)"}">${r?(d>0?"+"+d:String(d)):"–"}</div><p class="q" style="font-size:22px">${Array.isArray(st.msg)?B(st.msg):""}</p><div class="wait" style="padding:10px 0;font-size:20px">${t("p_wr")}</div>`}
   h+=`<div class="bar"><button id="psw">${t("p_sw")}</button></div>`;el.innerHTML=h}
+function tvPhone(st){const tv=st.tv||{},pn=k=>st.pl?.[k]?.n||"?",ttl=TITLES[tv.g]?`<div class="d" style="color:var(--gold);font-size:22px">${B(T[TITLES[tv.g]])}</div>`:"";
+  const look=`<div class="wait" style="font-size:26px">${t("tv_look")}</div>`;
+  if(tv.g==="ladder"){if(tv.pop&&tv.pop.i===myIdx)return`${ttl}<p class="q">${t("tv_landed")}</p><div class="res" style="font-size:38px;line-height:1.15">${B(tv.pop.title||["",""])}</div><button class="pri big" data-act="cont">▶ ${t("g_next")}</button>`;
+    if(tv.p===myIdx&&!tv.pop){let h=`${ttl}<div class="res" style="font-size:44px;color:var(--gold)">${t("tv_your")}</div>`;
+      if(tv.k==="lane")h+=`<p class="q">${t("tv_lane")}</p><div class="who">${(tv.free||[]).map(c=>`<button data-act="lane" data-v="${c}">${esc(P(T.ls_lanew.map(w=>w+" "+(c+1))))}</button>`).join("")}</div>`;
+      if(tv.k==="add")h+=`<p class="q">${t("tv_add")}</p><div class="who">${Array.from({length:tv.nc||0},(_,j)=>`<button data-act="add" data-v="${j}" style="font-family:var(--d);font-size:34px">${j+1}</button>`).join("")}</div><button data-act="skip">${t("ls_skip")}</button>`;
+      if(tv.k==="go")h+=`<button class="pri big xl" data-act="go" style="width:100%;min-height:120px;font-size:44px">▶ ${t("ls_gobtn")}</button>`;
+      return h}
+    return`${ttl}${look}${tv.p!=null&&tv.k!=="end"?`<p class="q">${esc(P(T.tv_turn.map(x=>x.replace("{n}",pn(tv.p)))))}</p>`:""}`}
+  if(tv.g==="pixel"){const mine=myAns&&myAns.r==="px"+tv.r?myAns.v:null;
+    if(tv.ph==="run"||tv.ph==="shown"){let h=`${ttl}<p class="q">${tv.ph==="shown"?(mine==null?"":mine===tv.ok?"🎉 "+t("px_right"):t("px_wrong")):mine!=null?t("px_locked"):t("px_ans")}</p><div class="phopts">`;
+      h+=(tv.opts||[]).map((o,j)=>`<button data-pa="${j}" class="${tv.ph==="shown"?(j===tv.ok?"yes":"no"):mine===j?"on":""}" ${mine!=null||tv.ph==="shown"?"disabled":""}><b>${"ABCDEF"[j]}</b> ${B(o)}</button>`).join("");return h+"</div>"}
+    return`${ttl}${look}<p class="q">${t("px_ready")}</p>`}
+  return`${ttl}${look}`}
 let lastR=-1;
 function phoneClick(e){const b=e.target.closest("button");if(!b)return;ac();
+  if(b.dataset.act){myAct={id:Date.now()+"_"+Math.random().toString(36).slice(2,7),at:Date.now(),a:b.dataset.act,v:+(b.dataset.v||0)};SND.pop();pushPresence();clearTimeout(actTm);actTm=setTimeout(()=>{myAct=null;pushPresence()},5000);b.disabled=true;return}
+  if(b.dataset.pa!=null){const st=hostState();if(!st?.tv||st.tv.ph!=="run")return;myAns={r:"px"+st.tv.r,v:+b.dataset.pa};SND.coin();pushPresence();renderPhone();return}
   if(b.id==="pgo"){const v=($("pcode").value||"").trim().toUpperCase();if(/^[A-Z]{4}$/.test(v))location.hash="play-"+v;return}
   if(b.id==="pcodechg"){if(NET)NET.close();NET=null;room=null;joinCode="";location.hash="play";renderPhone();return}
   if(b.dataset.me!=null){myIdx=+b.dataset.me;try{localStorage.setItem("fgn26me",String(myIdx))}catch(x){}SND.pop();pushPresence();renderPhone();return}
@@ -3489,7 +3598,7 @@ R.podium=()=>{const order=S.players.map((_,i)=>i).sort((a,b)=>S.scores[b]-S.scor
 
 /* ---------- setup ---------- */
 let stab="players";
-R.setup=()=>{const tabs=["players","prizes","ladders","trivia","words","more"];
+R.setup=()=>{const tabs=["players","prizes","ladders","trivia","photos","more"];
   $("view").innerHTML=`<div class="v st"><nav class="stn" id="stn">${tabs.map(k=>`<button data-tab="${k}" aria-current="${stab===k}">${t("s_"+k)}</button>`).join("")}<button class="pri" data-go="home" style="margin-top:10px">${t("title")}</button></nav><div class="sp2" id="sp2"></div></div>`;
   $("stn").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;stab=b.dataset.tab;R.setup()};setupBody()};
 function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
@@ -3500,10 +3609,15 @@ function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
     ${[0,1,2,3].map(k=>`<div class="oo"><input type="radio" name="qa${i}" data-q="${i}" data-f="a" value="${k}" ${ci(q.a,0,3)===k?"checked":""} aria-label="${"ABCD"[k]}"><input type="text" id="q${i}o${k}e" data-q="${i}" data-f="o${k}0" placeholder="${"ABCD"[k]} · English" value="${esc(q.o[k]?.[0])}"><input type="text" class="ko" id="q${i}o${k}k" data-q="${i}" data-f="o${k}1" placeholder="${"ABCD"[k]} · 한국어" value="${esc(q.o[k]?.[1])}"></div>`).join("")}
     <div><button data-delq="${i}">${t("del")}</button></div></details>`).join("")}`;
   if(stab==="ladders")h+=`<p class="note">${esc(tp("s_ladnote"))}</p>${S.ladders.map(L=>`<div class="row"><span class="d" style="color:var(--gold)">★</span><span style="flex:1;font-weight:700;font-size:20px">${esc(ladName(L))}</span><button data-sled="${esc(L.id)}">✎ ${t("lp_edit")}</button></div>`).join("")}<div><button class="gold" id="slnew">+ ${t("lp_new")}</button></div>`;
+  if(stab==="photos")h+=`<p class="note">${esc(tp("s_phnote"))}</p><label class="chk" style="margin:6px 0"><input type="checkbox" id="phbuilt" ${S.pxBuilt!==false?"checked":""}><span>${t("s_phbuilt")}</span></label><div class="bar" style="justify-content:flex-start"><label class="gold big" style="cursor:pointer;padding:12px 24px;border-radius:18px;font-family:var(--d)">${B(T.s_phadd)}<input type="file" id="phfile" accept="image/*" multiple hidden></label></div><div class="phl">${PIX.map((x,i)=>`<div class="row"><img src="${x.img}" alt=""><input type="text" data-phn="${i}" value="${esc(x.n)}" placeholder="${esc(P(T.s_phname))}"><button class="x" data-phd="${i}" aria-label="${esc(tp("del"))}">×</button></div>`).join("")}</div>`;
   if(stab==="words")h+=`<p class="note">${esc(tp("s_wnote"))}</p><textarea id="wtx" style="min-height:55vh">${esc(S.words.map(w=>w[0]+" / "+w[1]).join("\n"))}</textarea>`;
   if(stab==="more")h+=`<p class="note">${esc(tp("s_mnote"))}</p><textarea id="mtx">${esc(S.mins.map(m=>m[0][0]+" / "+m[0][1]+" vs "+m[1][0]+" / "+m[1][1]).join("\n"))}</textarea>
     <h2 style="margin-top:14px">${t("s_bk")}</h2><p class="note">${esc(tp("s_bnote"))}</p><div class="bar" style="justify-content:flex-start"><button class="gold" id="bcopy">${t("s_copy")}</button></div><textarea id="btx" style="min-height:100px" placeholder="{ … }"></textarea><div class="bar" style="justify-content:flex-start"><button id="bload">${t("s_load")}</button><span class="sp"></span><button id="rsc">${t("s_rs")}</button><button id="rall">${t("s_all")}</button></div>`;
   el.innerHTML=h;
+  if($("phfile"))$("phfile").onchange=async e=>{for(const f of e.target.files){try{const img=await pxLoadFile(f);PIX.push({img,n:f.name.replace(/\.[^.]+$/,"").slice(0,40)})}catch(x){}}pxSavePix();setupBody()};
+  if($("phbuilt"))$("phbuilt").onchange=e=>{S.pxBuilt=e.target.checked;S.pxord=[];save()};
+  el.querySelectorAll("[data-phn]").forEach(x=>x.oninput=()=>{PIX[+x.dataset.phn].n=x.value;pxSavePix()});
+  el.querySelectorAll("[data-phd]").forEach(x=>x.onclick=()=>{PIX.splice(+x.dataset.phd,1);S.pxord=[];pxSavePix();setupBody()});
   el.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyLang();setupBody()});
   el.oninput=e=>{const x=e.target;
     if(x.dataset.pn!=null){S.players[+x.dataset.pn].n=x.value;save();return}
@@ -3535,7 +3649,7 @@ function applyLang(){document.documentElement.lang=S.lang==="en"?"en":"ko";for(c
   for(const b of document.querySelectorAll(".seg button"))b.setAttribute("aria-pressed",b.dataset.l===S.lang);applyTheme();$("bSound").setAttribute("aria-pressed",!!S.sound);$("bVoice").setAttribute("aria-pressed",!!S.voice)}
 document.querySelector(".seg").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;S.lang=b.dataset.l;save();applyLang();route()};
 $("logo").onclick=()=>go("home");$("bHome").onclick=()=>{ac();SND.whoosh();go("home")};$("bSet").onclick=()=>go("setup");
-$("bHelp").onclick=()=>help(view);$("bEnd").onclick=()=>ask("end_q",()=>go("podium"));
+$("bHelp").onclick=()=>help(view);$("bScore").onclick=()=>{S.sbOn=!S.sbOn;save();renderSB()};$("bEnd").onclick=()=>ask("end_q",()=>go("podium"));
 $("mod").onclick=e=>{if(e.target.id==="mod")modHide()};
 $("bSound").onclick=()=>{S.sound=!S.sound;save();applyLang();if(S.sound){ac();SND.ding()}};
 $("bVoice").onclick=()=>{S.voice=!S.voice;save();applyLang();if(S.voice)say(["Announcer on","안내 음성 켜짐"])};
@@ -3547,7 +3661,7 @@ addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pcode")$("pgo"
 
 function start(d){S=d&&d.v===3?fix(d):load();window.claude?.hot?.snapshot?.(()=>S);applyLang();route();
   if(!PEERMODE)(async()=>{try{room=window.claude?.use?await window.claude.use("room"):null}catch(e){room=null}roomTried=true;
-    if(room){try{room.onPeers(list=>{peers=room.peers?room.peers():(Array.isArray(list)?list:[]);if(view==="live")renderLive();if(view==="play")renderPhone()},()=>{room=null;peers=[];if(view==="live")renderLive();if(view==="play")renderPhone()})}catch(e){}pushPresence()}
+    if(room){try{room.onPeers(list=>{peers=room.peers?room.peers():(Array.isArray(list)?list:[]);netAfter()},()=>{room=null;peers=[];if(view==="live")renderLive();if(view==="play")renderPhone()})}catch(e){}pushPresence()}
     if(view==="live")renderLive();if(view==="play")renderPhone()})();
   (async()=>{try{tts=window.claude?.use?await window.claude.use("tts"):null}catch(e){tts=null}$("bVoice").hidden=!tts})()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
