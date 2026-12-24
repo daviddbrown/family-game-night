@@ -409,7 +409,9 @@ body{font-size:18px}
 .hw li small.al{font-size:.75em;font-weight:400}
 #mod .in{width:min(680px,100%)}
 body.phone #bEnd,body.phone #bHelp{display:none}
-@media(max-width:1250px){.ctl .lb{display:none}}
+@media(max-width:1400px){.ctl .lb{display:none}}
+#bJoin .jt{flex-direction:row;align-items:center;gap:6px}
+@media(max-width:700px){#bJoin .jl{display:none}.ctl>#bJoin{width:auto}}
 @media(max-width:700px){#top{flex-wrap:wrap;gap:8px}.ctl{flex:1;flex-wrap:wrap;justify-content:flex-end}#bFull{display:none}.seg button{font-size:13px;white-space:nowrap}#bHome{font-size:17px;padding:6px 12px 6px 10px}#bHome small{display:none}#bEnd span{display:none}.startbtn{flex-direction:column;text-align:center}}
 @media(max-width:1100px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.lwrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.wwrap,.cwrap{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}.stn{position:static;flex-direction:row;flex-wrap:wrap}.qe .two{grid-template-columns:minmax(0,1fr)}.qe .oo{grid-template-columns:auto minmax(0,1fr)}.qe .oo input.ko{grid-column:2}}
@@ -527,6 +529,9 @@ body.phone #bEnd,body.phone #bHelp{display:none}
 .lobby .join{gap:8px}.lobby .join .qr{width:min(100%,34vh)}.lobby .join ol,.lobby .join .url{display:none}
 @media(max-width:900px){.lobby{grid-template-columns:1fr}}
 #modIn .join{border:0;background:none;padding:0}#modIn .join .qr{width:min(100%,38vh)}
+@media(max-height:860px){#modIn .join{gap:8px}#modIn .join .qr{width:min(100%,30vh)}#modIn .join .url{display:none}}
+/* one code on screen at a time, so cameras don't hesitate */
+body:has(#mod:not([hidden]) .join) #view .qr{visibility:hidden}
 .inrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-weight:700}
 .inrow .aw{border:2px solid var(--c);opacity:.6}.inrow .aw.in{opacity:1;background:color-mix(in srgb,var(--c) 35%,transparent)}
 #wwho{margin:0 0 12px}#wwho p{margin:0 0 8px;font-weight:700;font-size:clamp(18px,1.6vw,28px)}
@@ -572,7 +577,7 @@ body:has(#pxc) #lights i{animation:none!important}
   <div id="gtitle"></div>
   <div class="ctl">
     <div class="seg" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="ko">한국어</button><button data-l="both">둘 다 · Both</button></div>
-    <button id="bJoin" class="navb" aria-label="Phones">📱 <b id="jcode"></b></button>
+    <button id="bJoin" class="navb" aria-label="Join with phones"><span class="jt"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v3M14 21h3M21 21v-.01"/></svg><b id="jcode"></b></span><span class="jl" data-ib="joinBtn">폰으로 참여하기</span></button>
     <button id="bHelp" class="navb" hidden><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span class="lb" data-ib="help">게임 방법</span></button>
     <button id="bScore" class="navb" hidden aria-label="Scores"><svg class="ico" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6M3 20h18"/></svg><span class="lb" data-ib="scores">점수</span></button>
     <button id="bEnd" class="navb end" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/></svg><span data-ib="end">게임 끝내기</span></button>
@@ -3780,7 +3785,7 @@ function inUpd(){const a=view==="trivia"&&!tShown?tAns():null,on=phoneSet();if($
 function hostUpd(){for(const el of document.querySelectorAll("[data-ps]")){const x=pstIn(+el.dataset.ps,+el.dataset.lob);el.classList.toggle("off",!x.on);el.innerHTML=x.h}
   for(const el of document.querySelectorAll("[data-join]"))el.innerHTML=joinHTML();inUpd();joinTag();if(view==="wheel"&&!wSpin)wWhoDraw()}
 function joinTag(){$("jcode").textContent=(PEERMODE?hostCode()+" · ":"")+phoneCount()}
-function showJoin(){$("modIn").innerHTML=`<div class="join" data-join>${joinHTML()}</div><button class="pri big" id="jok" style="width:100%;margin-top:14px">${t("got")}</button>`;$("mod").hidden=false;$("jok").onclick=modHide}
+function showJoin(){if(view==="pixel")pxPause(true);$("modIn").innerHTML=`<div class="join" data-join>${joinHTML()}</div><button class="pri big" id="jok" style="width:100%;margin-top:14px">${t("got")}</button>`;$("mod").hidden=false;$("jok").onclick=modHide}
 /* players joining from their phones */
 const blankP=p=>!p.n.trim()||/^Player \d+$/.test(p.n.trim());
 const canAdd=()=>N()<8&&!ladInProgress()&&view!=="podium"&&!(view==="ladder"&&lstage==="play");
