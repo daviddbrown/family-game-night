@@ -1,0 +1,326 @@
+/* setup */
+.st {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 52px);
+  flex: 1;
+  align-items: start;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+.stn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: sticky;
+  top: 16px;
+}
+.stn button {
+  text-align: left;
+  font-size: 17px;
+  min-height: 52px;
+}
+.stn button[aria-current="true"] {
+  background: var(--red);
+  border-color: #ff6b7a;
+  color: #fff;
+}
+.sp2 {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sp2 h2 {
+  margin: 0;
+  font-size: clamp(26px, 2.4vw, 40px);
+}
+.row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.row .av {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+}
+.row input[type="text"] {
+  flex: 1;
+  min-height: 50px;
+  padding: 8px 16px;
+  font-size: 18px;
+}
+.x {
+  width: 44px;
+  padding: 0;
+  flex: none;
+  font-size: 20px;
+  min-height: 44px;
+}
+.qe {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 20px;
+  display: grid;
+  gap: 12px;
+}
+.qe .two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.qe .oo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+.qe .oo input[type="radio"] {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--ok);
+}
+.qe .hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 900;
+  color: var(--gold);
+}
+.note {
+  color: var(--mute);
+  font-size: 17px;
+  margin: 0;
+  max-width: 75ch;
+}
+/* the theme switch is its own group above the player list */
+.look {
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--line);
+}
+/* grid gaps don't reach inside an opened <details>, so its rows space themselves */
+details.qe {
+  display: block;
+}
+details.qe > div {
+  margin-top: 12px;
+}
+details.qe > .two {
+  margin: 16px 0;
+}
+details.qe summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+details.qe summary::-webkit-details-marker {
+  display: none;
+}
+details.qe summary span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+details.qe summary b {
+  color: var(--gold);
+}
+.oth > summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+}
+.oth > summary::-webkit-details-marker {
+  display: none;
+}
+.oth > summary::before {
+  content: "▸";
+  color: var(--gold);
+}
+.oth[open] > summary::before {
+  content: "▾";
+}
+.oth > div {
+  display: grid;
+  gap: 14px;
+}
+.oth textarea {
+  min-height: 100px;
+}
+/* Minority wins pairs: one card per question */
+.mp {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  gap: 12px 16px;
+  align-items: center;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 18px;
+}
+.mp > b {
+  color: var(--gold);
+}
+.mp .sd {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.mp .vs {
+  font-weight: 900;
+  color: var(--mute);
+}
+.mp .miss {
+  display: none;
+  grid-column: 2/-1;
+  color: var(--gold);
+  font-size: 15px;
+  margin: 0;
+}
+.mp.inc {
+  border-color: var(--gold);
+}
+.mp.inc .miss {
+  display: block;
+}
+.mhow {
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 0;
+}
+/* column labels above the question cards */
+.mph {
+  background: none;
+  border-color: transparent;
+  padding-block: 0;
+  margin-bottom: -6px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.mph .sd:first-child {
+  grid-column: 2;
+}
+.mph .vs {
+  visibility: hidden;
+}
+.mph::after {
+  content: "";
+  width: 44px;
+}
+.mph .sd span {
+  padding-left: 12px;
+}
+.mph small {
+  display: block;
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--mute);
+}
+/* things that can't be taken back sit apart, in red */
+.dz {
+  margin-top: 20px;
+  border: 2px solid var(--bad);
+  border-radius: 18px;
+  padding: 22px 24px;
+  display: grid;
+  gap: 18px;
+}
+.dz .row + .row {
+  padding-top: 18px;
+  border-top: 2px solid var(--line);
+}
+.dz h2 {
+  color: var(--bad);
+}
+.dz .row > span {
+  flex: 1;
+  font-size: 17px;
+}
+.dng {
+  border-color: var(--bad);
+  color: #ff9aa6;
+  background: none;
+  flex: none;
+}
+.dng:hover {
+  background: var(--red2);
+  border-color: var(--bad);
+  color: #fff;
+}
+@media (max-width: 800px) {
+  .st {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mp {
+    grid-template-columns: 2em minmax(0, 1fr) auto;
+  }
+  .mp > b {
+    grid-row: 1/4;
+  }
+  .mp .sd {
+    grid-column: 2;
+  }
+  .mp .vs {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .mp .x {
+    grid-column: 3;
+    grid-row: 1/4;
+  }
+  .mp .miss {
+    grid-column: 2/-1;
+  }
+  .mph {
+    display: none;
+  }
+  .dz .row {
+    flex-wrap: wrap;
+  }
+  .dz .row > span {
+    flex-basis: 100%;
+  }
+  .stn {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .qe .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qe .oo {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .qe .oo input.ko {
+    grid-column: 2;
+  }
+}
+.phl {
+  display: grid;
+  gap: 14px;
+  margin: 8px 0;
+}
+.phl .row img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex: none;
+}
+/* mid-width windows: stack English over Korean so the words stay readable */
+@media (min-width: 801px) and (max-width: 1100px) {
+  .mp .sd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

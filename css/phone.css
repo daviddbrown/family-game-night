@@ -1,0 +1,306 @@
+.join {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.qr {
+  background: #fff;
+  border-radius: 18px;
+  padding: 12px;
+  width: min(100%, 240px);
+  margin: 0 auto;
+}
+.qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.join h3 {
+  margin: 0;
+  font-size: clamp(22px, 1.8vw, 30px);
+  text-align: center;
+}
+.join ol {
+  margin: 0;
+  padding-left: 1.3em;
+  color: var(--mute);
+  font-size: 15px;
+}
+.url {
+  font-size: 12px;
+  color: var(--mute);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 13px;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.08);
+}
+.pill.on {
+  background: var(--ok);
+  color: #06210f;
+}
+/* phone */
+body.phone #top .ctl > button,
+body.phone #menu > button:not(#bSound),
+body.phone #sb,
+body.phone #gtitle {
+  display: none;
+}
+.ph {
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: center;
+}
+.ph .me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border-radius: 18px;
+  padding: 8px 14px;
+  border-bottom: 5px solid var(--c);
+  text-align: left;
+}
+.ph .me b {
+  flex: 1;
+  font-size: 20px;
+}
+.ph .me .d {
+  font-size: 28px;
+}
+.ph .q {
+  font-family: var(--d);
+  font-size: clamp(26px, 7vw, 38px);
+  line-height: 1.15;
+  margin: 6px 0;
+}
+.ph .wait {
+  font-family: var(--d);
+  font-size: 26px;
+  color: var(--mute);
+  padding: 40px 0;
+}
+.ph .res {
+  font-family: var(--d);
+  font-size: clamp(60px, 20vw, 110px);
+  line-height: 1;
+}
+.who {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.who button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px;
+  border-color: var(--c);
+  border-width: 3px;
+  font-size: 18px;
+}
+.who button .av {
+  width: 56px;
+  height: 56px;
+  font-size: 28px;
+}
+.pad {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.pad button {
+  min-height: 58px;
+  padding: 0;
+  font-family: var(--d);
+  font-weight: 400;
+  font-size: 26px;
+}
+.pad2 {
+  display: grid;
+  gap: 14px;
+}
+.pad2 button {
+  min-height: 78px;
+  font-family: var(--d);
+  font-weight: 400;
+  font-size: 26px;
+}
+.pad2 button small.al {
+  font-size: 0.6em;
+}
+.pad button.sel,
+.pad2 button.sel {
+  background: var(--red);
+  border-color: #ff8a96;
+  color: #fff;
+  box-shadow: 0 0 24px rgba(232, 40, 60, 0.5);
+}
+.pad2.two button {
+  min-height: 120px;
+  font-size: 44px;
+  word-break: keep-all;
+}
+.pad2.two button.cgo {
+  background: #16803f;
+  color: #fff;
+}
+.pad2.two button.cst {
+  background: #a3162a;
+  color: #fff;
+}
+.pad2.two button.sel {
+  outline: 5px solid var(--gold);
+  outline-offset: 2px;
+}
+.lr .pad2.two {
+  grid-template-columns: 1fr 1fr;
+}
+.lr .pad2.two button {
+  min-height: 190px;
+  font-size: 36px;
+}
+.secret {
+  background: var(--gold);
+  color: #1c0b00;
+  border-radius: 20px;
+  padding: 18px;
+  font-family: var(--d);
+  font-size: clamp(30px, 8vw, 48px);
+  line-height: 1.1;
+}
+/* host screen: shows the game, phones play it */
+[inert] {
+  cursor: default;
+}
+.lgrid[inert] .lp,
+.lfig .cand {
+  cursor: default;
+}
+.pst {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: clamp(14px, 1.2vw, 20px);
+  font-weight: 900;
+  background: color-mix(in srgb, var(--ok) 24%, transparent);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.stepc .pst {
+  margin-top: 8px;
+}
+.pst.off {
+  background: color-mix(in srgb, var(--bad) 30%, transparent);
+}
+#modIn .join {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+#modIn .join .qr {
+  width: min(100%, 38vh);
+}
+@media (max-height: 860px) {
+  #modIn .join {
+    gap: 12px;
+  }
+  #modIn .join .qr {
+    width: min(100%, 30vh);
+  }
+  #modIn .join .url {
+    display: none;
+  }
+}
+/* one code on screen at a time, so cameras don't hesitate */
+body:has(#mod:not([hidden]) .join) #view .qr {
+  visibility: hidden;
+}
+.inrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+}
+.inrow .aw {
+  border: 2px solid var(--c);
+  opacity: 0.6;
+}
+.inrow .aw.in {
+  opacity: 1;
+  background: color-mix(in srgb, var(--c) 35%, transparent);
+}
+.phtb {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.phtb button {
+  font-size: 34px;
+  min-height: 72px;
+  padding: 4px;
+}
+.phtb button:disabled {
+  opacity: 0.35;
+}
+.ph .nm1 {
+  display: flex;
+  gap: 10px;
+}
+.ph .nm1 input {
+  flex: 1;
+  font-size: 22px;
+  min-height: 60px;
+  font-weight: 700;
+}
+.phopts {
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+}
+.phopts button {
+  text-align: left;
+  font-size: 22px;
+  min-height: 64px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.phopts button b {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #1d1400;
+  display: grid;
+  place-items: center;
+}
+.phopts button.on {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 20%, var(--card));
+}
+.phopts button.yes {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 25%, var(--card));
+  opacity: 1;
+}
+.phopts button.no {
+  opacity: 0.35;
+}

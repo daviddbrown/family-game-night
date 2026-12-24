@@ -1,0 +1,242 @@
+.pxw {
+  width: min(100%, 1500px);
+  margin: 0 auto;
+  animation: none;
+}
+/* nothing else moves while people look for the picture */
+body:has(#pxc) #snow {
+  display: none !important;
+}
+body:has(#pxc) #lights div {
+  animation: none !important;
+}
+.pxw small.al {
+  font-size: 0.7em;
+}
+#pxnext {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+@media (min-width: 901px) and (max-height: 800px) {
+  .pxopts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pxmain {
+    min-height: 50vh;
+  }
+}
+.pxtop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-weight: 700;
+  font-size: clamp(17px, 1.3vw, 22px);
+}
+.pxworth {
+  background: var(--gold);
+  color: #1d1400;
+  border-radius: 999px;
+  padding: 6px 18px;
+  font-weight: 900;
+  font-size: clamp(18px, 1.5vw, 26px);
+}
+.pxgrid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+  gap: clamp(16px, 2.4vw, 40px);
+  align-items: stretch;
+}
+.pxmain {
+  position: relative;
+  min-height: min(62vh, 640px);
+}
+#pxc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+  border-radius: 20px;
+  border: 4px solid var(--gold);
+  background: #2c4a3c;
+}
+.pxmid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.pxside {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px, 2vh, 20px);
+  min-width: 0;
+}
+.pxopts {
+  display: grid;
+  gap: clamp(10px, 1.5vh, 16px);
+}
+.pxopts .opt,
+.pxans {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: clamp(56px, 8vh, 84px);
+  padding: 8px 16px;
+  border: 2px solid #8aa396;
+  border-radius: 16px;
+  background: var(--card2);
+  color: var(--ink);
+  box-shadow: none;
+  text-align: left;
+  font-family: "Noto Sans KR", sans-serif;
+  font-weight: 700;
+  font-size: clamp(20px, 1.7vw, 32px);
+  line-height: 1.2;
+  word-break: keep-all;
+}
+.pxopts .opt b,
+.pxans b {
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--d);
+}
+.pxans b {
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 400;
+}
+.pxans {
+  border: 4px solid var(--ok);
+  font-size: clamp(26px, 2.4vw, 44px);
+}
+.pxwin {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border: 3px solid var(--gold);
+  border-radius: 16px;
+  background: var(--card2);
+  font-weight: 900;
+  font-size: clamp(22px, 2vw, 38px);
+  line-height: 1.2;
+  word-break: keep-all;
+}
+.pxwin > span:not(.av) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pxwin > b {
+  color: var(--gold);
+  font-family: var(--d);
+  font-weight: 400;
+  font-size: 1.3em;
+}
+.pxwin.none {
+  border-color: #8aa396;
+  font-weight: 700;
+}
+.pxmany {
+  background: var(--card2);
+  border-radius: 18px;
+  padding: 14px 12px;
+  text-align: center;
+}
+.pxmany p {
+  margin: 0 0 12px;
+  font-weight: 700;
+  font-size: clamp(18px, 1.4vw, 24px);
+}
+.pxmany .chips {
+  justify-content: center;
+}
+.pxmid {
+  align-content: center;
+  gap: 24px;
+}
+.pxfin {
+  justify-content: center;
+  width: min(100%, 900px);
+  margin: 0 auto;
+}
+.pxfin #pxend {
+  display: grid;
+  gap: 20px;
+}
+.pxfin .q {
+  text-align: center;
+  margin: 0;
+  font-family: var(--d);
+  color: var(--gold);
+  font-size: clamp(34px, 4vw, 68px);
+  line-height: 1.15;
+}
+.pxfin .award {
+  justify-content: center;
+}
+.pxfin .bar {
+  justify-content: center;
+  margin-top: 24px;
+}
+.pxalso {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(18px, 1.4vw, 26px);
+}
+.pxalso b {
+  color: var(--gold);
+}
+.pxctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pxctl button {
+  flex: 1 1 auto;
+  font-size: clamp(18px, 1.4vw, 26px);
+  min-height: 56px;
+}
+.pxside .award {
+  justify-content: flex-start;
+}
+.pxside .award > span {
+  flex-basis: 100%;
+  font-size: clamp(18px, 1.3vw, 22px);
+}
+@media (max-width: 900px) {
+  body:has(#pxc) #hum {
+    display: none;
+  }
+  .pxgrid {
+    grid-template-columns: minmax(0, 1fr);
+    flex: none;
+  }
+  .pxmain {
+    min-height: 0;
+    height: min(90vw, 44vh);
+  }
+  .pxopts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pxopts .opt {
+    padding: 6px 10px;
+    gap: 8px;
+  }
+}
+.pxmany .chips {
+  gap: 8px;
+}

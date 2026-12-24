@@ -1,0 +1,83 @@
+/* scoreboard */
+#sb {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  padding: 12px var(--edge) 18px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.6), transparent);
+  flex-wrap: wrap;
+}
+.tok {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-bottom: 5px solid var(--c);
+  border-radius: 18px;
+  padding: 8px 10px 8px 8px;
+  min-width: 0;
+  flex: 1 1 150px;
+  max-width: 260px;
+  position: relative;
+}
+.tok .nm {
+  flex: 1;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(14px, 1.1vw, 18px);
+}
+.tok .pt {
+  font-family: var(--d);
+  font-size: clamp(26px, 2.4vw, 38px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  min-width: 1.2ch;
+  text-align: right;
+}
+.tok .pm {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tok .pm button {
+  min-height: 22px;
+  width: 26px;
+  padding: 0;
+  border-radius: 7px;
+  font-size: 15px;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.06);
+}
+.tok.lead {
+  border-color: var(--gold);
+  box-shadow: 0 0 24px rgba(255, 201, 60, 0.35);
+}
+.tok.lead::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: -15px;
+  width: 26px;
+  height: 18px;
+  background: var(--gold);
+  clip-path: polygon(0 100%, 0 20%, 25% 60%, 50% 0, 75% 60%, 100% 20%, 100% 100%);
+}
+.bump {
+  animation: bump 0.5s;
+}
+.tok .pm button {
+  min-height: 30px;
+  width: 36px;
+  font-size: 20px;
+}
+@media (max-width: 600px) {
+  .tok {
+    flex-basis: 46%;
+  }
+  .tok .pm {
+    display: none;
+  }
+}
