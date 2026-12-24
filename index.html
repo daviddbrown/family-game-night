@@ -249,7 +249,6 @@ body.phone #top .ctl>button:not(#bSound),body.phone #sb,body.phone #gtitle{displ
 .dance .nrow .av{animation:bob .909s ease-in-out infinite;animation-delay:calc(var(--k)*-.227s)}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-7deg)}25%,75%{transform:translateY(-6px)}50%{transform:translateY(0) rotate(7deg)}}
 
-body:has(#pxc) #hum{bottom:22vh} /* keep Humbug off the answers */
 
 /* tie breaker: don't wake Santa */
 .tb.still{animation:none}
@@ -503,27 +502,34 @@ body.phone #bEnd,body.phone #bHelp{display:none}
 .ghost.stepback{align-self:center}
 
 /* picture reveal */
-#pxc{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
-.pxw{position:relative;z-index:1}
-body:has(#pxc) #sb{position:relative;z-index:1}
-body:has(#pxc) #gtitle{flex:0 1 auto;margin:0 auto;padding:4px 18px;border-radius:999px;background:rgba(5,16,10,.82)}
-.pxtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:clamp(15px,1.2vw,20px)}
-.pxtop>span:first-child,.pxw .award>span{background:rgba(5,16,10,.82);color:var(--ink);border-radius:999px;padding:6px 16px}
-.pxworth{background:var(--gold);color:#1d1400;border-radius:999px;padding:6px 18px;font-weight:900;font-size:clamp(16px,1.4vw,24px)}
-.pxmain{flex:1;min-height:38vh;display:grid;place-items:center}
-.pxq{font-family:var(--d);line-height:1;font-size:clamp(80px,14vw,230px);color:var(--gold);text-shadow:0 0 40px #000,0 0 14px #000,0 8px 0 rgba(0,0,0,.6)}
-.pxmid{display:flex;flex-direction:column;align-items:center;gap:20px}
-#pxshow{min-height:0;padding:8px 20px;font-size:clamp(16px,1.3vw,24px)}
-.pxtop .opt{font-size:clamp(20px,2vw,38px);padding:8px 24px 12px 14px}
-#pxnext{min-height:0;padding:8px 22px;font-size:clamp(18px,1.6vw,30px)}
-body:has(#pxc) #top .seg,body:has(#pxc) #top .ctl>button:not(#bEnd){background-color:rgba(5,16,10,.82)}
-.pxopts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,.9vw,14px)}
-.pxopts .opt{font-size:clamp(18px,1.6vw,32px);min-height:clamp(56px,12vh,120px);padding:8px 12px;gap:10px;word-break:keep-all;box-shadow:inset 0 -6px 0 rgba(0,0,0,.22),0 6px 20px rgba(0,0,0,.45)}
-.pxopts .opt span small.al{color:rgba(255,255,255,.85)}
-.pxopts .opt.no,.pxopts .opt.wrong{opacity:.55;filter:grayscale(1) brightness(.5);animation:shk .4s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pxw{width:min(100%,1500px);margin:0 auto;animation:none}
+/* nothing else moves while people look for the picture */
+body:has(#pxc) #snow{display:none!important}
+body:has(#pxc) #lights i{animation:none!important}
+.pxw small.al{font-size:.7em}
+#pxnext{display:flex;align-items:center;justify-content:center;gap:12px}
+@media (min-width:901px) and (max-height:800px){.pxopts{grid-template-columns:repeat(2,minmax(0,1fr))}.pxmain{min-height:50vh}}
+.pxtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:clamp(17px,1.3vw,22px)}
+.pxworth{background:var(--gold);color:#1d1400;border-radius:999px;padding:6px 18px;font-weight:900;font-size:clamp(18px,1.5vw,26px)}
+.pxgrid{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:clamp(16px,2.4vw,40px);align-items:stretch}
+.pxmain{position:relative;min-height:min(62vh,640px)}
+#pxc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;border-radius:20px;border:4px solid var(--gold);background:#2c4a3c}
+.pxmid{position:absolute;inset:0;display:grid;place-items:center;padding:16px}
+.pxside{display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2vh,20px);min-width:0}
+.pxopts{display:grid;gap:clamp(8px,1.2vh,14px)}
+.pxopts .opt,.pxans{display:flex;align-items:center;gap:14px;width:100%;min-height:clamp(56px,8vh,84px);padding:8px 16px;border:2px solid #8aa396;border-radius:16px;background:var(--card2);color:var(--ink);box-shadow:none;text-align:left;font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:clamp(20px,1.7vw,32px);line-height:1.2;word-break:keep-all}
+.pxopts .opt b,.pxans b{background:var(--ink);color:var(--bg);font-family:var(--d)}
+.pxans b{flex:none;width:1.6em;height:1.6em;border-radius:12px;display:grid;place-items:center;font-weight:400}
+.pxans{border:4px solid var(--ok);font-size:clamp(26px,2.4vw,44px)}
+.pxopts .opt[aria-disabled=true]{cursor:default}
+.pxopts .opt.wrong{border-style:dashed;background:transparent;color:var(--mute);animation:shk .4s}
+.pxopts .opt.wrong span{text-decoration:line-through;text-decoration-thickness:3px}
+.pxopts .opt.wrong::after{content:"✕"/"";margin-left:auto}
+.pxctl{display:flex;flex-wrap:wrap;gap:12px}.pxctl button{flex:1 1 auto;font-size:clamp(18px,1.4vw,26px);min-height:56px}
+.pxside .award{justify-content:flex-start}.pxside .award>span{flex-basis:100%;font-size:clamp(18px,1.3vw,22px)}
 @keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-@media (max-width:1100px){.pxopts{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:800px){.pxopts{grid-template-columns:repeat(2,minmax(0,1fr))}.pxopts .opt{padding:4px 10px;gap:8px;min-height:54px;line-height:1.2}.pxmain{min-height:32vh}}
+@media (max-width:900px){body:has(#pxc) #hum{display:none}.pxgrid{grid-template-columns:minmax(0,1fr);flex:none}.pxmain{min-height:0;height:min(90vw,44vh)}.pxopts{grid-template-columns:repeat(2,minmax(0,1fr))}.pxopts .opt{padding:6px 10px;gap:8px}}
 .phl{display:grid;gap:10px;margin:8px 0}
 .phl .row img{width:72px;height:72px;object-fit:cover;border-radius:12px;flex:none}
 .phopts{display:grid;gap:10px;margin-top:8px}.phopts button{text-align:left;font-size:22px;min-height:64px;display:flex;gap:10px;align-items:center}.phopts button b{flex:none;width:36px;height:36px;border-radius:10px;background:var(--gold);color:#1d1400;display:grid;place-items:center}
@@ -548,6 +554,7 @@ body:has(#pxc) #top .seg,body:has(#pxc) #top .ctl>button:not(#bEnd){background-c
 </header>
 <main id="view"></main>
 <footer id="sb" aria-label="Scoreboard"></footer>
+<div id="srl" class="sr" aria-live="polite"></div>
 <canvas id="fx"></canvas>
 <div id="ban" hidden><div class="in"><div class="k" id="banK"></div><div class="t" id="banT"></div><div class="s" id="banS"></div></div></div>
 <div id="mod" hidden><div class="in" id="modIn"></div></div>
@@ -2922,8 +2929,9 @@ ls_skip:["No thanks","추가 안 함"],ls_auto:["Pick lanes for everyone","줄 �
 ls_go:["{n}'s turn!","{n}님 차례!"],ls_gosub:["Press Go to slide to your next stop.","출발을 누르면 다음 칸까지 내려가요."],ls_gobtn:["Go","출발"],
 ls_end:["Everyone's at the bottom!","모두 도착했어요!"],ls_endsub:["Play again, or pick another ladder.","다시 하거나 다른 사다리를 골라요."],ls_endpk:["Time to pick the grand prizes, top score first.","이제 1등부터 최종 상품을 골라요."],
 g_land:["{n} landed on","{n}님이 도착한 곳"],g_stop:["🎁 SURPRISE STOP","🎁 깜짝 칸"],g_grand:["🏆 GRAND PRIZE","🏆 최종 상품"],g_bonus:["👑 BOTTOM BONUS","👑 도착 보너스"],g_cont:["Keep going","계속 가기"],g_next:["Next player","다음 사람"],g_done:["See the results","결과 보기"],
-px_full:["This device is out of space for photos","사진 저장 공간이 부족해요"],g_pixel:["Picture reveal","그림 맞히기"],d_pixel:["The screen is full of tiny pixels that turn into a picture. Guess it first!","화면 가득한 작은 픽셀이 하나씩 그림으로 바뀌어요. 먼저 맞혀요!"],
+px_full:["This device is out of space for photos","사진 저장 공간이 부족해요"],g_pixel:["Picture reveal","그림 맞히기"],d_pixel:["A hidden picture appears bit by bit. Guess it first!","숨은 그림이 조금씩 나타나요. 먼저 맞혀요!"],
 px_start:["Start the reveal","공개 시작"],px_show:["Show answer","정답 보기"],px_next:["Next picture","다음 그림"],px_worth:["Worth {n} pts","{n}점짜리"],px_pic:["Picture","그림"],
+px_pause:["Pause","일시정지"],px_resume:["Keep going","계속하기"],px_hid:["Hidden picture","숨은 그림"],px_out:["{n} is not the answer","{n}, 정답이 아니에요"],px_is:["The answer is {n}","정답은 {n}"],
 px_who:["Who got it? Tap to give points:","누가 맞혔나요? 눌러서 점수 주기:"],px_ready:["Get ready… Press Start!","준비… 시작을 누르세요!"],px_phone:["Phones can answer too!","폰으로도 답할 수 있어요!"],
 px_ans:["Pick your answer!","정답을 고르세요!"],px_locked:["Answer locked in","답을 냈어요"],px_right:["Correct!","정답!"],px_wrong:["Not this time","아쉬워요"],
 s_photos:["Photos","사진"],s_phnote:["Add your own photos for Picture reveal: family, pets, places. They stay on this device. Name each one, like “Grandma / 할머니”.","그림 맞히기에 쓸 사진을 추가하세요: 가족, 반려동물, 장소. 이 기기에만 저장돼요. “Grandma / 할머니”처럼 이름을 적으세요."],
@@ -2952,7 +2960,7 @@ const HOW={
 ladder:[["Pick a saved ladder, or make a new one.","저장된 사다리를 고르거나 새로 만드세요."],["Each player picks a starting lane, then may add one extra rung (or skip).","각자 출발할 줄을 고르고, 가로줄 하나를 추가하거나 건너뛰어요."],["Press Go! Every surprise stop pops open on the way down, and the bottom holds the grand prize.","출발! 내려가는 길에 깜짝 칸이 열리고, 맨 아래에 최종 상품이 있어요."]],
 wheel:[["Choose what goes on the wheel: players, prizes or your own list.","돌림판에 넣을 것을 골라요: 참가자, 상품, 직접 입력."],["Press the big SPIN button.","큰 '돌려라!' 버튼을 누르세요."],["Wherever the arrow stops wins!","화살표가 멈춘 곳이 당첨!"]],
 trivia:[["Read the question out loud.","문제를 소리 내어 읽어 주세요."],["Everyone shouts their answer, then press Reveal answer.","모두 답을 외친 다음 '정답 공개'를 누르세요."],["Tap the name of everyone who got it right. They get 1 point.","맞힌 사람 이름을 누르면 1점을 받아요."]],
-pixel:[["The whole screen fills with tiny pixels. One by one they change into a picture.","화면이 작은 픽셀로 가득 차고, 하나씩 바뀌면서 그림이 나타나요."],["Shout your guess, or tap it on your phone. Tap a wrong one on the TV to cross it out.","정답을 외치거나 폰으로 고르세요. 틀린 건 TV에서 눌러 지워요."],["The sooner you get it, the more points! Phone answers score themselves.","빨리 맞힐수록 점수가 커요! 폰으로 낸 답은 자동으로 채점돼요."]],
+pixel:[["A picture is hidden under small tiles. They clear away bit by bit. Press Pause if you need more time.","작은 조각 밑에 그림이 숨어 있어요. 조각이 조금씩 사라져요. 시간이 더 필요하면 일시정지를 누르세요."],["Shout your guess, or tap it on your phone. Tap a wrong one on the TV to cross it out.","정답을 외치거나 폰으로 고르세요. 틀린 건 TV에서 눌러 지워요."],["The sooner you get it, the more points! Phone answers score themselves.","빨리 맞힐수록 점수가 커요! 폰으로 낸 답은 자동으로 채점돼요."]],
 charades:[["One person acts. Only they tap the card to see the word.","한 사람이 설명해요. 그 사람만 카드를 눌러 단어를 봐요."],["Press Start and act it out. No talking!","'시작'을 누르고 몸으로 표현해요. 말하면 안 돼요!"],["Whoever guesses first: tap their name for 1 point.","먼저 맞힌 사람 이름을 누르면 1점!"]],
 live:[["Pick a game at the top, then press Start round.","위에서 게임을 고르고 '라운드 시작'을 누르세요."],["Everyone answers secretly: on their phone (scan the code), or by tapping their name on this screen.","모두 몰래 답해요: 폰으로(코드 스캔) 또는 이 화면에서 내 이름을 눌러서."],["When everyone has a ✓, press Reveal!","모두 ✓ 표시가 되면 '공개!'를 누르세요."]],
 podium:[["Press Reveal the winners.","'우승자 발표'를 누르세요."],["Places appear from last to first.","꼴찌부터 1등까지 차례로 공개돼요."],["If first place is a tie, play the quick tie breaker or share the crown.","1등이 동점이면 짧은 결승전을 하거나 공동 우승을 하세요."],["Then start a new game, or go Home.","그다음 새 게임을 시작하거나 처음으로 가요."]]};
@@ -3221,7 +3229,7 @@ const TITLES={new:"n_new",ladder:"g_ladder",wheel:"g_wheel",trivia:"g_trivia",pi
 const modHide=()=>{$("mod").hidden=true};
 function ask(qk,onYes){const mi=$("modIn");mi.innerHTML=`<div class="cf"><p class="q">${t(qk)}</p><div class="bar"><button class="big" id="cfn">${t("no")}</button><button class="pri big" id="cfy">${t("yes")}</button></div></div>`;$("mod").hidden=false;
   $("cfn").onclick=modHide;$("cfy").onclick=()=>{modHide();onYes();if(performance.now()-sndT>80)SND.yes()};$("cfy").focus()}
-function help(v){const st=HOW[v];if(!st)return;const mi=$("modIn");
+function help(v){const st=HOW[v];if(!st)return;if(v==="pixel")pxPause(true);const mi=$("modIn");
   mi.innerHTML=`<div class="hw"><h2>${t(TITLES[v])}</h2><ol>${st.map((s,k)=>`<li><b>${k+1}</b><span>${B(s)}</span></li>`).join("")}</ol><button class="pri big" id="hwok" style="width:100%">${t("got")}</button></div>`;
   $("mod").hidden=false;$("hwok").onclick=modHide;$("hwok").focus()}
 const inProgress=()=>S.night||(!S.over&&S.scores.some(x=>x));
@@ -3543,8 +3551,8 @@ function pxSavePix(){try{localStorage.setItem("fgn26pix",JSON.stringify(PIX))}ca
 function pxLoadFile(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=540,sc=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.82))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(f)})}
 function pxDeck(){const d=PIX.filter(x=>x.img).map(x=>({img:x.img,t:splitBi(x.n||"?")}));if(S.pxBuilt!==false||!d.length)for(const [e,en,ko] of PXD)d.push({e,t:[en,ko]});return d}
 /* the reveal lasts PXN steps of PXMS; the step number sets how many points a guess is worth */
-const PXN=10,PXMS=2300,PXCOLS=72,PXPAL=[[232,40,60],[255,201,60],[47,111,224],[255,245,234],[22,163,90],[255,138,61],[155,77,255],[34,211,238],[255,122,192],[28,34,64]];
-let pxPh="ready",pxLv=0,pxT=0,pxR=Math.floor(Date.now()/1000)%1e8,pxOpt=[],pxWrong=new Set(),pxAw=new Map(),pxStamp={},pxWorth=3,pxSrc=null,pxG=null,pxT0=0,pxEnd=0,pxRaf=0,pxFor=-1;
+const PXN=10,PXMS=2300,PXCOLS=40;
+let pxPh="ready",pxLv=0,pxT=0,pxR=Math.floor(Date.now()/1000)%1e8,pxOpt=[],pxWrong=new Set(),pxAw=new Map(),pxStamp={},pxWorth=3,pxSrc=null,pxG=null,pxT0=0,pxHeld=0,pxPaused=false,pxEnd=0,pxRaf=0,pxFor=-1;
 const pxPts=lv=>lv<=3?3:lv<=6?2:1;
 function pxCur(){const D=pxDeck();if(!Array.isArray(S.pxord)||S.pxord.length!==D.length){S.pxord=shuffle(D.map((_,i)=>i));S.pxi=0;if(pxPh!=="ready"){clearInterval(pxT);pxPh="ready";pxLv=0;pxR++;pxWrong=new Set();pxAw=new Map();pxOpt=[]}}S.pxi=ci(S.pxi||0,0,D.length-1);return{D,k:S.pxord[S.pxi]}}
 function pxOptsFor(D,k){if(pxFor===pxR+"_"+k&&pxOpt.length)return pxOpt;const same=D.map((_,i)=>i).filter(i=>i!==k&&(!!D[i].img)===(!!D[k].img));const other=D.map((_,i)=>i).filter(i=>i!==k&&!same.includes(i));
@@ -3557,52 +3565,53 @@ function pxSource(it,cb){const key=it.img||it.e;if(pxSrc?.key===key){cb();return
 const mkC=(w,h)=>{const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 /* shrink in halves so every tile gets a true average colour */
 function pxShrink(c,w,h){while(c.width>w*2&&c.height>h*2){const d=mkC(c.width/2,c.height/2);d.getContext("2d").drawImage(c,0,0,d.width,d.height);c=d}const d=mkC(w,h);d.getContext("2d").drawImage(c,0,0,d.width,d.height);return d}
-/* free space for the subject; kept while the answer shows so the picture doesn't jump */
-let pxB=null;
-function pxBox(m,W,H){if(pxPh==="shown"&&pxB&&pxB.W===W&&pxB.H===H)return pxB;let left=0,top=0;for(let e=m;e;e=e.offsetParent){left+=e.offsetLeft;top+=e.offsetTop}return pxB={left,top,width:m.offsetWidth,height:m.offsetHeight,W,H}}
-/* build the full-screen picture (subject centred in the free space above the answers) and its tile grid */
-function pxLayout(){const cv=$("pxc"),m=$("pxmain");if(!cv||!m||!pxSrc)return;const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
-  const ts=Math.max(W,H)/PXCOLS,cols=Math.ceil(W/ts-.01),rows=Math.ceil(H/ts-.01),full=mkC(cols*ts,rows*ts),g=full.getContext("2d"),b=pxBox(m,W,H),FW=full.width,FH=full.height;
-  const x=b.left+b.width/2,y=b.top+b.height/2;
-  if(pxSrc.im){const im=pxSrc.im,cs=Math.max(FW/im.width,FH/im.height),bg=mkC(24,24*FH/FW),bw=FW/cs,bh=FH/cs;bg.getContext("2d").drawImage(im,(im.width-bw)/2,(im.height-bh)/2,bw,bh,0,0,bg.width,bg.height);g.drawImage(bg,0,0,FW,FH);g.fillStyle="rgba(8,14,22,.45)";g.fillRect(0,0,FW,FH);
-    const k=Math.min(b.width/im.width,b.height/im.height),w=im.width*k,h=im.height*k;g.drawImage(im,x-w/2,y-h/2,w,h)}
-  else{const gr=g.createLinearGradient(0,0,FW,FH);gr.addColorStop(0,`hsl(${pxSrc.hue},70%,72%)`);gr.addColorStop(1,`hsl(${(pxSrc.hue+50)%360},65%,52%)`);g.fillStyle=gr;g.fillRect(0,0,FW,FH);
-    const z=Math.min(b.width,b.height)*.86;g.font=`${z}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillText(pxSrc.e,x,y+z*.06)}
-  cv.width=Math.round(W);cv.height=Math.round(H);
-  pxG={full,cols,rows,ts,px:pxShrink(full,cols,rows).getContext("2d").getImageData(0,0,cols,rows).data,small:mkC(cols,rows)};pxDraw()}
+/* fit the picture's frame into the space beside the answers, then cut it into tiles */
+function pxLayout(){const cv=$("pxc"),m=$("pxmain");if(!cv||!m||!pxSrc)return;const im=pxSrc.im,ar=im?im.width/im.height:1,mw=m.clientWidth-8,mh=m.clientHeight-8;if(mw<=0||mh<=0)return;
+  const cols=ar>=1?PXCOLS:Math.max(1,Math.round(PXCOLS*ar)),rows=ar>=1?Math.max(1,Math.round(PXCOLS/ar)):PXCOLS,cs=Math.min(mw/cols,mh/rows),dpr=Math.min(2,devicePixelRatio||1),ts=Math.max(1,Math.round(cs*dpr));
+  cv.style.width=cols*cs+8+"px";cv.style.height=rows*cs+8+"px";const full=mkC(cols*ts,rows*ts),g=full.getContext("2d"),W=full.width,H=full.height;
+  if(im)g.drawImage(im,0,0,W,H);
+  else{g.fillStyle=`hsl(${pxSrc.hue},45%,80%)`;g.fillRect(0,0,W,H);const z=W*.76;g.font=`${z}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillText(pxSrc.e,W/2,H/2+z*.06)}
+  cv.width=W;cv.height=H;pxG={full,cols,rows,ts,px:pxShrink(full,cols,rows).getContext("2d").getImageData(0,0,cols,rows).data,small:mkC(cols,rows)};pxDraw()}
 const pxHash=(a,b)=>{let h=Math.imul(a+1,374761393)^Math.imul(b+7,668265263);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
-/* a tile that hasn't settled drifts between random colours: half bright ones, half borrowed from the picture */
-function pxNoise(i,k){const v=pxHash(i,k*31+pxR*977),w=pxHash(i,k*57+pxR*131+5);if(v<.5)return PXPAL[w*PXPAL.length|0];const j=(w*pxG.cols*pxG.rows|0)*4,d=pxG.px;return[d[j],d[j+1],d[j+2]]}
-function pxDraw(){cancelAnimationFrame(pxRaf);const cv=$("pxc");if(!cv||!pxG)return;const g=cv.getContext("2d"),now=performance.now(),G=pxG,W=G.cols*G.ts,H=G.rows*G.ts;
-  const fade=pxPh==="shown"?(RM.matches?1:Math.min(1,(now-pxEnd)/700)):0;
-  if(fade<1){const at=pxPh==="ready"?-1:(pxPh==="shown"?pxEnd:now)-pxT0,sg=G.small.getContext("2d"),im=sg.createImageData(G.cols,G.rows),o=im.data,all=PXN*PXMS;
-    for(let i=0,n=G.cols*G.rows;i<n;i++){const j=i*4,ph=Math.max(0,at)/2200+pxHash(i,3),k=RM.matches?0:Math.floor(ph),A=pxNoise(i,k);let c=A;
-      if(!RM.matches){const f=Math.max(0,(ph-k-.8)/.2);if(f){const B2=pxNoise(i,k+1);c=[0,1,2].map(q=>A[q]+(B2[q]-A[q])*f)}}
-      /* each tile has its own moment to turn into the picture: few at first, then more and more */
+const pxElapsed=()=>pxPh==="run"&&!pxPaused?performance.now()-pxT0:pxHeld;
+/* covered tiles stay one still, quiet colour; each clears once and never flickers */
+function pxDraw(){cancelAnimationFrame(pxRaf);const cv=$("pxc");if(!cv||!pxG)return;const g=cv.getContext("2d"),G=pxG,W=cv.width,H=cv.height;
+  const fade=pxPh==="shown"?(RM.matches?1:Math.min(1,(performance.now()-pxEnd)/700)):0;
+  if(fade<1){const at=pxPh==="ready"?-1:pxElapsed(),sg=G.small.getContext("2d"),im=sg.createImageData(G.cols,G.rows),o=im.data,all=PXN*PXMS;
+    for(let i=0,n=G.cols*G.rows;i<n;i++){const j=i*4,v=pxHash(i,3)*10-5,c=[44+v,74+v,60+v];
+      /* each tile has its own moment to clear: few at first, then more and more */
       const due=Math.pow(pxHash(i,pxR*53+11),1/1.5)*all*.97,s=at<0?0:Math.max(0,Math.min(1,(at-due)/(RM.matches?1:350)));
       for(let q=0;q<3;q++)o[j+q]=c[q]+(G.px[j+q]-c[q])*s;o[j+3]=255}
     sg.putImageData(im,0,0);g.globalAlpha=1;g.imageSmoothingEnabled=false;g.drawImage(G.small,0,0,W,H)}
   if(fade>0){g.globalAlpha=fade;g.imageSmoothingEnabled=true;g.drawImage(G.full,0,0);g.globalAlpha=1}
-  if(pxPh==="run"||(pxPh==="shown"&&fade<1))pxRaf=requestAnimationFrame(pxDraw)}
+  if((pxPh==="run"&&!pxPaused)||(pxPh==="shown"&&fade<1))pxRaf=requestAnimationFrame(pxDraw)}
+/* the live region sits outside #view, so redrawing the page doesn't swallow the message */
+const pxSay=x=>{$("srl").textContent=x};
+const pxWorthT=()=>P(T.px_worth.map(x=>x.replace("{n}",pxWorth)));
+const pxName=(k,o)=>P(T[k].map((x,j)=>x.replace("{n}",pxT_(pxDeck(),o)[j]||pxT_(pxDeck(),o)[0])));
 const pxRO=new ResizeObserver(()=>{if(view==="pixel")pxLayout()});
-R.pixel=()=>{const {D,k}=pxCur(),it=D[k],opts=pxOptsFor(D,k);const OC=["#e8283c","#2f6fe0","#e0a100","#16a35a","#9b4dff","#ff7a1a"];
-  pxWorth=pxPh==="shown"?pxWorth:pxPts(pxLv);
-  $("view").innerHTML=`<canvas id="pxc" aria-hidden="true"></canvas><div class="v board pxw"><div class="pxtop"><span>${esc(P(T.px_pic))} <b>${S.pxi+1}</b> / ${D.length}${phoneCount()?` · 📱 ${esc(P(T.px_phone))}`:""}</span>${pxPh==="run"?`<button class="gold" id="pxshow">${t("px_show")}</button>`:""}${pxPh==="shown"?`<div class="opt yes" style="--oc:${OC[opts.indexOf(k)]}"><b>${"ABCDEF"[opts.indexOf(k)]}</b><span>${B(pxT_(D,k))}</span></div><button class="pri big" id="pxnext"><span>${t("px_next")}</span> ▶</button>`:`<span class="pxworth" id="pxw">${esc(P(T.px_worth.map(x=>x.replace("{n}",pxWorth))))}</span>`}</div>
-  <div class="pxmain" id="pxmain">${pxPh==="ready"?`<div class="pxmid"><div class="pxq">?</div><button class="pri big xl" id="pxgo">▶ ${t("px_start")}</button></div>`:""}</div>
-  ${pxPh==="shown"?`<div class="award" id="pxaw"><span style="font-weight:700">${esc(tp("px_who"))} (+${pxWorth})</span>${S.players.map((_,i)=>`<button class="aw" style="--c:${col(i)}" data-p="${i}" aria-pressed="${pxAw.has(i)}">${av(i)}${esc(nm(i))}</button>`).join("")}</div>`
-  :`<div class="pxopts" id="pxopts">${opts.map((o,j)=>`<button class="opt${pxWrong.has(o)?" wrong":""}" style="--oc:${OC[j]}" data-px="${o}"><b>${"ABCDEF"[j]}</b><span>${B(pxT_(D,o))}</span></button>`).join("")}</div>`}</div>`;
-  pxG=null;pxRO.disconnect();pxSource(it,()=>{pxLayout();pxRO.observe($("pxmain"));pxRO.observe($("pxc"))});
-  $("pxgo")&&($("pxgo").onclick=pxStart);$("pxshow")&&($("pxshow").onclick=pxShow);$("pxnext")&&($("pxnext").onclick=pxNext);
-  $("pxopts")&&($("pxopts").onclick=e=>{const b=e.target.closest("[data-px]");if(!b||pxPh!=="run")return;const o=/^x/.test(b.dataset.px)?b.dataset.px:+b.dataset.px;if(o===k)pxShow();else if(!pxWrong.has(o)){pxWrong.add(o);b.classList.add("wrong");SND.buzz();humbug("wrong",null,{quiet:true})}});
+R.pixel=()=>{const {D,k}=pxCur(),it=D[k],opts=pxOptsFor(D,k),shown=pxPh==="shown",run=pxPh==="run";
+  pxWorth=shown?pxWorth:pxPts(pxPh==="ready"?0:pxLv);
+  $("view").innerHTML=`<div class="v board pxw"><div class="pxtop"><span>${esc(P(T.px_pic))} <b>${S.pxi+1}</b> / ${D.length}${phoneCount()?` · 📱 ${esc(P(T.px_phone))}`:""}</span>${shown?"":`<span class="pxworth" id="pxw">${esc(pxWorthT())}</span>`}</div>
+  <div class="pxgrid"><div class="pxmain" id="pxmain"><canvas id="pxc" role="img" aria-label="${esc(shown?P(pxT_(D,k)):P(T.px_hid))}"></canvas>${pxPh==="ready"?`<div class="pxmid"><button class="pri big xl" id="pxgo">▶ ${t("px_start")}</button></div>`:""}</div>
+  <div class="pxside">${shown?`<div class="pxans" id="pxans" tabindex="-1"><b>${"ABCDEF"[opts.indexOf(k)]}</b><span>${B(pxT_(D,k))}</span></div>
+  <div class="award" id="pxaw" role="group" aria-labelledby="pxwho"><span id="pxwho" style="font-weight:700">${esc(tp("px_who"))} (+${pxWorth})</span>${S.players.map((_,i)=>`<button class="aw" style="--c:${col(i)}" data-p="${i}" aria-pressed="${pxAw.has(i)}">${av(i)}${esc(nm(i))}</button>`).join("")}</div>
+  <div class="pxctl"><button class="pri" id="pxnext"><span>${t("px_next")}</span> ▶</button></div>`
+  :`<div class="pxopts" id="pxopts">${opts.map((o,j)=>`<button class="opt${pxWrong.has(o)?" wrong":""}" aria-disabled="${!run||pxWrong.has(o)}" data-px="${o}"><b>${"ABCDEF"[j]}</b><span>${B(pxT_(D,o))}</span></button>`).join("")}</div>${run?`<div class="pxctl"><button id="pxpause">${t(pxPaused?"px_resume":"px_pause")}</button><button class="gold" id="pxshow">${t("px_show")}</button></div>`:""}`}</div></div></div>`;
+  pxG=null;pxRO.disconnect();pxSource(it,()=>{pxLayout();pxRO.observe($("pxmain"))});
+  $("pxgo")&&($("pxgo").onclick=pxStart);$("pxshow")&&($("pxshow").onclick=pxShow);$("pxpause")&&($("pxpause").onclick=()=>pxPause(!pxPaused));$("pxnext")&&($("pxnext").onclick=pxNext);
+  $("pxopts")&&($("pxopts").onclick=e=>{const b=e.target.closest("[data-px]");if(!b||pxPh!=="run")return;const o=/^x/.test(b.dataset.px)?b.dataset.px:+b.dataset.px;if(o===k)pxShow();else if(!pxWrong.has(o)){pxWrong.add(o);b.classList.add("wrong");b.setAttribute("aria-disabled",true);pxSay(pxName("px_out",o));SND.buzz();humbug("wrong",null,{quiet:true})}});
   $("pxaw")&&($("pxaw").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const i=+b.dataset.p;if(pxAw.has(i)){const w=pxAw.get(i);pxAw.delete(i);SND.tock();addPts(i,-w,true)}else{pxAw.set(i,pxWorth);addPts(i,pxWorth);confetti(40)}b.setAttribute("aria-pressed",pxAw.has(i))});
   pushPresence()};
-function pxStart(){ac();pxPh="run";pxLv=0;pxT0=performance.now();pxStamp={};SND.whoosh();R.pixel();clearInterval(pxT);
-  pxT=setInterval(()=>{if(view!=="pixel"||pxPh!=="run"){clearInterval(pxT);return}pxLv++;if(pxLv>=PXN){pxShow();return}pxLv>=PXN-2?SND.tock():SND.tick();
-    const w=pxPts(pxLv);if(w!==pxWorth){pxWorth=w;const el=$("pxw");if(el)el.textContent=P(T.px_worth.map(x=>x.replace("{n}",w)));SND.pop()}pushPresence()},PXMS)}
-function pxShow(){clearInterval(pxT);if(pxPh==="shown")return;humHide();ac();pxWorth=pxPts(pxLv);pxPh="shown";pxEnd=performance.now();
+function pxStart(){ac();pxPh="run";pxPaused=false;pxHeld=0;pxLv=0;pxT0=performance.now();pxStamp={};SND.whoosh();R.pixel();$("pxpause")?.focus();pxSay(pxWorthT());pxRun()}
+function pxRun(){clearInterval(pxT);
+  pxT=setInterval(()=>{if(view!=="pixel"||pxPh!=="run"){clearInterval(pxT);return}const lv=Math.floor(pxElapsed()/PXMS);if(pxPaused||lv<=pxLv)return;pxLv=lv;if(pxLv>=PXN){pxShow();return}pxLv>=PXN-2?SND.tock():SND.tick();
+    const w=pxPts(pxLv);if(w!==pxWorth){pxWorth=w;const el=$("pxw");if(el)el.textContent=pxWorthT();pxSay(pxWorthT());SND.pop()}pushPresence()},100)}
+function pxPause(on){if(pxPh!=="run"||on===pxPaused)return;if(on){pxHeld=pxElapsed();pxPaused=true}else{pxT0=performance.now()-pxHeld;pxPaused=false}const b=$("pxpause");if(b)b.innerHTML=t(on?"px_resume":"px_pause");pxDraw()}
+function pxShow(){clearInterval(pxT);if(pxPh==="shown")return;humHide();ac();pxWorth=pxPts(pxLv);pxHeld=pxElapsed();pxPaused=false;pxPh="shown";pxEnd=performance.now();
   const {D,k}=pxCur();for(const [i,v] of Object.entries(pxPhoneAns()))if(+v===k&&!pxAw.has(+i)){const pts=pxPts(pxStamp[i]??pxLv);pxAw.set(+i,pts);addPts(+i,pts,true)}
-  const ph=Object.values(pxPhoneAns()),miss=ph.length&&!ph.some(v=>+v===k),r0=pxR;SND.drum(.6);setTimeout(()=>{if(view!=="pixel"||pxR!==r0)return;if(miss){SND.ding();setTimeout(()=>{if(view==="pixel"&&pxR===r0)humbug("wrong")},700)}else{SND.fan();confetti(120)}say([`It's ${D[k].t[0]}!`,`정답은 ${D[k].t[1]}!`])},600);R.pixel()}
-function pxNext(){S.pxi=(S.pxi||0)+1;const D=pxDeck();if(S.pxi>=D.length){S.pxi=0;S.pxord=shuffle(D.map((_,i)=>i))}pxPh="ready";pxLv=0;pxR++;pxWrong=new Set();pxAw=new Map();pxStamp={};pxOpt=[];save();SND.whoosh();R.pixel()}
+  const ph=Object.values(pxPhoneAns()),miss=ph.length&&!ph.some(v=>+v===k),r0=pxR;SND.drum(.6);setTimeout(()=>{if(view!=="pixel"||pxR!==r0)return;if(miss){SND.ding();setTimeout(()=>{if(view==="pixel"&&pxR===r0)humbug("wrong")},700)}else{SND.fan();confetti(120)}say([`It's ${D[k].t[0]}!`,`정답은 ${D[k].t[1]}!`])},600);R.pixel();if($("mod").hidden)$("pxans")?.focus({preventScroll:true});pxSay(pxName("px_is",k))}
+function pxNext(){S.pxi=(S.pxi||0)+1;const D=pxDeck();if(S.pxi>=D.length){S.pxi=0;S.pxord=shuffle(D.map((_,i)=>i))}pxPh="ready";pxLv=0;pxR++;pxWrong=new Set();pxAw=new Map();pxStamp={};pxOpt=[];save();SND.whoosh();R.pixel();$("pxgo")?.focus();pxSay(P(T.px_pic)+" "+(S.pxi+1))}
 function pxPhoneAns(){const out={};for(const pe of peers){const pr=pe.presence||{};if(pr.role!=="player")continue;const i=ci(pr.p,-1,7);if(i<0||i>=N())continue;const a=pr.ans;if(a&&typeof a==="object"&&a.r==="px"+pxR)out[i]=pxOpt[ci(a.v,0,5)]}return out}
 
 /* ---------- trivia ---------- */
@@ -3919,7 +3928,9 @@ function applyTheme(){const h=FEST();document.documentElement.dataset.fest=h?"ho
 function applyLang(){document.documentElement.lang=S.lang==="en"?"en":"ko";for(const el of document.querySelectorAll("[data-i]"))el.innerHTML=B(T[el.dataset.i]);
   for(const el of document.querySelectorAll("[data-ib]")){const p=T[el.dataset.ib];el.innerHTML=S.lang==="both"?esc(p[1])+"<small>"+esc(p[0])+"</small>":esc(pick(p))}
   for(const b of document.querySelectorAll(".seg button"))b.setAttribute("aria-pressed",b.dataset.l===S.lang);applyTheme();$("bSound").setAttribute("aria-pressed",!!S.sound);$("bVoice").setAttribute("aria-pressed",!!S.voice)}
-document.querySelector(".seg").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;S.lang=b.dataset.l;save();applyLang();route()};
+document.querySelector(".seg").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;S.lang=b.dataset.l;save();applyLang();
+  /* changing language mid-picture keeps the round going */
+  const run=view==="pixel"&&pxPh==="run",was=pxPaused;if(run)pxPause(true);route();if(run){pxPh="run";R.pixel();pxRun();if(!was)pxPause(false)}};
 $("logo").onclick=()=>go("home");$("bHome").onclick=()=>{ac();SND.whoosh();go("home")};$("bSet").onclick=()=>go("setup");
 $("bHelp").onclick=()=>help(view);$("bScore").onclick=()=>{S.sbOn=!S.sbOn;save();renderSB()};$("bEnd").onclick=()=>ask("end_q",()=>go("podium"));
 $("mod").onclick=e=>{if(e.target.id==="mod")modHide()};
