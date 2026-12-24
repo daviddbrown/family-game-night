@@ -2739,8 +2739,8 @@ lp_title:["Which ladder?","어떤 사다리로 할까요?"],lp_sub:["Pick a save
 lp_prz:["grand prizes","개 최종 상품"],lp_stp:["stops each","개 중간 칸"],lp_play:["Play","시작"],lp_edit:["Edit","수정"],lp_new:["Make a new ladder","새 사다리 만들기"],lp_newsub:["We'll walk you through it","차례로 안내해 드려요"],lp_untitled:["My ladder","나의 사다리"],
 le_step:["Step","단계"],le_name:["Name this ladder","사다리 이름을 정해요"],le_namesub:["So you can find it again later.","나중에 다시 찾기 쉽게요."],le_nameph:["My ladder","나의 사다리"],
 le_prz:["Grand prizes at the bottom","맨 아래 최종 상품"],le_przsub:["You have {n} players. Each one wins one of these, shuffled. If there are fewer prizes than players, the rest get “Better luck next time”.","참가자는 {n}명이에요. 각자 하나씩 무작위로 받아요. 상품이 모자라면 나머지는 '꽝'이에요."],le_przph:["Type a prize","상품을 적으세요"],
-le_ns:["How many stops on the way down?","내려가는 길에 몇 번 멈출까요?"],le_nssub:["Every player stops the same number of times.","모든 참가자가 같은 횟수만큼 멈춰요."],le_nsd:["Each player stops {n} times","한 사람당 {n}번 멈춰요"],le_ns0:["No stops, straight to the grand prize","중간 칸 없이 바로 최종 상품"],
-le_st:["What's at the stops?","중간 칸에는 뭐가 있나요?"],le_stsub:["Write a mission, a small prize or a surprise. Pick points if it should change the score. Stops are shuffled.","미션, 작은 상품, 깜짝 선물을 적으세요. 점수를 바꾸려면 점수를 고르세요. 순서는 섞여요."],le_stph:["Type a stop","중간 칸 내용"],le_nopts:["No points","점수 없음"],
+le_ns:["How many stops on the way down?","내려가는 길에 몇 번 멈출까요?"],le_nssub:["Every player stops the same number of times, up to 15. More stops make a taller ladder.","모든 참가자가 같은 횟수만큼 멈춰요. 최대 15번, 많을수록 사다리가 길어져요."],le_nsd:["Each player stops {n} times","한 사람당 {n}번 멈춰요"],le_ns0:["No stops, straight to the grand prize","중간 칸 없이 바로 최종 상품"],
+le_st:["What's at the stops?","중간 칸에는 뭐가 있나요?"],le_stsub:["Write as many as you like: a mission, a small prize or a surprise. Pick +1 or −1 if it should change the score. They're shuffled onto the ladder.","원하는 만큼 적으세요: 미션, 작은 상품, 깜짝 선물. 점수를 바꾸려면 +1이나 −1을 고르세요. 사다리에 섞여서 놓여요."],le_stph:["Type a stop","중간 칸 내용"],le_nopts:["No points","점수 없음"],
 le_adds:["Add a stop","칸 추가"],le_sugg:["Add suggestions","추천 추가"],le_ready:["Ready to go!","준비 완료!"],le_saveplay:["Save & play","저장하고 시작"],le_later:["Save for later","저장만 하기"],le_del:["Delete this ladder","이 사다리 삭제"],le_delq:["Delete this ladder?","이 사다리를 삭제할까요?"],
 le_need:["Add at least one stop, or go back and choose 0 stops","칸을 하나 이상 추가하거나, 0개로 바꾸세요"],le_saved:["Saved","저장했어요"],
 l_again:["New ladder, same setup","같은 설정으로 새 사다리"],l_other:["Choose another ladder","다른 사다리 고르기"],s_ladders:["Ladders","사다리"],s_ladnote:["Your saved ladders. Each has its own grand prizes and stops.","저장된 사다리예요. 사다리마다 최종 상품과 중간 칸이 따로 있어요."],l_stops:["Stops on the way","중간 칸 수"],l_grand:["Grand prize","최종 상품"],l_stop:["Stop!","도착!"],
@@ -2986,7 +2986,7 @@ R.new=()=>{const dots=`<div class="dots"><i class="${nstep===1?"on":""}"></i><i 
 $("view").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){ac();SND.whoosh();go(b.dataset.go)}});
 
 /* ---------- ladder ---------- */
-const ROWS=10,MAXSTOPS=8;
+const MAXSTOPS=15,rowsFor=ns=>Math.max(10,ci(ns,0,MAXSTOPS)+3),LROWS=()=>S.lad?.rows||10;
 /* ---- saved ladders: each one is a name, grand prizes, stop rows {x,p} and a stop count ---- */
 const splitBi=x=>{const a=String(x||"").split("/").map(s=>s.trim());return a.length>1?[a[0],a.slice(1).join(" / ")]:[a[0]||"",a[0]||""]};
 const rowFromLine=l=>{const m=/^([+-]\d{1,2})\s*(.*)$/.exec(l.trim());return{x:m?m[2]:l.trim(),p:m?+m[1]:0}};
@@ -2997,17 +2997,17 @@ function exampleLadders(st){return[
 const ladName=L=>main(splitBi(L.name))||main(T.lp_untitled);
 const ladById=id=>(S.ladders||[]).find(L=>L.id===id);
 const stopsOf=L=>(L.stops||[]).filter(r=>String(r.x||"").trim()||r.p).map(r=>({pts:ci(r.p,-9,9),t:splitBi(r.x)}));
-function bands(k){const r=[];for(let j=0;j<k;j++)r.push(Math.round((j+1)*(ROWS-1)/(k+1)-.5));return[...new Set(r)].filter(b=>b>=0&&b<ROWS-1)}
+function bands(k,R=rowsFor(k)){const r=[];for(let j=0;j<k;j++)r.push(Math.round((j+1)*(R-1)/(k+1)-.5));return[...new Set(r)].filter(b=>b>=0&&b<R-1)}
 const stopIt=s=>{const L=S.lad?.st||[];return L.length?L[s.k%L.length]:null};
 const stopIcon=it=>!it?"★":it.pts>0?"+"+it.pts:it.pts<0?"−"+(-it.pts):"★";
 const stopText=it=>main(it.t)||((it.pts>0?"+":"")+it.pts+" "+pick(T.pts));
-function newLad(L){const n=N(),r=[];for(let row=0;row<ROWS;row++){const used=new Set();const k=1+(Math.random()*Math.max(1,Math.floor((n-1)/2))|0);for(let j=0;j<k*3&&used.size<k;j++){const a=Math.random()*(n-1)|0;if([...used].some(b=>Math.abs(b-a)<=1))continue;used.add(a)}used.forEach(a=>r.push([row,a]))}
+function newLad(L){const n=N(),r=[],ROWS=rowsFor(L.ns);for(let row=0;row<ROWS;row++){const used=new Set();const k=1+(Math.random()*Math.max(1,Math.floor((n-1)/2))|0);for(let j=0;j<k*3&&used.size<k;j++){const a=Math.random()*(n-1)|0;if([...used].some(b=>Math.abs(b-a)<=1))continue;used.add(a)}used.forEach(a=>r.push([row,a]))}
   for(let c=0;c<n-1;c++)if(!r.some(x=>x[1]===c)){for(let tries=0;tries<30;tries++){const row=Math.random()*ROWS|0;if(!r.some(x=>x[0]===row&&Math.abs(x[1]-c)<=1)){r.push([row,c]);break}}}
-  const st=stopsOf(L),stops=[];if(st.length){let bag=[];for(const b of bands(ci(L.ns,0,MAXSTOPS)))for(let c=0;c<n;c++){if(!bag.length)bag=shuffle([...st.keys()]);stops.push({b,c,k:bag.pop()})}}
+  const st=stopsOf(L),stops=[];if(st.length){let bag=[];for(const b of bands(ci(L.ns,0,MAXSTOPS),ROWS))for(let c=0;c<n;c++){if(!bag.length)bag=shuffle([...st.keys()]);stops.push({b,c,k:bag.pop()})}}
   const pz=(L.prizes||[]).map(p=>String(p).trim()).filter(Boolean);
-  return{n,pid:L.id,name:L.name,rungs:r,done:[],ord:shuffle(Array.from({length:n},(_,i)=>i)),hide:L.hide!==false,stops,st,pz,ns:ci(L.ns,0,MAXSTOPS)}}
+  return{n,pid:L.id,name:L.name,rungs:r,done:[],ord:shuffle(Array.from({length:n},(_,i)=>i)),hide:L.hide!==false,stops,st,pz,ns:ci(L.ns,0,MAXSTOPS),rows:ROWS}}
 function ladPrize(slot){const k=S.lad.ord[slot];const p=(S.lad.pz?.[k]||"").trim();return p?main(splitBi(p)):pick(T.dud)}
-function trace(i){let c=i;const pts=[[c,-1]],cols=[];for(let r=0;r<ROWS;r++){if(S.lad.rungs.some(x=>x[0]===r&&x[1]===c)){pts.push([c,r],[c+1,r]);c++}else if(S.lad.rungs.some(x=>x[0]===r&&x[1]===c-1)){pts.push([c,r],[c-1,r]);c--}cols.push(c)}pts.push([c,ROWS]);return{end:c,pts,cols}}
+function trace(i){const ROWS=LROWS();let c=i;const pts=[[c,-1]],cols=[];for(let r=0;r<ROWS;r++){if(S.lad.rungs.some(x=>x[0]===r&&x[1]===c)){pts.push([c,r],[c+1,r]);c++}else if(S.lad.rungs.some(x=>x[0]===r&&x[1]===c-1)){pts.push([c,r],[c-1,r]);c--}cols.push(c)}pts.push([c,ROWS]);return{end:c,pts,cols}}
 const myStops=i=>{const tr=trace(i);return(S.lad.stops||[]).filter(s=>tr.cols[s.b]===s.c).sort((a,b)=>a.b-b.b)};
 let ladBusy=false,ladAnim=null,lstage="pick",ladNext=null,led=null,lstep=1;
 const ladLive=()=>S.lad&&S.lad.st&&S.lad.n===N();
@@ -3064,11 +3064,10 @@ function ladBoard(){const n=N();
   <div class="lgrid" id="ltop" style="--n:${n}"></div><div class="lfig" id="lfig" style="min-height:${240+S.lad.ns*22}px"><svg id="lsvg"></svg></div>
   <div class="grand">🏆 ${esc(tp("l_grand"))}</div><div class="lgrid" id="lbot" style="--n:${n}"></div>
   <div class="lres" id="lres"></div>
-  <div class="bar"><button class="pri big" id="lall">${t("l_all")}</button><button id="lnew">${t("l_again")}</button><button id="lpick">${t("l_other")}</button>
+  <div class="bar"><button id="lnew">${t("l_again")}</button><button id="lpick">${t("l_other")}</button>
   <label class="chk"><input type="checkbox" id="lhide" ${S.lad.hide?"checked":""}><span>${t("l_hide")}</span></label></div></div>`;
   ladTop();ladBot();ladDraw();
   $("ltop").onclick=e=>{const b=e.target.closest("[data-t]");if(b)ladGo(+b.dataset.t)};
-  $("lall").onclick=async()=>{for(let i=0;i<N();i++)if(!S.lad.done.includes(i)){await ladGo(i,true);if(view!=="ladder"||lstage!=="play")return}};
   $("lnew").onclick=()=>{if(ladBusy)return;const L=ladById(S.lad.pid)||{id:S.lad.pid,name:S.lad.name,prizes:S.lad.pz,stops:S.lad.st.map(s=>({x:s.t[0]===s.t[1]?s.t[0]:s.t.join(" / "),p:s.pts})),ns:S.lad.ns,hide:S.lad.hide};S.lad=newLad(L);save();SND.whoosh();R.ladder()};
   $("lpick").onclick=()=>{if(ladBusy)return;lstage="pick";SND.whoosh();R.ladder()};
   $("lhide").onchange=e=>{S.lad.hide=e.target.checked;const L=ladById(S.lad.pid);if(L)L.hide=S.lad.hide;save();ladDraw()};
@@ -3078,7 +3077,7 @@ function ladTop(){$("ltop").innerHTML=S.players.map((p,i)=>`<button class="lp${S
 function ladBot(){const ends={};for(const i of S.lad.done)ends[trace(i).end]=i;
   $("lbot").innerHTML=S.players.map((_,c)=>c in ends?`<div class="box op" style="--c:${col(ends[c])}"><div><b>${esc(nm(ends[c]))}</b>🏆 ${esc(ladPrize(c))}</div></div>`:`<div class="box cl">?</div>`).join("");
   $("lres").innerHTML=S.lad.done.map(i=>`<span style="--c:${col(i)}"><b>${esc(nm(i))}</b>${myStops(i).map(s=>{const it=stopIt(s);return it?` · ★ ${esc(stopText(it))}`:""}).join("")} · 🏆 ${esc(ladPrize(trace(i).end))}</span>`).join("")}
-function ladGeom(){const s=$("lsvg");const W=s.clientWidth,H=s.clientHeight,n=N();return{W,H,X:c=>W*(c+.5)/n,Y:r=>r<0?0:r>=ROWS?H:H*(r+.5)/ROWS}}
+function ladGeom(){const ROWS=LROWS(),s=$("lsvg");const W=s.clientWidth,H=s.clientHeight,n=N();return{W,H,X:c=>W*(c+.5)/n,Y:r=>r<0?0:r>=ROWS?H:H*(r+.5)/ROWS}}
 const stopY=(Y,b)=>(Y(b)+Y(b+1))/2;
 function stopsSvg(){const {X,Y}=ladGeom();const owner={};for(const i of S.lad.done)for(const s of myStops(i))owner[s.b+":"+s.c]=i;
   return(S.lad.stops||[]).map(s=>{const o=owner[s.b+":"+s.c];return stopMark(s,o==null?null:o,stopIt(s),X,Y)}).join("")}
