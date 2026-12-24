@@ -328,6 +328,19 @@ details.qe summary::-webkit-details-marker{display:none}
 details.qe summary span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 details.qe summary b{color:var(--gold)}
 
+.oth>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}
+.oth>summary::-webkit-details-marker{display:none}.oth>summary::before{content:"▸";color:var(--gold)}.oth[open]>summary::before{content:"▾"}
+.oth>div{display:grid;gap:10px}.oth textarea{min-height:100px}
+/* Minority wins pairs: one card per question */
+.mp{display:grid;grid-template-columns:2em minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px}
+.mp>b{color:var(--gold)}.mp .sd{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mp .vs{font-weight:900;color:var(--mute)}
+.mp .miss{display:none;grid-column:2/-1;color:var(--gold);font-size:15px;margin:0}.mp.inc{border-color:var(--gold)}.mp.inc .miss{display:block}
+/* things that can't be taken back sit apart, in red */
+.dz{margin-top:18px;border:2px solid var(--bad);border-radius:18px;padding:16px;display:grid;gap:14px}
+.dz h2{color:var(--bad)}.dz .row>span{flex:1;font-size:17px}.dng{border-color:var(--bad);color:#ff9aa6;background:none;flex:none}.dng:hover{background:var(--red2);border-color:var(--bad);color:#fff}
+#undo{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:44;display:flex;align-items:center;gap:16px;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);font-weight:700;padding:8px 8px 8px 22px;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#undo[hidden]{display:none}#undo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#undo button{flex:none}
+
 /* overlays */
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 #ban{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(8,3,5,.72);backdrop-filter:blur(4px);cursor:pointer}
@@ -496,7 +509,7 @@ body.phone #menu #bSound[aria-pressed=false]{opacity:.45}
 @media(max-width:1100px){#bJoin .jl{display:none}}
 @media(max-width:700px){#top{flex-wrap:wrap;gap:8px}.ctl{flex:1;justify-content:flex-end;gap:6px}.ctl>button.navb{padding:6px 12px}#bFull,#bMenu span{display:none}.seg button{font-size:13px;white-space:nowrap}#bHome{font-size:17px;padding:6px 12px 6px 10px}#bHome small{display:none}#bEnd span{display:none}}
 @media(max-width:1100px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.lwrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:800px){.wwrap,.cwrap{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}.stn{position:static;flex-direction:row;flex-wrap:wrap}.qe .two{grid-template-columns:minmax(0,1fr)}.qe .oo{grid-template-columns:auto minmax(0,1fr)}.qe .oo input.ko{grid-column:2}}
+@media(max-width:800px){.wwrap,.cwrap{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}.mp{grid-template-columns:2em minmax(0,1fr) auto}.mp>b{grid-row:1/4}.mp .sd{grid-column:2}.mp .vs{grid-column:2;grid-row:2}.mp .x{grid-column:3;grid-row:1/4}.mp .miss{grid-column:2/-1}.dz .row{flex-wrap:wrap}.dz .row>span{flex-basis:100%}.stn{position:static;flex-direction:row;flex-wrap:wrap}.qe .two{grid-template-columns:minmax(0,1fr)}.qe .oo{grid-template-columns:auto minmax(0,1fr)}.qe .oo input.ko{grid-column:2}}
 @media(max-width:600px){#logo span{display:none}.seg button{padding:4px 8px}.games,.homev .games{grid-template-columns:minmax(0,1fr)}.gc.wide{grid-column:auto}.opts{grid-template-columns:minmax(0,1fr)}.tok{flex-basis:46%}.tok .pm{display:none}#gtitle{display:none}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 
@@ -3035,15 +3048,16 @@ w_who:["{n}, spin it on your phone!","{n}님, 폰에서 돌리세요!"],w_next:[
 cancel:["Cancel","취소"],saved:["Locked in!","제출 완료!"],
 p_who:["Who are you?","누구세요?"],p_wtv:["Waiting for the TV to start…","TV에서 시작하길 기다리는 중…"],p_wr:["Waiting for the next round…","다음 라운드를 기다리는 중…"],p_lock:["Sent! You can change it until the reveal.","제출 완료! 공개 전까지 바꿀 수 있어요."],p_off:["Can't connect. Make sure you're signed in to Claude and the page was shared with you.","연결할 수 없어요. Claude에 로그인했는지, 이 페이지를 공유받았는지 확인하세요."],p_sw:["Not you?","내가 아니에요?"],p_code:["Enter the room code on the TV","TV에 보이는 방 코드를 입력하세요"],p_join:["Join","참가"],p_nohost:["Can't find the TV. Check the code and that the game is open on the TV.","TV를 찾을 수 없어요. 코드를 확인하고 TV에 게임이 열려 있는지 확인하세요."],p_neterr:["Connection problem. Try reloading the page.","연결 문제가 있어요. 페이지를 새로 고침하세요."],p_chg:["Change code","코드 바꾸기"],j_code:["Room code","방 코드"],j_wait:["Starting…","준비 중…"],j_err:["Can't go online. Reload the page.","온라인 연결 실패. 새로 고침하세요."],j_wifi:["Phones work best on the home Wi-Fi. No sign-in needed.","폰은 집 와이파이에 연결하세요. 로그인 필요 없어요."],pts:["pts","점"],
 pod_rev:["Reveal the winners","우승자 발표"],pod_again:["Play again","다시 하기"],pod_reset:["Reset all scores","점수 모두 초기화"],place:["place","등"],champ:["Champion of the night","오늘의 챔피언"],
-s_players:["Players","참가자"],s_prizes:["Prizes","상품"],s_trivia:["Trivia questions","퀴즈 문제"],s_words:["Charades words","몸으로 말해요 단어"],s_more:["Mind games and backup","두뇌 게임 · 백업"],
+s_players:["Players","참가자"],s_prizes:["Prizes","상품"],s_trivia:["Trivia questions","퀴즈 문제"],s_words:["Charades words","몸으로 말해요 단어"],s_minds:["Mind games","두뇌 게임"],s_backup:["Backup & reset","백업 · 초기화"],
 s_add:["Add","추가"],s_addp:["Add player","참가자 추가"],s_addz:["Add prize","상품 추가"],s_addq:["Add question","문제 추가"],s_samples:["Restore sample questions","예시 문제로 되돌리기"],
 s_pnote:["2 to 8 players. Tap a colour to change it. Scores follow each player.","2~8명. 색깔을 누르면 바뀌어요. 점수는 참가자별로 저장돼요."],
 s_znote:["Prizes for the prize wheel. Each ladder has its own grand prizes, set when you make or edit it.","돌림판에 쓰는 상품이에요. 사다리의 최종 상품은 사다리를 만들거나 수정할 때 정해요."],
 s_qnote:["Korean or English can be left blank; the other is shown instead. Pick the right answer with the circle.","한국어나 영어 중 하나는 비워도 돼요. 동그라미로 정답을 고르세요."],
 s_wnote:["One per line: English / 한국어","한 줄에 하나: English / 한국어"],
-s_mnote:["Minority wins pairs, one per line: Cats / 고양이 vs Dogs / 강아지","소수가 이긴다 질문, 한 줄에 하나: Cats / 고양이 vs Dogs / 강아지"],
-s_bk:["Backup","백업"],s_bnote:["Copy everything to keep it safe, or paste a backup to load it on another device.","모든 설정을 복사해 두거나, 다른 기기에서 붙여넣어 불러오세요."],s_copy:["Copy settings","설정 복사"],s_load:["Load pasted settings","붙여넣은 설정 불러오기"],s_copied:["Copied","복사됨"],s_bad:["That doesn't look like a backup","올바른 백업이 아니에요"],s_loaded:["Loaded","불러왔어요"],
-s_rs:["Reset all scores to 0","점수 모두 0으로"],s_zero:["Erase scores and win list","점수와 우승 기록 모두 지우기"],s_all:["Start over with samples","모두 처음 상태로"],s_sure:["Tap again to confirm","한 번 더 누르면 실행"],
+s_mnote:["Questions for Minority wins. English or Korean can be left blank. If the list is empty, the sample pairs are used.","소수가 이긴다에 쓰는 질문이에요. 영어나 한국어 중 하나는 비워도 돼요. 목록이 비어 있으면 예시 질문을 써요."],s_addm:["Add pair","질문 추가"],s_minc:["Fill in both sides to use this pair.","양쪽을 모두 적어야 게임에 나와요."],
+s_bk:["Backup","백업"],s_bnote:["Save players, scores, wins, prizes, questions, ladders and photos to one file. Open that file here to bring everything back, or to move it to another laptop.","참가자, 점수, 우승 기록, 상품, 문제, 사다리, 사진을 파일 하나에 저장해요. 여기서 그 파일을 열면 모두 되돌리거나 다른 노트북으로 옮길 수 있어요."],s_dl:["Download backup","백업 내려받기"],s_open:["Choose backup file","백업 파일 선택"],s_txt:["Use copy and paste instead","복사해서 붙여넣기"],s_txtn:["If the file doesn't work here, copy this text and keep it somewhere safe. It has everything except photos.","파일을 쓸 수 없으면 이 글을 복사해 안전한 곳에 보관하세요. 사진은 빠져 있어요."],s_copy:["Copy settings","설정 복사"],s_load:["Load pasted settings","붙여넣은 설정 불러오기"],s_copied:["Copied","복사됨"],s_bad:["That doesn't look like a backup","올바른 백업이 아니에요"],s_loaded:["Loaded","불러왔어요"],
+c_load:["Load this backup? It replaces what is in the game now.","이 백업을 불러올까요? 지금 게임에 있는 내용이 바뀌어요."],c_samp:["Replace all trivia questions with the samples? Your own questions will be deleted.","모든 퀴즈 문제를 예시로 바꿀까요? 직접 만든 문제는 지워져요."],s_dz:["Reset","초기화"],s_dzs:["Every player goes back to 0. The win list stays.","모든 참가자가 0점이 돼요. 우승 기록은 남아요."],s_dza:["Players, prizes, questions and ladders go back to the samples. The win list and photos stay.","참가자, 상품, 문제, 사다리가 예시로 돌아가요. 우승 기록과 사진은 남아요."],s_del:["Deleted","삭제됨"],s_undo:["Undo","되돌리기"],
+s_rs:["Reset all scores to 0","점수 모두 0으로"],s_zero:["Erase scores and win list","점수와 우승 기록 모두 지우기"],s_dzz:["Scores go back to 0 and the win list is emptied. Players, prizes and questions stay.","점수가 0이 되고 우승 기록도 지워져요. 참가자, 상품, 문제는 남아요."],s_all:["Start over with samples","모두 처음 상태로"],s_sure:["Tap again to confirm","한 번 더 누르면 실행"],
 q_en:["Question (English)","문제 (영어)"],q_ko:["Question (Korean)","문제 (한국어)"],o_en:["English","영어"],o_ko:["한국어","한국어"],del:["Delete","삭제"],
 home:["Home","처음으로"],
 lp_title:["Which ladder?","어떤 사다리로 할까요?"],lp_sub:["Pick a saved ladder to play, or make a new one.","저장된 사다리를 고르거나 새로 만들어요."],lp_cont:["Continue","이어서 하기"],lp_done:["players done","명 완료"],
@@ -3086,7 +3100,7 @@ p_tv:["On the TV? Show the QR code instead","TV 화면인가요? QR 코드 보�
 n_title:["Who's playing tonight?","오늘 누가 하나요?"],n_sub:["Everyone scans the code and types their name. You can edit names here too.","모두 코드를 스캔하고 이름을 적으세요. 여기서 이름을 고칠 수도 있어요."],n_go:["Next","다음"],n_new:["New game","새 게임"],
 got:["Got it!","알겠어요!"],yes:["Yes","네"],no:["No, go back","아니요"],
 c_new:["Start a new game? Scores go back to 0, and this game won't add to the win list. To count it, press Finish first.","새 게임을 시작할까요? 점수가 0이 되고 이번 게임은 우승 기록에 안 들어가요. 기록하려면 먼저 '게임 끝내기'를 누르세요."],
-wl:["Win list","우승 기록"],wl_sub:["Every win of the whole visit. New games don't reset it.","가족이 함께한 모든 우승이에요. 새 게임을 해도 지워지지 않아요."],wl_none:["No wins yet. Finish a game to add the first one!","아직 우승이 없어요. 게임을 끝내면 첫 우승이 기록돼요!"],wl_fix:["Fix the numbers","숫자 고치기"],wl_ok:["Done fixing","고치기 끝"],c_reset:["Reset all scores to 0?","모든 점수를 0으로 할까요?"],c_zero:["Erase all scores and the whole win list? Players, prizes and questions stay. This can't be undone.","점수와 우승 기록을 모두 지울까요? 참가자, 상품, 문제는 그대로 남아요. 되돌릴 수 없어요."],zeroed:["Everything is back to 0!","모두 0으로 돌아갔어요!"],c_all:["Erase everything and start over with the samples? Only the win list stays.","모두 지우고 처음 상태로 돌아갈까요? 우승 기록만 남아요."],
+wl:["Win list","우승 기록"],wl_sub:["Every win of the whole visit. New games don't reset it.","가족이 함께한 모든 우승이에요. 새 게임을 해도 지워지지 않아요."],wl_none:["No wins yet. Finish a game to add the first one!","아직 우승이 없어요. 게임을 끝내면 첫 우승이 기록돼요!"],wl_fix:["Fix the numbers","숫자 고치기"],wl_ok:["Done fixing","고치기 끝"],c_reset:["Reset all scores to 0?","모든 점수를 0으로 할까요?"],c_zero:["Erase all scores and the whole win list? Players, prizes and questions stay. This can't be undone.","점수와 우승 기록을 모두 지울까요? 참가자, 상품, 문제는 그대로 남아요. 되돌릴 수 없어요."],zeroed:["Everything is back to 0!","모두 0으로 돌아갔어요!"],c_all:["Erase everything and start over with the samples? Only the win list and photos stay.","모두 지우고 처음 상태로 돌아갈까요? 우승 기록과 사진만 남아요."],
 c_lad:["A ladder is still being played. Start a new one?","아직 진행 중인 사다리가 있어요. 새로 시작할까요?"],lv_noans:["Nobody has answered yet","아직 아무도 답하지 않았어요"],p_badcode:["The code is 4 letters","코드는 영어 글자 4개예요"],champs:["Champions of the night","오늘의 공동 챔피언"],champ0:["Everyone ties at 0!","모두 0점, 무승부!"],stolen:["Taken from {n}","{n}님에게서 가져왔어요"],
 end_q:["Finish the game and see who won?","게임을 끝내고 우승자를 볼까요?"],pod_new:["Start a new game","새 게임 시작"],
 sp_big:["GAME TIME!","게임 시작!"],
@@ -3140,7 +3154,7 @@ function fix(st){const d=defS();for(const k in d)if(st[k]===undefined)st[k]=d[k]
   st.wins=(Array.isArray(st.wins)?st.wins:[]).filter(w=>w&&String(w.n??"").trim()).map(w=>({n:String(w.n).trim().slice(0,24),c:PAL.includes(w.c)?w.c:PAL[0],w:ci(w.w,0,9999)}));
   st.won=Array.isArray(st.won)?st.won.map(String):null;
   if(!Array.isArray(st.prizes))st.prizes=[];st.prizes=st.prizes.map(String);
-  if(!Array.isArray(st.qs))st.qs=d.qs;st.qs=st.qs.filter(q=>q&&Array.isArray(q.q)&&Array.isArray(q.o)).map(q=>({...q,o:[0,1,2,3].map(k=>Array.isArray(q.o[k])?q.o[k]:["",""]),a:ci(q.a,0,3)}));if(!Array.isArray(st.words))st.words=d.words;if(!Array.isArray(st.mins))st.mins=d.mins;
+  if(!Array.isArray(st.qs))st.qs=d.qs;st.qs=st.qs.filter(q=>q&&Array.isArray(q.q)&&Array.isArray(q.o)).map(q=>({...q,o:[0,1,2,3].map(k=>Array.isArray(q.o[k])?q.o[k]:["",""]),a:ci(q.a,0,3)}));if(!Array.isArray(st.words))st.words=d.words;if(!Array.isArray(st.mins))st.mins=d.mins;st.mins=st.mins.filter(m=>Array.isArray(m)&&Array.isArray(m[0])&&Array.isArray(m[1])).map(m=>[0,1].map(k=>[0,1].map(l=>String(m[k][l]??""))));
   /* saved lists still holding untouched old sample questions get the new ones; added or edited questions are kept */
   if(st.qs.some(q=>OLDQ.has(qKey(q)))){st.qs=[...st.qs.filter(q=>!OLDQ.has(qKey(q))),...clone(DQS)];st.qord=[];st.qi=0}
   if(!["en","ko","both"].includes(st.lang))st.lang="both";
@@ -3348,6 +3362,10 @@ function banner(k,tt,s,ms=4200,cls=""){$("ban").className=cls;$("banK").innerHTM
 $("ban").onclick=()=>{$("ban").hidden=true};
 let toastT=0;function toast(m){let el=$("toast");if(!el){el=document.createElement("div");el.id="toast";document.body.append(el)}el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,1600)}
 
+/* after a delete: a few seconds to take it back */
+let undoT=0;const undoHide=()=>{clearTimeout(undoT);const u=$("undo");if(u)u.hidden=true};
+function undoShow(what,back){let u=$("undo");if(!u){u=document.createElement("div");u.id="undo";u.setAttribute("role","status");document.body.append(u)}
+  u.innerHTML=`<span>${t("s_del")}${what?": "+esc(what):""}</span><button class="gold">↩ ${t("s_undo")}</button>`;u.hidden=false;u.querySelector("button").onclick=()=>{undoHide();back();setupBody()};clearTimeout(undoT);undoT=setTimeout(undoHide,8000)}
 /* ---------- Humbug (심통이): the grumpy peppermint beetle who loves it when things go wrong ---------- */
 function bugSvg(mood="grump"){const ha=mood==="laugh";return`<svg viewBox="0 0 200 200" aria-hidden="true">
   <g fill="none" stroke="#33204f" stroke-width="6" stroke-linecap="round"><path d="M78 62C70 36 56 28 40 30M122 62c6-24 20-36 38-32M34 118 12 132M34 138 14 158M166 118l22 14M166 138l20 20"/></g>
@@ -3417,7 +3435,7 @@ function showWins(fix=false){const rows=S.wins.filter(w=>w.w>0).map(w=>({...w}))
   S.players.forEach((p,i)=>{const n=winName(i),r=rows.find(w=>w.n.toLowerCase()===n.toLowerCase());if(r)r.c=col(i);else if(!blankP(p)||fix)rows.push({n,c:col(i),w:0})});
   rows.sort((a,b)=>b.w-a.w);const any=rows.some(r=>r.w);
   $("modIn").innerHTML=`<div class="hw wl"><h2>🏆 ${t("wl")}</h2><p class="hint" style="margin:0">${B(T[any?"wl_sub":"wl_none"])}</p><ol>${rows.map((r,k)=>`<li><b>${r.w?1+rows.filter(x=>x.w>r.w).length:"–"}</b><span class="av" style="--c:${r.c}">${ini(r.n)}</span><span class="nm">${esc(r.n)}</span>${fix?`<button data-w="-1" data-k="${k}" aria-label="minus" ${r.w?"":"disabled"}>−</button>`:""}<strong>${r.w}</strong>${fix?`<button data-w="1" data-k="${k}" aria-label="plus">+</button>`:""}</li>`).join("")}</ol><div class="bar">${fix?`<button class="big" id="wlzero">${t("s_zero")}</button>`:""}<button class="big" id="wlfix">${t(fix?"wl_ok":"wl_fix")}</button><button class="pri big" id="wlok">${t("got")}</button></div></div>`;
-  $("mod").hidden=false;$("wlok").onclick=()=>{modHide();if(view==="home")R.home()};$("wlfix").onclick=()=>showWins(!fix);$("wlzero")&&($("wlzero").onclick=()=>ask("c_zero",zeroAll));if(!fix)$("wlok").focus();
+  $("mod").hidden=false;$("wlok").onclick=()=>{modHide();if(view==="home")R.home()};$("wlfix").onclick=()=>showWins(!fix);$("wlzero")&&($("wlzero").onclick=()=>ask("c_zero",zeroAll,true));if(!fix)$("wlok").focus();
   $("modIn").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.k];addWin(r.n,r.c,+b.dataset.w);save();SND.tock();showWins(true)})}
 
 /* ---------- router ---------- */
@@ -3425,8 +3443,9 @@ const VIEWS=["home","new","ladder","wheel","trivia","pixel","live","podium","set
 const TITLES={new:"n_new",ladder:"g_ladder",wheel:"g_wheel",trivia:"g_trivia",pixel:"g_pixel",live:"g_live",podium:"g_pod",setup:"g_setup",play:"g_play"};
 /* modal helpers: one clear question, two big answers */
 const modHide=()=>{$("mod").hidden=true};
-function ask(qk,onYes){const mi=$("modIn");mi.innerHTML=`<div class="cf"><p class="q">${t(qk)}</p><div class="bar"><button class="big" id="cfn">${t("no")}</button><button class="pri big" id="cfy">${t("yes")}</button></div></div>`;$("mod").hidden=false;
-  $("cfn").onclick=modHide;$("cfy").onclick=()=>{modHide();onYes();if(performance.now()-sndT>80)SND.yes()};$("cfy").focus()}
+/* safe: for things that can't be undone, Enter means No */
+function ask(qk,onYes,safe){const mi=$("modIn");mi.innerHTML=`<div class="cf"><p class="q">${t(qk)}</p><div class="bar"><button class="big" id="cfn">${t("no")}</button><button class="pri big" id="cfy">${t("yes")}</button></div></div>`;$("mod").hidden=false;
+  $("cfn").onclick=modHide;$("cfy").onclick=()=>{modHide();onYes();if(performance.now()-sndT>80)SND.yes()};$(safe?"cfn":"cfy").focus()}
 function help(v){const st=HOW[v];if(!st)return;if(v==="pixel")pxPause(true);const mi=$("modIn");
   mi.innerHTML=`<div class="hw"><h2>${t(TITLES[v])}</h2><ol>${st.map((s,k)=>`<li><b>${k+1}</b><span>${B(s)}</span></li>`).join("")}</ol><button class="pri big" id="hwok" style="width:100%">${t("got")}</button></div>`;
   $("mod").hidden=false;$("hwok").onclick=modHide;$("hwok").focus()}
@@ -3440,7 +3459,7 @@ function zeroAll(){celStop();newNight();S.night=false;S.wins=[];save();toast(tp(
 function dropPlayer(i){S.players.splice(i,1);S.scores.splice(i,1);S.lad=null;S.H=freshH();clearMarks();save()}
 let view="home";
 function go(v){if(location.hash!=="#"+v)location.hash=v;else route()}
-function route(){const pv=view;let h=location.hash.slice(1);const jm=/^play-([A-Za-z]{4})$/.exec(h);if(jm){joinCode=jm[1].toUpperCase();h="play"}view=VIEWS.includes(h)?h:"home";if(view!=="play"&&(PEERMODE||!["home","setup"].includes(view))){wasHost=true;try{sessionStorage.setItem("fgn26host","1")}catch(e){}}if(PEERMODE){if(view!=="play")netHost();else if(view==="play"&&joinCode)netJoin(joinCode)}stopTimers();$("splash")?.remove();if(view==="podium"&&pv!=="podium")podReset();else if(view!=="podium")podTok++;nwIn=view==="new"&&pv!=="new"&&nstep===1;document.body.classList.toggle("phone",view==="play");
+function route(){const pv=view;let h=location.hash.slice(1);const jm=/^play-([A-Za-z]{4})$/.exec(h);if(jm){joinCode=jm[1].toUpperCase();h="play"}view=VIEWS.includes(h)?h:"home";if(view!=="play"&&(PEERMODE||!["home","setup"].includes(view))){wasHost=true;try{sessionStorage.setItem("fgn26host","1")}catch(e){}}if(PEERMODE){if(view!=="play")netHost();else if(view==="play"&&joinCode)netJoin(joinCode)}stopTimers();undoHide();$("splash")?.remove();if(view==="podium"&&pv!=="podium")podReset();else if(view!=="podium")podTok++;nwIn=view==="new"&&pv!=="new"&&nstep===1;document.body.classList.toggle("phone",view==="play");
   if(pv!==view){menuOpen(false);humHide();$("ban").hidden=true;$("gnext")?.closest("#gift")&&giftClose();if(!["home","new"].includes(view))themeStop()}
   if(view==="ladder"&&pv!=="ladder")lstage=ladNext||"pick";ladNext=null;
   const titles=TITLES;
@@ -3758,7 +3777,7 @@ function wGo(){const it=wItems(),src0=S.wsrc;if(!it.length||wSpin)return;ac();co
 /* ---------- picture reveal ---------- */
 const PXD=[["🐘","Elephant","코끼리"],["🍕","Pizza","피자"],["🎄","Christmas tree","크리스마스 트리"],["⛄","Snowman","눈사람"],["🚗","Car","자동차"],["🐶","Dog","강아지"],["🍉","Watermelon","수박"],["🎸","Guitar","기타"],["🦒","Giraffe","기린"],["🍔","Hamburger","햄버거"],["🌻","Sunflower","해바라기"],["🚀","Rocket","로켓"],["🐧","Penguin","펭귄"],["🍩","Donut","도넛"],["🎅","Santa","산타"],["🦊","Fox","여우"],["🍓","Strawberry","딸기"],["⚽","Soccer ball","축구공"],["🐢","Turtle","거북이"],["🍜","Ramen","라면"],["🦄","Unicorn","유니콘"],["🏰","Castle","성"],["🐙","Octopus","문어"],["🍙","Rice ball","주먹밥"],["🎁","Present","선물"],["🧸","Teddy bear","곰인형"],["🐯","Tiger","호랑이"],["🍦","Ice cream","아이스크림"],["🚲","Bicycle","자전거"],["🦀","Crab","게"],["🐼","Panda","판다"],["🍌","Banana","바나나"],["🎂","Birthday cake","생일 케이크"],["✈️","Airplane","비행기"],["🦋","Butterfly","나비"],["🍎","Apple","사과"],["🐳","Whale","고래"],["🌈","Rainbow","무지개"],["🦁","Lion","사자"],["🍗","Fried chicken","치킨"],["🐰","Rabbit","토끼"],["🐸","Frog","개구리"],["🐵","Monkey","원숭이"],["🐷","Pig","돼지"],["🦉","Owl","부엉이"],["🐝","Bee","꿀벌"],["🦈","Shark","상어"],["🐊","Crocodile","악어"],["🦓","Zebra","얼룩말"],["🐫","Camel","낙타"],["🦩","Flamingo","홍학"],["🐍","Snake","뱀"],["🐌","Snail","달팽이"],["🦖","Dinosaur","공룡"],["🍇","Grapes","포도"],["🍍","Pineapple","파인애플"],["🥕","Carrot","당근"],["🌽","Corn","옥수수"],["🍄","Mushroom","버섯"],["🍟","French fries","감자튀김"],["🍿","Popcorn","팝콘"],["🍣","Sushi","초밥"],["🥟","Dumpling","만두"],["🌵","Cactus","선인장"],["🚒","Fire truck","소방차"],["🚂","Train","기차"],["🚁","Helicopter","헬리콥터"],["⛵","Sailboat","돛단배"],["🎈","Balloon","풍선"],["☂️","Umbrella","우산"],["👑","Crown","왕관"],["🎹","Piano","피아노"],["🥁","Drum","북"],["🏀","Basketball","농구공"],["🤖","Robot","로봇"],["👻","Ghost","유령"],["🔑","Key","열쇠"],["⏰","Alarm clock","알람 시계"],["👓","Glasses","안경"],["🎃","Pumpkin","호박"]];
 let PIX=[];try{PIX=JSON.parse(localStorage.getItem("fgn26pix")||"[]");if(!Array.isArray(PIX))PIX=[]}catch(e){PIX=[]}
-function pxSavePix(){try{localStorage.setItem("fgn26pix",JSON.stringify(PIX))}catch(e){toast(tp("px_full"))}}
+function pxSavePix(){try{localStorage.setItem("fgn26pix",JSON.stringify(PIX));return true}catch(e){toast(tp("px_full"));return false}}
 function pxLoadFile(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=540,sc=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.82))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(f)})}
 function pxDeck(){const d=PIX.filter(x=>x.img).map(x=>({img:x.img,t:splitBi(x.n||"?")}));if(S.pxBuilt!==false||!d.length)for(const [e,en,ko] of PXD)d.push({e,t:[en,ko]});return d}
 /* the reveal lasts PXN steps of PXMS; the step number sets how many points a guess is worth */
@@ -4019,6 +4038,8 @@ function gPub(){const h=H(),G=h.G;if(!G)return null;
   if(h.g==="odd")return{hid:G.hid,st:G.st,hr:G.hr,n:h.ph==="over"?G.n:0};
   return{m:G.m}}
 const goPot=G=>G.cards.filter(c=>c!==RAIN).length;
+/* a pair needs something on both sides */
+const minOk=m=>m.every(x=>x.some(v=>v.trim()));
 function startRound(){const h=H(),on=onList(),min=h.g==="go"||h.g==="glass"?1:2;if(!h.g||revealing)return;ac();
   if(on.length<min){toast(P([`Connect at least ${min} phone${min>1?"s":""} first`,`폰을 ${min}대 이상 연결하세요`]));SND.tock();return}
   celStop();clearTimeout(stepT);h.r++;h.ph="ask";h.res=[];h.msg=["",""];h.last=null;
@@ -4026,7 +4047,7 @@ function startRound(){const h=H(),on=onList(),min=h.g==="go"||h.g==="glass"?1:2;
   if(h.g==="yut")h.G={pl:shuffle(on),turn:0,pos:S.players.map(()=>0),th:null,st:"throw"};
   if(h.g==="glass")h.G={step:0,at:S.players.map(()=>0),lp:null};
   if(h.g==="odd"){const x=on.find(i=>i>(h.hi??-1))??on[0];h.hi=x;h.G={hid:x,st:"hide",hr:h.r,n:0}}
-  if(h.g==="minority"){const M=S.mins.length?S.mins:DMIN,L=M.length>1?M.filter(m=>JSON.stringify(m)!==JSON.stringify(h.m)):M;h.m=L[Math.random()*L.length|0];h.G={m:h.m}}
+  if(h.g==="minority"){const ok=S.mins.filter(minOk),M=ok.length?ok:DMIN,L=M.length>1?M.filter(m=>JSON.stringify(m)!==JSON.stringify(h.m)):M;h.m=L[Math.random()*L.length|0];h.G={m:h.m}}
   SND.whoosh();hostSync()}
 /* play the step once every connected player it waits for has answered */
 function autoCheck(){const ready=()=>{if(view!=="live"||revealing||H().ph!=="ask")return false;const A=acts(),on=phoneSet(),w=need().filter(i=>on.has(i)||i in A);return w.length>0&&w.every(i=>i in A)};
@@ -4318,9 +4339,9 @@ async function tbPick(k){if(tb.box[k])return;const G=tb,tok=podTok,nap=ms=>new P
 
 /* ---------- setup ---------- */
 let stab="players";
-R.setup=()=>{const tabs=["players","prizes","ladders","trivia","photos","more"];
-  $("view").innerHTML=`<div class="v st"><nav class="stn" id="stn">${tabs.map(k=>`<button data-tab="${k}" aria-current="${stab===k}">${t("s_"+k)}</button>`).join("")}<button class="pri" data-go="home" style="margin-top:10px">${t("title")}</button></nav><div class="sp2" id="sp2"></div></div>`;
-  $("stn").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;stab=b.dataset.tab;R.setup()};setupBody()};
+R.setup=()=>{const tabs=["players","prizes","ladders","trivia","photos","minds","backup"];
+  $("view").innerHTML=`<div class="v st"><nav class="stn" id="stn">${tabs.map(k=>`<button data-tab="${k}" aria-current="${stab===k}">${t("s_"+k)}</button>`).join("")}</nav><div class="sp2" id="sp2"></div></div>`;
+  $("stn").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;undoHide();stab=b.dataset.tab;R.setup()};setupBody()};
 function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
   if(stab==="players")h+=`<div class="row"><span style="flex:1;font-weight:700;font-size:20px">${t("th_t")}</span><button data-th="holiday" class="${FEST()?"gold":""}">${t("th_h")}</button><button data-th="classic" class="${FEST()?"":"gold"}">${t("th_c")}</button></div><p class="note">${esc(tp("s_pnote"))}</p>${S.players.map((p,i)=>`<div class="row"><button class="av" data-col="${i}" style="--c:${col(i)}" aria-label="colour">${ini(nm(i))}</button><input type="text" id="pn${i}" data-pn="${i}" maxlength="24" value="${esc(p.n)}"><button class="x" data-delp="${i}" ${N()<=2?"disabled":""} aria-label="${esc(tp("del"))}">×</button></div>`).join("")}<div><button class="gold" id="addp" ${N()>=8?"disabled":""}>+ ${t("s_addp")}</button></div>`;
   if(stab==="prizes")h+=`<p class="note">${esc(tp("s_znote"))}</p>${S.prizes.map((p,i)=>`<div class="row"><span class="d" style="width:2em;color:var(--gold)">${i+1}</span><input type="text" id="zz${i}" data-pz="${i}" value="${esc(p)}"><button class="x" data-delz="${i}" aria-label="${esc(tp("del"))}">×</button></div>`).join("")}<div><button class="gold" id="addz">+ ${t("s_addz")}</button></div>`;
@@ -4331,34 +4352,51 @@ function setupBody(){const el=$("sp2");let h=`<h2>${t("s_"+stab)}</h2>`;
   if(stab==="ladders")h+=`<p class="note">${esc(tp("s_ladnote"))}</p>${S.ladders.map(L=>`<div class="row"><span class="d" style="color:var(--gold)">★</span><span style="flex:1;font-weight:700;font-size:20px">${esc(ladName(L))}</span><button data-sled="${esc(L.id)}">✎ ${t("lp_edit")}</button></div>`).join("")}<div><button class="gold" id="slnew">+ ${t("lp_new")}</button></div>`;
   if(stab==="photos")h+=`<p class="note">${esc(tp("s_phnote"))}</p><label class="chk" style="margin:6px 0"><input type="checkbox" id="phbuilt" ${S.pxBuilt!==false?"checked":""}><span>${t("s_phbuilt")}</span></label><div class="bar" style="justify-content:flex-start"><label class="gold big" style="cursor:pointer;padding:12px 24px;border-radius:18px;font-family:var(--d)">${B(T.s_phadd)}<input type="file" id="phfile" accept="image/*" multiple hidden></label></div><div class="phl">${PIX.map((x,i)=>`<div class="row"><img src="${x.img}" alt=""><input type="text" data-phn="${i}" value="${esc(x.n)}" placeholder="${esc(P(T.s_phname))}"><button class="x" data-phd="${i}" aria-label="${esc(tp("del"))}">×</button></div>`).join("")}</div>`;
   if(stab==="words")h+=`<p class="note">${esc(tp("s_wnote"))}</p><textarea id="wtx" style="min-height:55vh">${esc(S.words.map(w=>w[0]+" / "+w[1]).join("\n"))}</textarea>`;
-  if(stab==="more")h+=`<p class="note">${esc(tp("s_mnote"))}</p><textarea id="mtx">${esc(S.mins.map(m=>m[0][0]+" / "+m[0][1]+" vs "+m[1][0]+" / "+m[1][1]).join("\n"))}</textarea>
-    <h2 style="margin-top:14px">${t("s_bk")}</h2><p class="note">${esc(tp("s_bnote"))}</p><div class="bar" style="justify-content:flex-start"><button class="gold" id="bcopy">${t("s_copy")}</button></div><textarea id="btx" style="min-height:100px" placeholder="{ … }"></textarea><div class="bar" style="justify-content:flex-start"><button id="bload">${t("s_load")}</button><span class="sp"></span><button id="rsc">${t("s_rs")}</button><button id="rzero">${t("s_zero")}</button><button id="rall">${t("s_all")}</button></div>`;
+  if(stab==="minds")h+=`<p class="note">${esc(tp("s_mnote"))}</p><div class="bar" style="justify-content:flex-start"><button class="gold" id="addm">+ ${t("s_addm")}</button></div>${S.mins.map((m,i)=>{const f=(k,l)=>`<input type="text" id="m${i}${k}${l}" data-m="${i}" data-f="${k}${l}" placeholder="${l?"한국어":"English"}" aria-label="${i+1}${"AB"[k]} ${l?"한국어":"English"}" value="${esc(m[k][l])}">`;
+    return `<div class="mp${minOk(m)?"":" inc"}"><b>${i+1}</b><div class="sd">${f(0,0)}${f(0,1)}</div><span class="vs">VS</span><div class="sd">${f(1,0)}${f(1,1)}</div><button class="x" data-delm="${i}" aria-label="${esc(tp("del"))}">×</button><p class="miss">${esc(tp("s_minc"))}</p></div>`}).join("")}`;
+  if(stab==="backup")h+=`<p class="note">${esc(tp("s_bnote"))}</p><div class="bar" style="justify-content:flex-start"><button class="gold" id="bdl">${t("s_dl")}</button><button id="bopen">${t("s_open")}</button><input type="file" id="bfile" accept=".json,application/json" hidden></div>
+    <details class="oth"><summary><span>${t("s_txt")}</span></summary><div><p class="note">${esc(tp("s_txtn"))}</p><textarea id="btx" placeholder="{ … }" aria-label="${esc(tp("s_bk"))}"></textarea><div class="bar" style="justify-content:flex-start"><button id="bcopy">${t("s_copy")}</button><button id="bload">${t("s_load")}</button></div></div></details>
+    <section class="dz"><h2>${t("s_dz")}</h2><div class="row"><span>${t("s_dzs")}</span><button class="dng" id="rsc">${t("s_rs")}</button></div><div class="row"><span>${t("s_dzz")}</span><button class="dng" id="rzero">${t("s_zero")}</button></div><div class="row"><span>${t("s_dza")}</span><button class="dng" id="rall">${t("s_all")}</button></div></section>`;
   el.innerHTML=h;
-  if($("phfile"))$("phfile").onchange=async e=>{for(const f of e.target.files){try{const img=await pxLoadFile(f);PIX.push({img,n:f.name.replace(/\.[^.]+$/,"").slice(0,40)})}catch(x){}}pxSavePix();setupBody()};
+  if($("phfile"))$("phfile").onchange=async e=>{undoHide();for(const f of e.target.files){try{const img=await pxLoadFile(f);PIX.push({img,n:f.name.replace(/\.[^.]+$/,"").slice(0,40)})}catch(x){}}pxSavePix();setupBody()};
+  if($("bfile"))$("bfile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(f)loadBackup(await f.text().catch(()=>""))};
   if($("phbuilt"))$("phbuilt").onchange=e=>{S.pxBuilt=e.target.checked;S.pxord=[];save()};
   el.querySelectorAll("[data-phn]").forEach(x=>x.oninput=()=>{PIX[+x.dataset.phn].n=x.value;pxSavePix()});
-  el.querySelectorAll("[data-phd]").forEach(x=>x.onclick=()=>{PIX.splice(+x.dataset.phd,1);S.pxord=[];pxSavePix();setupBody()});
+  el.querySelectorAll("[data-phd]").forEach(x=>x.onclick=()=>{const i=+x.dataset.phd,[p]=PIX.splice(i,1);S.pxord=[];pxSavePix();setupBody();undoShow(p.n,()=>{PIX.splice(i,0,p);S.pxord=[];pxSavePix()})});
   el.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyLang();setupBody()});
   el.oninput=e=>{const x=e.target;
     if(x.dataset.pn!=null){S.players[+x.dataset.pn].n=x.value;save();return}
     if(x.dataset.pz!=null){S.prizes[+x.dataset.pz]=x.value;save();return}
     if(x.dataset.q!=null){const q=S.qs[+x.dataset.q],f=x.dataset.f;if(f==="q0")q.q[0]=x.value;else if(f==="q1")q.q[1]=x.value;else if(f==="a")q.a=+x.value;else{const k=+f[1],l=+f[2];q.o[k]=q.o[k]||["",""];q.o[k][l]=x.value}save();if(f.startsWith("q"))x.closest("details").querySelector("summary span").textContent=pick(q.q)||"…";return}
     if(x.id==="wtx"){S.words=x.value.split("\n").map(l=>l.split("/").map(s=>s.trim())).filter(a=>a[0]||a[1]).map(a=>[a[0]||"",a[1]||a[0]||""]);S.word=[];save();return}
-    if(x.id==="mtx"){S.mins=x.value.split("\n").map(l=>l.split(/\s+vs\s+/i)).filter(a=>a.length===2).map(a=>a.map(s=>{const p=s.split("/").map(z=>z.trim());return[p[0]||"",p[1]||p[0]||""]}));save();return}};
+    if(x.dataset.m!=null){const m=S.mins[+x.dataset.m],f=x.dataset.f;m[+f[0]][+f[1]]=x.value;x.closest(".mp").classList.toggle("inc",!minOk(m));save();return}};
   el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
     if(b.dataset.col!=null){const i=+b.dataset.col,p=S.players[i];p.c=PAL[(PAL.indexOf(p.c)+1)%PAL.length];save();setupBody();return}
-    if(b.dataset.delp!=null&&N()>2){const i=+b.dataset.delp;dropPlayer(i);SND.leave();setupBody();return}
-    if(b.id==="addp"&&N()<8){const used=S.players.map(p=>p.c);S.players.push({n:"",c:PAL.find(c=>!used.includes(c))||PAL[0],id:newId()});S.scores.push(0);S.lad=null;save();SND.join();setupBody();$("pn"+(N()-1))?.focus();return}
-    if(b.dataset.delz!=null){S.prizes.splice(+b.dataset.delz,1);save();setupBody();return}
-    if(b.id==="addz"){S.prizes.push("");save();setupBody();$("zz"+(S.prizes.length-1))?.focus();return}
-    if(b.id==="addq"){S.qs.unshift({q:["",""],o:[["",""],["",""],["",""],["",""]],a:0,_open:1});S.qord=[];save();setupBody();$("q0e")?.focus();return}
+    if(b.dataset.delp!=null&&N()>2){const i=+b.dataset.delp,p=S.players[i],sc=S.scores[i],lad=S.lad,name=nm(i),n=N();dropPlayer(i);SND.leave();setupBody();
+      undoShow(name,()=>{/* a phone may have joined or come back in the meantime */if(N()>=8||S.players.some(x=>x.id===p.id))return;const same=N()===n-1;S.players.splice(i,0,p);S.scores.splice(i,0,sc);S.H=freshH();S.lad=same?lad:null;clearMarks();save()});return}
+    if(b.id==="addp"&&N()<8){undoHide();const used=S.players.map(p=>p.c);S.players.push({n:"",c:PAL.find(c=>!used.includes(c))||PAL[0],id:newId()});S.scores.push(0);S.lad=null;save();SND.join();setupBody();$("pn"+(N()-1))?.focus();return}
+    if(b.dataset.delz!=null){const i=+b.dataset.delz,[z]=S.prizes.splice(i,1);save();setupBody();undoShow(z,()=>{S.prizes.splice(i,0,z);save()});return}
+    if(b.dataset.delm!=null){const i=+b.dataset.delm,[m]=S.mins.splice(i,1);save();setupBody();undoShow(m.map(pick).filter(Boolean).join(" vs "),()=>{S.mins.splice(i,0,m);save()});return}
+    if(b.id==="addm"){undoHide();S.mins.unshift([["",""],["",""]]);save();setupBody();$("m000")?.focus();return}
+    if(b.id==="addz"){undoHide();S.prizes.push("");save();setupBody();$("zz"+(S.prizes.length-1))?.focus();return}
+    if(b.id==="addq"){undoHide();S.qs.unshift({q:["",""],o:[["",""],["",""],["",""],["",""]],a:0,_open:1});S.qord=[];save();setupBody();$("q0e")?.focus();return}
     if(b.dataset.sled!=null||b.id==="slnew"){prepEdit(b.dataset.sled||null);ladNext="edit";go("ladder");return}
-    if(b.id==="sampq"){S.qs=clone(DQS);S.qord=[];save();setupBody();return}
-    if(b.dataset.delq!=null){S.qs.splice(+b.dataset.delq,1);S.qord=[];save();setupBody();return}
-    if(b.id==="bcopy"){const out=clone(S);delete out.H;delete out.lad;const txt=JSON.stringify(out);$("btx").value=txt;navigator.clipboard?.writeText(txt).then(()=>toast(tp("s_copied")),()=>{$("btx").select()});return}
-    if(b.id==="bload"){try{const o=JSON.parse($("btx").value);if(!o||!Array.isArray(o.players))throw 0;const keepH=S.H;/* a backup from before the win list doesn't wipe it */if(!Array.isArray(o.wins))o.wins=S.wins;S=fix(o);S.H=Object.assign(defS().H,{r:keepH.r+1});S.lad=null;clearMarks();save();toast(tp("s_loaded"));applyLang();R.setup()}catch(x){toast(tp("s_bad"))}return}
-    if(b.id==="rzero"){ask("c_zero",zeroAll);return}
-    if(b.id==="rsc"||b.id==="rall"){const all=b.id==="rall";ask(all?"c_all":"c_reset",()=>{if(all){const wins=S.wins;S=fix(defS());S.wins=wins;S.lad=null}else{S.scores=S.scores.map(()=>0);S.night=false;S.won=null}clearMarks();save();toast("✓");applyLang();R.setup()})}}}
+    if(b.id==="sampq"){undoHide();ask("c_samp",()=>{S.qs=clone(DQS);S.qord=[];save();setupBody()},true);return}
+    if(b.dataset.delq!=null){const i=+b.dataset.delq,[q]=S.qs.splice(i,1);S.qord=[];save();setupBody();undoShow(pick(q.q),()=>{S.qs.splice(i,0,q);S.qord=[];save()});return}
+    if(b.id==="bdl"){const d=new Date(),a=document.createElement("a"),z=x=>String(x).padStart(2,"0");a.href=URL.createObjectURL(new Blob([backupText(true)],{type:"application/json"}));a.download=`family-game-night-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return}
+    if(b.id==="bopen"){$("bfile").click();return}
+    if(b.id==="bcopy"){const txt=backupText(false);$("btx").value=txt;navigator.clipboard?.writeText(txt).then(()=>toast(tp("s_copied")),()=>{$("btx").select()});return}
+    if(b.id==="bload"){loadBackup($("btx").value);return}
+    if(b.id==="rzero"){ask("c_zero",zeroAll,true);return}
+    if(b.id==="rsc"||b.id==="rall"){const all=b.id==="rall";ask(all?"c_all":"c_reset",()=>{if(all){const wins=S.wins;S=fix(defS());S.wins=wins;S.lad=null}else{S.scores=S.scores.map(()=>0);S.night=false;S.won=null}clearMarks();save();toast("✓");applyLang();R.setup()},true)}}}
+/* a backup is the saved game plus the photos, which are stored on their own */
+function backupText(pix){const out=clone(S);delete out.H;delete out.lad;if(pix)out.photos=PIX;return JSON.stringify(out)}
+function loadBackup(txt){let o,pix=null;
+  try{o=JSON.parse(txt);if(!o||!Array.isArray(o.players))throw 0;
+    if(Array.isArray(o.photos))pix=o.photos.filter(x=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x?.img)).map(x=>({img:x.img,n:String(x.n??"").slice(0,40)}));
+    delete o.photos;delete o.H;delete o.lad;
+    /* a backup from before the win list doesn't wipe it */if(!Array.isArray(o.wins))o.wins=clone(S.wins);o=fix(o)}catch(x){toast(tp("s_bad"));return}
+  ask("c_load",()=>{const H=freshH();S=o;S.H=H;S.lad=null;S.pxord=[];let ok=true;/* a backup without photos leaves the ones here alone */if(pix){PIX=pix;ok=pxSavePix()}clearMarks();save();applyLang();R.setup();if(ok)toast(tp("s_loaded"))},true)}
 
 /* ---------- chrome ---------- */
 const FEST=()=>S.theme!=="classic";
