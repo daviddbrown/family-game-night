@@ -1,0 +1,276 @@
+/* The Grinch */
+#hum {
+  position: fixed;
+  left: clamp(8px, 1.4vw, 26px);
+  bottom: clamp(8px, 2vh, 24px);
+  z-index: 75;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: 4px;
+  pointer-events: none;
+  animation: humin 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+#hum .hv {
+  width: clamp(100px, 10.5vw, 190px);
+  flex: none;
+  animation: humj 0.32s ease-in-out 0.5s 6 alternate;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+}
+#hum .hv svg,
+.vbug svg,
+.phbug svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#hum .hb {
+  position: relative;
+  max-width: min(420px, 54vw);
+  background: #fffaf0;
+  color: #23143a;
+  border: 4px solid #6b3fa0;
+  border-radius: 24px 24px 24px 4px;
+  padding: 12px 18px;
+  margin-bottom: clamp(60px, 8vw, 130px);
+  font-family: var(--d);
+  font-size: clamp(18px, 1.8vw, 32px);
+  line-height: 1.2;
+  word-break: keep-all;
+}
+@keyframes humin {
+  from {
+    transform: translate(-60px, 110%);
+  }
+}
+@keyframes humj {
+  to {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+/* The Grinch's surprise visits */
+#hvis {
+  position: fixed;
+  z-index: 43;
+  width: clamp(92px, 9.5vw, 170px);
+  pointer-events: none;
+}
+#hvis .vbug {
+  pointer-events: auto;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+}
+#hvis .vb {
+  position: absolute;
+  width: max-content;
+  max-width: min(360px, 46vw);
+  background: #fffaf0;
+  color: #23143a;
+  border: 4px solid #6b3fa0;
+  border-radius: 22px;
+  padding: 10px 16px;
+  font-family: var(--d);
+  font-size: clamp(17px, 1.6vw, 28px);
+  line-height: 1.2;
+  word-break: keep-all;
+  animation: pop 0.35s 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+#hvis.peekL {
+  left: 0;
+  top: var(--y);
+  animation: vpeek 4.8s ease both;
+  --in: -34%;
+  --off: -120%;
+  --tilt: 16deg;
+}
+#hvis.peekL .vb {
+  left: 104%;
+  top: 0;
+}
+#hvis.peekR {
+  right: 0;
+  top: var(--y);
+  animation: vpeek 4.8s ease both;
+  --in: 34%;
+  --off: 120%;
+  --tilt: -16deg;
+}
+#hvis.peekR .vb {
+  right: 104%;
+  top: 0;
+}
+@keyframes vpeek {
+  0%,
+  100% {
+    transform: translateX(var(--off));
+  }
+  10%,
+  88% {
+    transform: translateX(var(--in)) rotate(var(--tilt));
+  }
+}
+#hvis.pop {
+  bottom: 0;
+  left: var(--x);
+  animation: vpop 4.8s ease both;
+}
+#hvis.pop .vb {
+  bottom: 102%;
+  left: 20%;
+}
+@keyframes vpop {
+  0%,
+  100% {
+    transform: translateY(115%);
+  }
+  8% {
+    transform: translateY(-22%);
+  }
+  13% {
+    transform: translateY(12%);
+  }
+  18%,
+  90% {
+    transform: translateY(4%);
+  }
+}
+#hvis.drop {
+  top: 0;
+  left: var(--x);
+  animation: vdrop 5.2s ease both;
+}
+#hvis.drop .vb {
+  left: 96%;
+  top: 40%;
+}
+#hvis.drop .vbug {
+  transform: rotate(180deg);
+}
+#hvis.drop::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 92%;
+  width: 4px;
+  height: 60vh;
+  margin-left: -2px;
+  background: repeating-linear-gradient(#fff 0 10px, #e8283c 10px 20px);
+}
+@keyframes vdrop {
+  0%,
+  100% {
+    transform: translateY(-120%);
+  }
+  14% {
+    transform: translateY(20vh);
+  }
+  20% {
+    transform: translateY(11vh);
+  }
+  26%,
+  90% {
+    transform: translateY(15vh);
+  }
+}
+#hvis.flip.drop .vb {
+  left: auto;
+  right: 96%;
+}
+#hvis.flip.pop .vb {
+  left: auto;
+  right: 20%;
+}
+/* on the right half, the bubble opens to the left */
+#hvis.run {
+  bottom: 0;
+  left: 0;
+  animation: vrun 4.6s linear both;
+}
+#hvis.run .vbug {
+  animation: vwig 0.16s linear infinite alternate;
+}
+#hvis.roll {
+  bottom: 0;
+  left: 0;
+  animation: vrun 3.4s linear both;
+}
+#hvis.roll .vbug {
+  animation: vroll 0.85s linear infinite;
+}
+#hvis.back {
+  animation-direction: reverse;
+}
+#hvis.back .vbug {
+  animation-direction: reverse;
+}
+#hvis.run .vb,
+#hvis.roll .vb {
+  bottom: 104%;
+  left: 0;
+}
+@keyframes vrun {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(102vw);
+  }
+}
+@keyframes vwig {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: translateY(-7px) rotate(8deg);
+  }
+}
+@keyframes vroll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#hvis.hit {
+  animation-play-state: paused;
+}
+#hvis.hit .vb {
+  animation: none;
+}
+#hvis.hit .vbug {
+  animation: vhit 0.9s ease both;
+}
+@keyframes vhit {
+  15% {
+    transform: scale(1.35, 0.5);
+  }
+  35% {
+    transform: scale(0.8, 1.25);
+  }
+  55% {
+    transform: scale(1.05, 0.95);
+  }
+  75% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0) rotate(200deg);
+    opacity: 0;
+  }
+}
+.phbug {
+  width: 150px;
+  margin: 0 auto;
+}
+@media (max-width: 700px) {
+  #hum .hb {
+    margin-bottom: 70px;
+  }
+}

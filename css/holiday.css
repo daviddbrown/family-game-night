@@ -1,0 +1,170 @@
+/* ===== Holiday theme (default) ===== */
+:root[data-fest="holiday"] {
+  --bg: #05130c;
+  --stage: #0a2015;
+  --card: #0f2a1d;
+  --card2: #153626;
+  --ink: #fffaf0;
+  --mute: #c3d5c8;
+  --line: rgba(230, 255, 235, 0.16);
+  --red: #d62839;
+  --red2: #9e1424;
+  --gold: #f2c14e;
+}
+:root[data-fest="holiday"] body::before {
+  background:
+    radial-gradient(60% 50% at 50% -8%, rgba(214, 40, 57, 0.34), transparent 70%),
+    radial-gradient(45% 45% at 6% 112%, rgba(242, 193, 78, 0.18), transparent 70%),
+    radial-gradient(45% 45% at 94% 112%, rgba(46, 170, 95, 0.28), transparent 70%),
+    linear-gradient(180deg, #0b2417, #04100a);
+}
+:root[data-fest="holiday"] body::after {
+  opacity: 0.5;
+}
+:root[data-fest="holiday"] body {
+  padding-top: 24px;
+}
+:root[data-fest="holiday"] input[type="text"],
+:root[data-fest="holiday"] input[type="number"],
+:root[data-fest="holiday"] textarea,
+:root[data-fest="holiday"] select {
+  background: #08190f;
+}
+#lights,
+#snow {
+  display: none;
+}
+:root[data-fest="holiday"] #lights {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  z-index: 45;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(
+      120% 60px at 50% -34px,
+      transparent 30px,
+      rgba(20, 40, 28, 0.9) 31px 33px,
+      transparent 34px
+    )
+    0 0/80px 30px repeat-x;
+}
+/* every bulb is drawn dim once, then drawn bright in one of 7 strips. Only the strips' opacity moves, so twinkling never repaints the page (that was cooking phones) */
+#lights i {
+  position: absolute;
+  left: calc((var(--k) + 0.5) * 100% / 44);
+  width: min(13px, 100%/44);
+  height: 19px;
+  margin-top: 9px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 46% 46%;
+  background: var(--b);
+  box-shadow: 0 0 4px 1px var(--b);
+  opacity: 0.45;
+  filter: brightness(0.7);
+}
+#lights div {
+  position: absolute;
+  inset: 0;
+  animation: lit 1.6s ease-in-out infinite alternate;
+  animation-delay: var(--d);
+}
+#lights div i {
+  box-shadow: 0 0 12px 3px var(--b);
+  opacity: 1;
+  filter: brightness(1.15);
+}
+@keyframes lit {
+  to {
+    opacity: 0;
+  }
+}
+#lights i::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 3px;
+  width: 7px;
+  height: 6px;
+  border-radius: 2px;
+  background: #2a3a30;
+}
+:root[data-fest="holiday"] #snow {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+#snow i {
+  position: absolute;
+  top: -6vh;
+  color: #fff;
+  opacity: 0.75;
+  font-style: normal;
+  animation: fall linear infinite;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+}
+@keyframes fall {
+  to {
+    transform: translate(var(--x), 112vh) rotate(240deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #snow {
+    display: none !important;
+  }
+  #lights div {
+    animation: none;
+  }
+}
+:root[data-fest="holiday"] .av[data-h] {
+  position: relative;
+  overflow: visible;
+}
+:root[data-fest="holiday"] .av[data-h]::before {
+  content: "";
+  position: absolute;
+  left: 2%;
+  top: -46%;
+  width: 96%;
+  height: 70%;
+  background: no-repeat center bottom/contain;
+  pointer-events: none;
+  z-index: 1;
+}
+:root[data-fest="holiday"] .av[data-h="0"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath d='M8 32C12 12 30 2 46 8l8 12-4 2c-4-6-10-8-14-6 4 6 8 12 12 16z' fill='%23d62839'/%3E%3Crect x='4' y='28' width='48' height='10' rx='5' fill='%23fff'/%3E%3Ccircle cx='52' cy='21' r='5' fill='%23fff'/%3E%3C/svg%3E");
+}
+:root[data-fest="holiday"] .av[data-h="1"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cg stroke='%23a0622d' stroke-width='4.5' stroke-linecap='round' fill='none'%3E%3Cpath d='M20 39C15 27 11 18 7 6M13 21 3 18M16 29 6 31M10 12 15 4'/%3E%3Cpath d='M40 39C45 27 49 18 53 6M47 21l10-3M44 29l10 2M50 12 45 4'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-fest="holiday"] .av[data-h="2"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath d='M30 1 50 31H10z' fill='%231f9d55'/%3E%3Cpath d='M30 1 43 21H17z' fill='%2328b866'/%3E%3Crect x='6' y='29' width='48' height='9' rx='4.5' fill='%23d62839'/%3E%3Ccircle cx='30' cy='3' r='4' fill='%23f2c14e'/%3E%3C/svg%3E");
+}
+:root[data-fest="holiday"] .av[data-h="3"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath d='M30 30C18 12 5 15 9 28c3 9 14 6 21 2zM30 30c12-18 25-15 21-2-3 9-14 6-21 2z' fill='%23d62839'/%3E%3Cpath d='M28 32 22 40M32 32l6 8' stroke='%23d62839' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='30' r='5.5' fill='%239e1424'/%3E%3C/svg%3E");
+}
+.bow {
+  display: none;
+}
+:root[data-fest="holiday"] .bow {
+  display: block;
+  position: absolute;
+  top: -22px;
+  font-size: clamp(28px, 2.6vw, 46px);
+  z-index: 2;
+  pointer-events: none;
+}
+.bow.l {
+  left: -10px;
+  transform: rotate(-14deg);
+}
+.bow.r {
+  right: -10px;
+  transform: rotate(14deg);
+}

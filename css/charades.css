@@ -1,0 +1,72 @@
+/* charades */
+.cwrap {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 44px);
+  align-items: stretch;
+}
+.word {
+  flex: 1;
+  border: 0;
+  border-radius: 28px;
+  background: repeating-linear-gradient(45deg, #1d0c11 0 22px, #240f15 22px 44px);
+  border: 3px dashed #6a2230;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+  font-family: var(--d);
+  font-weight: 400;
+  min-height: 260px;
+}
+.word .w {
+  font-size: clamp(46px, 7vw, 130px);
+  line-height: 1.05;
+}
+.word .w small.al {
+  font-size: 0.4em;
+}
+.word .p {
+  font-size: clamp(22px, 2.4vw, 40px);
+  color: var(--mute);
+}
+.word.on {
+  background: var(--gold);
+  color: #1c0b00;
+  border: 3px solid #fff2c4;
+  animation: flip 0.5s;
+}
+.ring {
+  position: relative;
+  width: min(100%, 36vh);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.ring circle {
+  fill: none;
+  stroke-width: 12;
+}
+.ring .rt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--d);
+  font-size: clamp(50px, 7vh, 110px);
+  font-variant-numeric: tabular-nums;
+}
+.ring.low .rt {
+  color: var(--bad);
+  animation: pulse 1s infinite;
+}
+@media (max-width: 800px) {
+  .cwrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
