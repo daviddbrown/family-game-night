@@ -585,14 +585,14 @@ body.phone #menu #bSound[aria-pressed=false]{opacity:.45}
 .gsub{background:#fbf3e4;border:2px solid #eadbbd;border-radius:18px;padding:12px 16px;margin:14px 0 0;font-size:clamp(16px,1.4vw,22px);color:#3a3a2a}
 #gnext{margin-top:22px;width:100%;background:linear-gradient(180deg,#1f5238,#0f2a1d);border-color:#2f7550;box-shadow:0 6px 0 #04140b;color:#fff}
 
-/* Humbug */
+/* The Grinch */
 #hum{position:fixed;left:clamp(8px,1.4vw,26px);bottom:clamp(8px,2vh,24px);z-index:75;display:flex;flex-direction:row-reverse;align-items:flex-end;gap:4px;pointer-events:none;animation:humin .5s cubic-bezier(.2,1.5,.4,1) both}
 #hum .hv{width:clamp(100px,10.5vw,190px);flex:none;animation:humj .32s ease-in-out .5s 6 alternate;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
 #hum .hv svg,.vbug svg,.phbug svg{display:block;width:100%;height:auto}
 #hum .hb{position:relative;max-width:min(420px,54vw);background:#fffaf0;color:#23143a;border:4px solid #6b3fa0;border-radius:24px 24px 24px 4px;padding:12px 18px;margin-bottom:clamp(60px,8vw,130px);font-family:var(--d);font-size:clamp(18px,1.8vw,32px);line-height:1.2;word-break:keep-all}
 @keyframes humin{from{transform:translate(-60px,110%)}}
 @keyframes humj{to{transform:translateY(-10px) rotate(4deg)}}
-/* Humbug's surprise visits */
+/* The Grinch's surprise visits */
 #hvis{position:fixed;z-index:43;width:clamp(92px,9.5vw,170px);pointer-events:none}
 #hvis .vbug{pointer-events:auto;display:block;width:100%;min-height:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;cursor:pointer;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
 #hvis .vb{position:absolute;width:max-content;max-width:min(360px,46vw);background:#fffaf0;color:#23143a;border:4px solid #6b3fa0;border-radius:22px;padding:10px 16px;font-family:var(--d);font-size:clamp(17px,1.6vw,28px);line-height:1.2;word-break:keep-all;animation:pop .35s .7s cubic-bezier(.2,1.6,.4,1) both}
@@ -3236,10 +3236,10 @@ function intro(){const B=.4,E=.2,T=.4;
     .forEach(([f,s,l])=>{brass(f,l*E*.9,T+s*E,.1);osc(f,l*E*.8,{type:"square",v:.025,at:T+s*E,att:.005,lp:f*3,rv:.3})});
   const F=T+24*E;kick(F);crash(F,.22);brass(C6,1.6,F,.13);[130.8,261.6,329.6,392,523.3].forEach(f=>brass(f,1.6,F,.06));
   [1568,2093,2637,3136].forEach((f,i)=>bell(f,F+.08+i*.06,.05,1.2))}
-/* Humbug's grumble: a low "hmph" and a snicker */
+/* The Grinch's grumble: a low "hmph" and a snicker */
 const grump=(at=0,v=1)=>{osc(150,.34,{type:"sawtooth",v:.26*v,at,att:.02,slide:88,lp:420,lpEnd:900,rv:.2,env:"sus",vib:8});noise(.12,{v:.13*v,at:at+.3,type:"bandpass",f:650,rv:.15});
   [330,294,330,262].forEach((f,i)=>osc(f,.09,{type:"square",v:.07*v,at:at+.52+i*.12,att:.004,slide:f*.8,lp:1300,rv:.25}))};
-/* ---------- theme song (original): the show opener, a cosy swinging winter tune, Humbug's sneaky
+/* ---------- theme song (original): the show opener, a cosy swinging winter tune, The Grinch's sneaky
    minor-key bit, then the tune again a step higher with bells. About 55 seconds.
    Everything goes through its own bus so it can fade out when a game starts. ---------- */
 const mtof=m=>440*2**((m-69)/12);
@@ -3323,7 +3323,7 @@ grump:()=>grump(),
 /* a firework's thump and crackle, and a room full of clapping */
 boom:()=>{kick(0);noise(.5,{v:.22,type:"lowpass",f:900,rv:.5});for(let i=0;i<8;i++)noise(.03,{v:.07,at:.18+Math.random()*.5,f:5200,rv:.3})},
 clap:(d=3)=>{for(let i=0;i<d*26;i++){const q=i/(d*26);noise(.035,{v:.1*(1-q*q),at:q*d+Math.random()*.04,type:"bandpass",f:1100+Math.random()*1300,q:1.1,rv:.25})}},
-/* Humbug's own noises: a mumbling voice, a giggle, scurrying feet, a spring, a slide whistle, a rolling rumble and an "ow!" */
+/* The Grinch's own noises: a mumbling voice, a giggle, scurrying feet, a spring, a slide whistle, a rolling rumble and an "ow!" */
 mumble:(n=7,at=0)=>{for(let i=0;i<n;i++){const f=120+Math.random()*95;osc(f,.12,{type:"sawtooth",v:.2,at:at+i*.135,att:.012,slide:f*(.75+Math.random()*.6),lp:500+Math.random()*1100,env:"sus",rv:.15})}},
 giggle:(at=0)=>[430,520,410,500,390,480].forEach((f,i)=>osc(f,.1,{type:"square",v:.085,at:at+i*.115,att:.004,slide:f*.72,lp:1700,rv:.25})),
 scurry:(d=4)=>{for(let i=0;i<d*11;i++)osc(1500+Math.random()*1100,.025,{type:"square",v:.035+.03*Math.sin(Math.PI*i/(d*11)),at:i/11+(i%2)*.02,att:.001,lp:3200,rv:.1})},
@@ -3366,7 +3366,7 @@ let toastT=0;function toast(m){let el=$("toast");if(!el){el=document.createEleme
 let undoT=0;const undoHide=()=>{clearTimeout(undoT);const u=$("undo");if(u)u.hidden=true};
 function undoShow(what,back){let u=$("undo");if(!u){u=document.createElement("div");u.id="undo";u.setAttribute("role","status");document.body.append(u)}
   u.innerHTML=`<span>${t("s_del")}${what?": "+esc(what):""}</span><button class="gold">↩ ${t("s_undo")}</button>`;u.hidden=false;u.querySelector("button").onclick=()=>{undoHide();back();setupBody()};clearTimeout(undoT);undoT=setTimeout(undoHide,8000)}
-/* ---------- Humbug (심통이): the grumpy peppermint beetle who loves it when things go wrong ---------- */
+/* ---------- The Grinch (그린치): the grumpy peppermint beetle who loves it when things go wrong ---------- */
 function bugSvg(mood="grump"){const ha=mood==="laugh";return`<svg viewBox="0 0 200 200" aria-hidden="true">
   <g fill="none" stroke="#33204f" stroke-width="6" stroke-linecap="round"><path d="M78 62C70 36 56 28 40 30M122 62c6-24 20-36 38-32M34 118 12 132M34 138 14 158M166 118l22 14M166 138l20 20"/></g>
   <circle cx="38" cy="30" r="10" fill="#ffd45c"/><circle cx="162" cy="30" r="10" fill="#8b86a0"/><path d="M157 24l6 6-5 5" fill="none" stroke="#33204f" stroke-width="3"/>
@@ -3383,7 +3383,7 @@ wrong:[["Wrong! My favorite word!","땡! 내가 제일 좋아하는 말!"],["Nop
 time:[["Too slow! Tick tock, bah!","너무 느려! 째깍째깍, 흥!"],["Time's up! I was napping anyway.","시간 끝! 나 낮잠 다 잤다."]],
 none:[["Nobody scored? Wonderful!","아무도 점수가 없어? 신난다!"],["Zero points! Best round ever!","0점! 최고의 라운드야!"]],
 dud:[["No prize? Now that's festive!","꽝이라니! 이제야 명절답네!"],["Empty box! I wrapped it myself.","빈 상자! 내가 직접 포장했지."]],
-any:[["Hmph. Too much jingling in here.","흥. 여긴 너무 딸랑거려."],["Don't you dare have fun.","재밌게 놀기만 해 봐!"],["I'm only here for the snacks.","난 간식 먹으러 온 거야."],["Who's laughing? Stop that!","누가 웃어? 당장 멈춰!"],["I hid one of your presents. Hee hee!","선물 하나 내가 숨겼지롱! 히히!"],["Your singing woke me up!","노랫소리에 잠이 깼잖아!"],["Are you done yet? I'm bored.","아직도 안 끝났어? 심심해."],["That cookie was mine!","그 쿠키 내 거였는데!"],["Bah! Humbug! That's my name.","흥! 심통! 그게 내 이름이야."]],
+any:[["Hmph. Too much jingling in here.","흥. 여긴 너무 딸랑거려."],["Don't you dare have fun.","재밌게 놀기만 해 봐!"],["I'm only here for the snacks.","난 간식 먹으러 온 거야."],["Who's laughing? Stop that!","누가 웃어? 당장 멈춰!"],["I hid one of your presents. Hee hee!","선물 하나 내가 숨겼지롱! 히히!"],["Your singing woke me up!","노랫소리에 잠이 깼잖아!"],["Are you done yet? I'm bored.","아직도 안 끝났어? 심심해."],["That cookie was mine!","그 쿠키 내 거였는데!"],["I'm the Grinch! Remember my name.","나는 그린치! 내 이름 기억해."]],
 new:[["Ugh, more players?","으, 사람이 더 와?"],["You forgot to add ME!","나는 왜 안 넣어 줘!"]],
 ladder:[["I loosened a rung. Good luck!","가로줄 하나 풀어 놨지. 행운을 빌어!"],["Going down? Watch your step!","내려가게? 발 조심해!"]],
 wheel:[["Round and round… I feel sick.","빙글빙글… 어지러워."],["It's going to miss you. Again.","이번에도 너는 안 걸릴걸!"]],
@@ -3407,7 +3407,7 @@ function hvTry(){if(hvBusy()){hvPlan(6,12);return}humVisit();hvPlan()}
 function humVisit(){hvGone();const acts=(RM.matches?["peekL","peekR"]:["peekL","peekR","pop","drop","run","roll"]).filter(a=>a!==hvLast),act=acts[Math.random()*acts.length|0];hvLast=act;
   const o=HUM.any.concat(HUM[view]||[],HUM[view]||[]).filter(l=>l[0]!==humLast),l=o[Math.random()*o.length|0],moves=act==="run"||act==="roll",far=Math.random()<.5,el=document.createElement("div");if(!moves)humLast=l[0];
   el.id="hvis";el.className=act+(far?(moves?" back":" flip"):"");el.style.cssText=`--x:${(far?52:6)+Math.random()*18}vw;--y:${24+Math.random()*34}vh`;
-  el.innerHTML=`${moves?"":`<div class="vb">${B(l)}</div>`}<button class="vbug" data-quiet aria-label="Humbug">${bugSvg(moves||Math.random()<.4?"laugh":"grump")}</button>`;document.body.append(el);
+  el.innerHTML=`${moves?"":`<div class="vb">${B(l)}</div>`}<button class="vbug" data-quiet aria-label="The Grinch">${bugSvg(moves||Math.random()<.4?"laugh":"grump")}</button>`;document.body.append(el);
   if(act==="run"){SND.scurry(4.3);SND.giggle(1.6)}else if(act==="roll"){SND.rumble(3.2);SND.giggle(1.2)}else{if(act==="drop")SND.whistle();else if(act==="pop")SND.boing();else SND.giggle();SND.mumble(5+Math.random()*4|0,act==="drop"?1.3:.8)}
   hvEnd=setTimeout(hvGone,{run:4600,roll:3400,drop:5200}[act]||4800);
   el.querySelector(".vbug").onclick=()=>{if(el.classList.contains("hit"))return;const w=HUM.ouch[Math.random()*HUM.ouch.length|0];ac();SND.ow();let vb=el.querySelector(".vb");if(!vb){vb=document.createElement("div");vb.className="vb";el.prepend(vb)}
@@ -3421,7 +3421,7 @@ const SBV=new Set(["ladder","wheel","trivia","pixel","live"]);
 function renderSB(bump=-1){const can=SBV.has(view)&&!(view==="ladder"&&lstage!=="play");$("bScore").hidden=!SBV.has(view);$("bScore").setAttribute("aria-pressed",!!S.sbOn);const show=can&&S.sbOn;$("sb").hidden=!show;if(!show)return;const mx=Math.max(...S.scores);
   $("sb").innerHTML=S.players.map((p,i)=>`<div class="tok${mx>0&&S.scores[i]===mx?" lead":""}" style="--c:${col(i)}">${av(i)}<span class="nm">${esc(nm(i))}</span><span class="pt${i===bump?" bump":""}">${S.scores[i]}</span><span class="pm"><button data-sc="${i}" data-d="1" aria-label="plus">+</button><button data-sc="${i}" data-d="-1" aria-label="minus">−</button></span></div>`).join("")}
 $("sb").onclick=e=>{const b=e.target.closest("[data-sc]");if(!b)return;addPts(+b.dataset.sc,+b.dataset.d)};
-/* quiet: no sound and no Humbug (undoing a tap, or when a pop-up is about to announce it) */
+/* quiet: no sound and no Grinch (undoing a tap, or when a pop-up is about to announce it) */
 function addPts(i,d,quiet=false){if(i<0||i>=N())return;S.scores[i]=Math.max(-99,S.scores[i]+d);S.over=false;if(!quiet){if(d>0)SND.up();else{SND.oops();humbug("lose",i,{quiet:true})}}save();renderSB(i)}
 
 /* ---------- win list: one win per finished game, kept by name, never reset by a new game ---------- */

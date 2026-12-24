@@ -42,8 +42,8 @@ Five quick games, all played with one or two big buttons on the phone. Each phon
 
 If someone's phone has dropped out, the host's button at the bottom right moves the game along.
 
-## Humbug and the theme song · 심통이와 주제가
+## The Grinch and the theme song · 그린치와 주제가
 
-**Humbug (심통이)** is a grumpy peppermint-striped beetle who pops up to gloat when someone loses a point, picks a wrong answer or runs out of time. He also makes surprise visits every minute or so, with his own voice and noises. Tap him to shoo him away.
+**The Grinch (그린치)** is a grumpy peppermint-striped beetle who pops up to gloat when someone loses a point, picks a wrong answer or runs out of time. He also makes surprise visits every minute or so, with his own voice and noises. Tap him to shoo him away.
 
 The theme song starts with a new game and fades out when you open a game (turn it off with **Sound (소리)** in the menu). Its big finish plays for the champion. All the music and sounds are original and made in the browser, so there are no audio files.
