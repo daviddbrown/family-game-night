@@ -2,15 +2,21 @@
 
 A bilingual (English / 한국어) game show for the TV: ladder (사다리 타기), prize wheel, trivia, picture reveal, phone mind games and a prize ceremony.
 
+## The laptop hosts, the phones play
+
+Open the page on the laptop and put it on the TV. The laptop is the host: it picks the game, starts rounds, reveals answers and can fix scores. Every play is made on a phone: ladder moves, wheel spins, trivia and picture answers, mind games, prize picks and the tie breaker.
+
+Phones join by scanning the QR code (or typing the room code) and entering a name. The 📱 button in the top bar shows the code and how many phones are connected. If a player's phone dies on their turn, the host can press **Auto-play this turn (이번 차례 자동 진행)**, which plays that turn without the host choosing.
+
 ## How a game goes
 
 1. Press the big red **Start a new game (새 게임 시작하기)** button on the home screen.
-2. Type who's playing, press **Next (다음)**, then tap a game.
+2. Everyone scans the QR code and types their name. Then press **Next (다음)**, then tap a game.
 3. The first time you open a game, a 3-step **How to play (게임 방법)** card appears. Open it again any time from the top bar.
 4. The white **Home (처음으로)** button, top left, always takes you back to the game list. Scores are kept.
 5. Press the gold **Finish (게임 끝내기)** button to go to the prize ceremony. From there, start a new game or go home.
 
-For Mind games, phones join by scanning the QR code. No sign-in needed. Players, prizes and questions can be changed under **Settings (설정)**.
+No sign-in needed on the phones. Players, prizes and questions can be changed under **Settings (설정)**.
 
 ## Humbug and the theme song · 심통이와 주제가
 
