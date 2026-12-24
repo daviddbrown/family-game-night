@@ -444,7 +444,7 @@ function ladGo(i) {
     );
     const path = $("lp"),
       dot = $("lc");
-    const dur = RM.matches ? 10 : Math.min(6000, 1200 + (d1 - d0) * 2.25);
+    const dur = RM.matches ? 10 : Math.min(3000, 600 + (d1 - d0) * 1.125);
     const t0 = performance.now();
     let si = -1,
       sy = scrollY;
@@ -463,7 +463,7 @@ function ladGo(i) {
       dot.setAttribute("cy", y);
       /* the screen glides down with the player */
       if (RM.matches) sy = ladScrollY(y);
-      else if (q < 1) sy += (ladScrollY(y) - sy) * 0.12;
+      else if (q < 1) sy += (ladScrollY(y) - sy) * 0.24;
       scrollTo(0, sy);
       const k = D.seg.findIndex((s, j) => l >= s.s && (j === D.seg.length - 1 || l < D.seg[j + 1].s));
       if (k !== si) {
