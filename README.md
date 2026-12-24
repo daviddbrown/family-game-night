@@ -12,11 +12,11 @@ Phones join by scanning the QR code (or typing the room code) and entering a nam
 
 1. Press the big red **Start a new game (새 게임 시작하기)** button on the home screen.
 2. Everyone scans the QR code and types their name. Then press **Next (다음)**, then tap a game.
-3. The first time you open a game, a 3-step **How to play (게임 방법)** card appears. Open it again any time from the top bar.
+3. The first time you open a game, a 3-step **How to play (게임 방법)** card appears. Open it again any time from the **Menu (메뉴)**, top right. Language, scores, sound, full screen and settings are there too.
 4. The white **Home (처음으로)** button, top left, always takes you back to the game list. Scores are kept.
 5. Press the gold **Finish (게임 끝내기)** button to go to the prize ceremony. From there, start a new game or go home.
 
-No sign-in needed on the phones. Players, prizes and questions can be changed under **Settings (설정)**.
+No sign-in needed on the phones. Players, prizes and questions can be changed under **Menu → Settings (메뉴 → 설정)**.
 
 ## Humbug and the theme song · 심통이와 주제가
 

@@ -115,11 +115,21 @@ label{font-weight:700}
 .wwrap{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center}
 .wheel{position:relative;width:min(100%,72vh);aspect-ratio:1;margin:0 auto}
 .wheel>svg:not(.wptr){width:100%;height:100%;display:block;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
-.wptr{position:absolute;left:50%;top:-3%;width:9%;aspect-ratio:.75;transform:translateX(-50%);transform-origin:50% 20%;z-index:2}
+.wptr{overflow:visible;position:absolute;left:50%;top:-3%;width:9%;aspect-ratio:.75;transform:translateX(-50%);transform-origin:50% 20%;z-index:2}
 .wptr.wig{animation:wig .12s}
 @keyframes wig{50%{transform:translateX(-50%) rotate(-18deg)}}
-.wside h2{font-size:clamp(30px,3.4vw,56px);margin:0 0 8px}
-.wres{font-family:var(--d);font-size:clamp(34px,4.6vw,80px);color:var(--gold);min-height:1.2em;line-height:1.1;margin:14px 0;overflow-wrap:anywhere}
+.wside{display:flex;flex-direction:column;gap:clamp(12px,2vh,22px)}
+.wcard{background:rgba(255,255,255,.05);border:2px solid var(--line);border-radius:24px;padding:clamp(16px,1.6vw,26px);display:flex;flex-direction:column;gap:14px}
+.wcard h3{margin:0;font-family:inherit;font-weight:700;font-size:clamp(17px,1.3vw,22px);line-height:1.25}
+.wcard small.al{font-size:.72em}
+.wsrc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:18px;background:rgba(0,0,0,.28)}
+.wsrc button{border-color:transparent;background:none;padding:8px 6px;min-height:52px;line-height:1.2}
+.wsrc button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.wopt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;min-height:52px}
+.wopt .chk{margin:0;line-height:1.25;cursor:pointer}
+.wcard .ghost{font-size:16px;line-height:1.25;align-self:flex-start}
+.wres{font-family:var(--d);font-size:clamp(34px,3.8vw,68px);color:var(--gold);min-height:1.2em;line-height:1.1;margin:0;overflow-wrap:anywhere;display:flex;align-items:center}
+.wres:empty::before{content:attr(data-hint);white-space:pre-line;font:700 clamp(18px,1.5vw,26px)/1.4 "Noto Sans KR",sans-serif;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chk{display:flex;align-items:center;gap:10px;font-weight:700;margin:10px 0}
@@ -193,7 +203,7 @@ label{font-weight:700}
 .pill.on{background:var(--ok);color:#06210f}
 
 /* phone */
-body.phone #top .ctl>button:not(#bSound),body.phone #sb,body.phone #gtitle{display:none}
+body.phone #top .ctl>button,body.phone #menu>button:not(#bSound),body.phone #sb,body.phone #gtitle{display:none}
 .ph{max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px;text-align:center}
 .ph .me{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:8px 14px;border-bottom:5px solid var(--c);text-align:left}
 .ph .me b{flex:1;font-size:20px}
@@ -408,14 +418,35 @@ body{font-size:18px}
 .hw li>b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--d);font-weight:400;font-size:24px}
 .hw li small.al{font-size:.75em;font-weight:400}
 #mod .in{width:min(680px,100%)}
-body.phone #bEnd,body.phone #bHelp{display:none}
-@media(max-width:1400px){.ctl .lb{display:none}}
-#bJoin .jt{flex-direction:row;align-items:center;gap:6px}
-@media(max-width:700px){#bJoin .jl{display:none}.ctl>#bJoin{width:auto}}
-@media(max-width:700px){#top{flex-wrap:wrap;gap:8px}.ctl{flex:1;flex-wrap:wrap;justify-content:flex-end}#bFull{display:none}.seg button{font-size:13px;white-space:nowrap}#bHome{font-size:17px;padding:6px 12px 6px 10px}#bHome small{display:none}#bEnd span{display:none}.startbtn{flex-direction:column;text-align:center}}
+/* top bar keeps only what is needed mid-game; everything else sits in the menu */
+.ctl{position:relative;gap:10px}
+.ctl>button.navb{display:flex;min-height:54px;padding:6px 18px}
+#bJoin b{font-size:19px;letter-spacing:.03em}
+#bMenu[aria-expanded=true]{border-color:var(--gold)}
+#menu{display:none;position:absolute;right:0;top:calc(100% + 10px);width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 120px);overflow:auto;flex-direction:column;gap:4px;padding:12px;background:var(--card);border:2px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#menu.open{display:flex}
+#menu .seg{flex:none;margin-bottom:8px}
+#menu .seg button{flex:1 1 auto;min-height:48px;padding:4px 8px;font-size:16px;white-space:nowrap}
+#menu>button{display:flex;flex:none;align-items:center;gap:14px;width:100%;min-height:56px;padding:6px 12px;border-color:transparent;background:none;text-align:left;font-size:19px;line-height:1.2}
+#menu>button:hover{background:rgba(255,255,255,.08)}
+#menu>button .ico{flex:none}
+#menu>button span{flex:1}
+#menu>button small{display:block;font-size:13px;opacity:.75}
+#menu .sw::after{content:"";flex:none;width:50px;height:28px;border-radius:99px;background:radial-gradient(circle at 14px 50%,#fff 10px,transparent 11px) rgba(255,255,255,.2)}
+#menu .sw[aria-pressed=true]::after{background:radial-gradient(circle at 36px 50%,#fff 10px,transparent 11px) #1f9d57}
+/* phones keep language and sound in view, with no menu to open */
+body.phone #menu{display:contents}
+body.phone #menu .seg{margin:0}
+body.phone .ctl{flex-wrap:wrap;gap:4px}
+body.phone #menu .seg button{min-height:38px;font-size:12px;padding:4px 5px}
+body.phone #menu #bSound{width:40px;min-height:44px;padding:0;justify-content:center;background:rgba(255,255,255,.05)}
+body.phone #menu #bSound span,body.phone #menu #bSound::after{display:none}
+body.phone #menu #bSound[aria-pressed=false]{opacity:.45}
+@media(max-width:1100px){#bJoin .jl{display:none}}
+@media(max-width:700px){#top{flex-wrap:wrap;gap:8px}.ctl{flex:1;justify-content:flex-end;gap:6px}.ctl>button.navb{padding:6px 12px}#bFull,#bMenu span{display:none}.seg button{font-size:13px;white-space:nowrap}#bHome{font-size:17px;padding:6px 12px 6px 10px}#bHome small{display:none}#bEnd span{display:none}.startbtn{flex-direction:column;text-align:center}}
 @media(max-width:1100px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.lwrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.wwrap,.cwrap{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}.stn{position:static;flex-direction:row;flex-wrap:wrap}.qe .two{grid-template-columns:minmax(0,1fr)}.qe .oo{grid-template-columns:auto minmax(0,1fr)}.qe .oo input.ko{grid-column:2}}
-@media(max-width:600px){#logo span{display:none}.seg button{padding:4px 8px}.games{grid-template-columns:minmax(0,1fr)}.gc.wide{grid-column:auto}.opts{grid-template-columns:minmax(0,1fr)}.tok{flex-basis:46%}.tok .pm{display:none}.ctl>button{width:40px}#gtitle{display:none}}
+@media(max-width:600px){#logo span{display:none}.seg button{padding:4px 8px}.games{grid-template-columns:minmax(0,1fr)}.gc.wide{grid-column:auto}.opts{grid-template-columns:minmax(0,1fr)}.tok{flex-basis:46%}.tok .pm{display:none}#gtitle{display:none}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 
 /* ===== Holiday theme (default) ===== */
@@ -534,7 +565,8 @@ body.phone #bEnd,body.phone #bHelp{display:none}
 body:has(#mod:not([hidden]) .join) #view .qr{visibility:hidden}
 .inrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-weight:700}
 .inrow .aw{border:2px solid var(--c);opacity:.6}.inrow .aw.in{opacity:1;background:color-mix(in srgb,var(--c) 35%,transparent)}
-#wwho{margin:0 0 12px}#wwho p{margin:0 0 8px;font-weight:700;font-size:clamp(18px,1.6vw,28px)}
+#wwho p{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 14px;font-weight:700;font-size:clamp(20px,1.7vw,30px);line-height:1.25}
+#wwho p small.al{flex-basis:100%;margin-top:-4px}
 #wwho .chips button{display:flex;align-items:center;gap:8px;border-color:var(--c)}#wwho .av{width:28px;height:28px;font-size:15px}
 .phtb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.phtb button{font-size:34px;min-height:72px;padding:4px}.phtb button:disabled{opacity:.35}
 .ph .nm1{display:flex;gap:10px}.ph .nm1 input{flex:1;font-size:22px;min-height:60px;font-weight:700}
@@ -582,15 +614,18 @@ body:has(#pxc) #lights i{animation:none!important}
   <button id="bHome" class="navb home" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span data-ib="home">처음으로</span></button>
   <div id="gtitle"></div>
   <div class="ctl">
-    <div class="seg" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="ko">한국어</button><button data-l="both">둘 다 · Both</button></div>
-    <button id="bJoin" class="navb" aria-label="Join with phones"><span class="jt"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v3M14 21h3M21 21v-.01"/></svg><b id="jcode"></b></span><span class="jl" data-ib="joinBtn">폰으로 참여하기</span></button>
-    <button id="bHelp" class="navb" hidden><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span class="lb" data-ib="help">게임 방법</span></button>
-    <button id="bScore" class="navb" hidden aria-label="Scores"><svg class="ico" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6M3 20h18"/></svg><span class="lb" data-ib="scores">점수</span></button>
+    <button id="bJoin" class="navb" aria-label="Join with phones"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v3M14 21h3M21 21v-.01"/></svg><b id="jcode"></b><span class="jl" data-ib="joinBtn">폰으로 참여하기</span></button>
     <button id="bEnd" class="navb end" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/></svg><span data-ib="end">게임 끝내기</span></button>
-    <button id="bSound" class="navb" aria-label="Sound"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span class="lb" data-ib="sound">소리</span></button>
-    <button id="bVoice" aria-label="Announcer voice" hidden><svg class="ico" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-    <button id="bFull" class="navb" aria-label="Full screen"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lb" data-ib="full">전체 화면</span></button>
-    <button id="bSet" class="navb" aria-label="Settings"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lb" data-ib="settings">설정</span></button>
+    <button id="bMenu" class="navb" aria-expanded="false" aria-controls="menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span data-ib="menu">메뉴</span></button>
+    <div id="menu">
+      <div class="seg" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="ko">한국어</button><button data-l="both">둘 다 · Both</button></div>
+      <button id="bHelp" hidden><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span data-ib="help">게임 방법</span></button>
+      <button id="bScore" class="sw" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6M3 20h18"/></svg><span data-ib="scores">점수</span></button>
+      <button id="bSound" class="sw"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span data-ib="sound">소리</span></button>
+      <button id="bVoice" class="sw" hidden><svg class="ico" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-ib="voice">안내 음성</span></button>
+      <button id="bFull"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span data-ib="full">전체 화면</span></button>
+      <button id="bSet"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-ib="settings">설정</span></button>
+    </div>
   </div>
 </header>
 <main id="view"></main>
@@ -2988,7 +3023,7 @@ tv_lane:["Pick your starting lane","출발할 줄을 고르세요"],tv_add:["Add
 le_need:["Add at least one stop, or go back and choose 0 stops","칸을 하나 이상 추가하거나, 0개로 바꾸세요"],le_saved:["Saved","저장했어요"],
 l_again:["New ladder, same setup","같은 설정으로 새 사다리"],l_other:["Choose another ladder","다른 사다리 고르기"],s_ladders:["Ladders","사다리"],s_ladnote:["Your saved ladders. Each has its own grand prizes and stops.","저장된 사다리예요. 사다리마다 최종 상품과 중간 칸이 따로 있어요."],l_stops:["Stops on the way","중간 칸 수"],l_grand:["Grand prize","최종 상품"],l_stop:["Stop!","도착!"],
 l_restart:["Make a new ladder with this many stops? The current one is cleared.","이 개수로 새 사다리를 만들까요? 지금 사다리는 지워져요."],
-s_lstops:["Ladder stops","사다리 중간 칸"],s_lsnote:["One stop per line. Start a line with +1, +2 or -1 to add or take away points automatically. Add Korean after a slash, for example: +1 Bonus point / 보너스 1점, or Sing a song / 노래 부르기. Changes show up on the next new ladder.","한 줄에 하나씩. 줄 앞에 +1, +2, -1을 쓰면 점수가 자동으로 더해지거나 빠져요. 슬래시 뒤에 한국어를 쓰세요. 예: +1 Bonus point / 보너스 1점, Sing a song / 노래 부르기. 바꾼 내용은 새 사다리부터 적용돼요."],s_lsamp:["Restore suggestions","추천 목록으로 되돌리기"],help:["How to play","게임 방법"],end:["Finish","게임 끝내기"],settings:["Settings","설정"],sound:["Sound","소리"],full:["Full screen","전체 화면"],
+s_lstops:["Ladder stops","사다리 중간 칸"],s_lsnote:["One stop per line. Start a line with +1, +2 or -1 to add or take away points automatically. Add Korean after a slash, for example: +1 Bonus point / 보너스 1점, or Sing a song / 노래 부르기. Changes show up on the next new ladder.","한 줄에 하나씩. 줄 앞에 +1, +2, -1을 쓰면 점수가 자동으로 더해지거나 빠져요. 슬래시 뒤에 한국어를 쓰세요. 예: +1 Bonus point / 보너스 1점, Sing a song / 노래 부르기. 바꾼 내용은 새 사다리부터 적용돼요."],s_lsamp:["Restore suggestions","추천 목록으로 되돌리기"],menu:["Menu","메뉴"],voice:["Announcer voice","안내 음성"],help:["How to play","게임 방법"],end:["Finish","게임 끝내기"],settings:["Settings","설정"],sound:["Sound","소리"],full:["Full screen","전체 화면"],
 start_new:["Start a new game","새 게임 시작하기"],start_sub:["Choose who's playing, then pick a game","참가자를 정하고 게임을 골라요"],
 cont:["Game in progress","게임 진행 중"],cont_sub:["Pick the next game below, or finish to see who won","아래에서 다음 게임을 고르거나, 끝내고 우승자를 확인하세요"],
 pick_game:["Pick a game","게임 고르기"],pick_first:["What should we play first?","먼저 무슨 게임을 할까요?"],pick_hint:["Tap a game to start. You can always come back with the Home button.","게임을 누르면 시작해요. 언제든 '처음으로' 버튼으로 돌아올 수 있어요."],
@@ -3322,7 +3357,7 @@ function dropPlayer(i){S.players.splice(i,1);S.scores.splice(i,1);S.lad=null;S.H
 let view="home";
 function go(v){if(location.hash!=="#"+v)location.hash=v;else route()}
 function route(){const pv=view;let h=location.hash.slice(1);const jm=/^play-([A-Za-z]{4})$/.exec(h);if(jm){joinCode=jm[1].toUpperCase();h="play"}view=VIEWS.includes(h)?h:"home";if(view!=="play"&&(PEERMODE||!["home","setup"].includes(view))){wasHost=true;try{sessionStorage.setItem("fgn26host","1")}catch(e){}}if(PEERMODE){if(view!=="play")netHost();else if(view==="play"&&joinCode)netJoin(joinCode)}stopTimers();$("splash")?.remove();if(view==="podium"&&pv!=="podium")podReset();else if(view!=="podium")podTok++;nwIn=view==="new"&&pv!=="new"&&nstep===1;document.body.classList.toggle("phone",view==="play");
-  if(pv!==view){humHide();$("ban").hidden=true;$("gnext")?.closest("#gift")&&giftClose();if(!["home","new"].includes(view))themeStop()}
+  if(pv!==view){menuOpen(false);humHide();$("ban").hidden=true;$("gnext")?.closest("#gift")&&giftClose();if(!["home","new"].includes(view))themeStop()}
   if(view==="ladder"&&pv!=="ladder")lstage=ladNext||"pick";ladNext=null;
   const titles=TITLES;
   $("gtitle").innerHTML=titles[view]?(S.lang==="both"?esc(T[titles[view]][1])+"<small>"+esc(T[titles[view]][0])+"</small>":esc(tp(titles[view]))):"";
@@ -3596,11 +3631,11 @@ function ladGo(i){return new Promise(res=>{if(ladBusy||S.lad.done.includes(i)||S
 let wRot=0,wSpin=false;
 function wItems(){const src=S.wsrc==="players"?S.players.map((_,i)=>nm(i)):S.wsrc==="prizes"?S.prizes.map(s=>s.trim()).filter(Boolean):S.wlist.split("\n").map(x=>x.trim()).filter(Boolean);for(const x of S.wout){const k=src.indexOf(x);if(k>=0)src.splice(k,1)}return src}
 R.wheel=()=>{$("view").innerHTML=`<div class="v wwrap"><div class="wheel"><svg class="wptr" id="wptr" viewBox="0 0 30 40"><path d="M15 40 0 8a15 15 0 1 1 30 0z" fill="#fff5ea" stroke="#a3162a" stroke-width="3"/><circle cx="15" cy="12" r="5" fill="#e8283c"/></svg><svg viewBox="0 0 200 200"><g id="wh" style="transform-origin:100px 100px"></g><circle cx="100" cy="100" r="16" fill="#14070a" stroke="#ffc93c" stroke-width="4"/></svg></div>
-  <div class="wside"><h2>${t("g_wheel")}</h2><p class="hint" style="text-align:left">${esc(pick(T.d_wheel))}</p><div class="wres" id="wres" aria-live="polite"></div>
-  <div id="wwho"></div><button id="wspin">⏭ ${t("auto_b")}</button>
-  <p style="margin:18px 0 8px;font-weight:700">${esc(tp("w_src"))}</p><div class="chips" id="wsrc">${["players","prizes","custom"].map(k=>`<button data-s="${k}" aria-pressed="${S.wsrc===k}">${t("w_"+k)}</button>`).join("")}</div>
-  <div id="wcus" ${S.wsrc==="custom"?"":"hidden"} style="margin-top:10px"><label for="wlist">${esc(tp("w_list"))}</label><textarea id="wlist" style="min-height:110px">${esc(S.wlist)}</textarea></div>
-  <label class="chk"><input type="checkbox" id="wrm" ${S.wrm?"checked":""}><span>${t("w_rm")}</span></label><button id="wback">${t("w_back")}</button></div></div>`;
+  <div class="wside"><h2 class="sr">${t("g_wheel")}</h2><div class="wres" id="wres" data-hint="${esc(S.lang==="both"?T.d_wheel[1]+"\n"+T.d_wheel[0]:pick(T.d_wheel))}" aria-live="polite"></div>
+  <section class="wcard"><div id="wwho"></div><button id="wspin" class="ghost">${t("auto_b")}</button></section>
+  <section class="wcard"><h3 id="wsrcl">${t("w_src")}</h3><div class="wsrc" id="wsrc" role="group" aria-labelledby="wsrcl">${["players","prizes","custom"].map(k=>`<button data-s="${k}" aria-pressed="${S.wsrc===k}">${t("w_"+k)}</button>`).join("")}</div>
+  <div ${S.wsrc==="custom"?"":"hidden"}><label for="wlist">${esc(tp("w_list"))}</label><textarea id="wlist" style="min-height:110px">${esc(S.wlist)}</textarea></div>
+  <div class="wopt"><label class="chk"><input type="checkbox" id="wrm" ${S.wrm?"checked":""}><span>${t("w_rm")}</span></label><button id="wback" class="ghost" hidden>${t("w_back")}</button></div></section></div></div>`;
   wDraw();
   $("wspin").onclick=wGo;$("wwho").onclick=e=>{const b=e.target.closest("[data-w]");if(!b||wSpin)return;wTurn=+b.dataset.w;SND.pop();wWhoDraw();pushPresence()};$("wsrc").onclick=e=>{const b=e.target.closest("[data-s]");if(!b||wSpin)return;S.wsrc=b.dataset.s;S.wout=[];save();R.wheel()};
   $("wlist").oninput=e=>{S.wlist=e.target.value;save();wDraw()};$("wrm").onchange=e=>{S.wrm=e.target.checked;save()};$("wback").onclick=()=>{S.wout=[];save();wDraw();$("wres").textContent=""}};
@@ -3608,16 +3643,23 @@ R.wheel=()=>{$("view").innerHTML=`<div class="v wwrap"><div class="wheel"><svg c
 let wTurn=0;
 function wWho(){const on=phoneSet();for(let k=0;k<N();k++){const i=(wTurn+k)%N();if(!on.size||on.has(i))return i}return 0}
 function wWhoDraw(){const el=$("wwho");if(!el)return;const w=wWho(),on=phoneSet();el.innerHTML=`<p>${B(T.w_who.map(x=>x.replace("{n}",nm(w))))} ${pst(w)}</p><div class="chips" aria-label="${esc(tp("w_next"))}">${S.players.map((_,i)=>`<button data-w="${i}" style="--c:${col(i)}" aria-pressed="${i===w}" ${wSpin||(on.size&&!on.has(i))?"disabled":""}>${av(i)}${esc(nm(i))}</button>`).join("")}</div>`}
-function wDraw(){wWhoDraw();pushPresence();const it=wItems(),n=it.length,g=$("wh");if(!g)return;$("wspin").disabled=n<1||wSpin;for(const id of ["wlist","wback","wrm"])if($(id))$(id).disabled=wSpin;g.style.transform=`rotate(${wRot}deg)`;
+function wDraw(){wWhoDraw();pushPresence();const it=wItems(),n=it.length,g=$("wh");if(!g)return;$("wspin").disabled=n<1||wSpin;for(const id of ["wlist","wback","wrm"])if($(id))$(id).disabled=wSpin;g.style.transform=`rotate(${wRot}deg)`;$("wback").hidden=!S.wout.length;
   if(!n){g.innerHTML=`<circle cx="100" cy="100" r="98" fill="#2c161c"/>`;$("wres").textContent=tp(S.wout.length?"w_all":"w_empty");return}
   const pal=["#e8283c","#ffc93c","#2f6fe0","#fff5ea","#16a35a","#ff8a3d","#c07bff","#22d3ee"],seg=360/n;let h=`<circle cx="100" cy="100" r="99" fill="#14070a"/>`;
   const pt=(a,r=94)=>[100+r*Math.sin(a*Math.PI/180),100-r*Math.cos(a*Math.PI/180)];
   it.forEach((tx,i)=>{const a0=i*seg,a1=(i+1)*seg,[x0,y0]=pt(a0),[x1,y1]=pt(a1);let f=pal[i%pal.length];if(i===n-1&&n>1&&f===pal[0])f=pal[2];const tc=["#ffc93c","#fff5ea","#22d3ee"].includes(f)?"#14070a":"#fff";
     h+=n===1?`<circle cx="100" cy="100" r="94" fill="${f}"/>`:`<path d="M100 100L${x0.toFixed(2)} ${y0.toFixed(2)}A94 94 0 ${seg>180?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${f}"/>`;
-    const lab=tx.length>14?tx.slice(0,13)+"…":tx,fs=n>12?6:n>8?8:n>5?10:12;
-    h+=`<text transform="rotate(${a0+seg/2-90} 100 100)" x="${n===1?160:186}" y="100" text-anchor="end" dominant-baseline="middle" font-family="Black Han Sans,sans-serif" font-size="${fs}" fill="${tc}">${esc(lab)}</text>`});
+    const ls=wLab(tx),fs=n>12?6:n>8?8:n>5?10:12,x=n===1?160:186;
+    h+=`<text data-fs="${fs}" transform="rotate(${a0+seg/2-90} 100 100)" text-anchor="end" dominant-baseline="central" font-family="Black Han Sans,sans-serif" font-size="${fs}" fill="${tc}">${ls.map((l,k)=>`<tspan x="${x}" y="100" dy="${ls.length>1?(k?.55:-.55):0}em">${esc(l)}</tspan>`).join("")}</text>`});
   for(let k=0;k<Math.max(n,12);k++){const [x,y]=pt(k*360/Math.max(n,12),97);h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8" fill="#ffc93c"/>`}
-  g.innerHTML=h}
+  g.innerHTML=h;wFit();document.fonts?.ready.then(wFit)}
+/* "English / 한국어" follows the chosen language; "Gift card 상품권" goes on two lines */
+function wLab(tx){const m=/\s\/\s/.test(tx)?splitBi(tx):null;if(m)return S.lang==="both"&&m[0]&&m[1]&&m[0]!==m[1]?[m[1],m[0]]:[pick(m)];
+  const k=/^([^가-힣]*[A-Za-z][^가-힣]*?)\s+([가-힣].*)$/.exec(tx);return k?[k[2],k[1]]:[tx]}
+/* shrink any label that would run under the hub; cut it only if it would get too small to read */
+function wFit(){for(const el of document.querySelectorAll("#wh text")){const fs=+el.dataset.fs,max=62;el.setAttribute("font-size",fs);
+  const w=Math.max(...[...el.children].map(x=>x.getComputedTextLength()));if(w<=max)continue;const f=Math.max(5,fs*max/w);el.setAttribute("font-size",f.toFixed(2));
+  for(const x of el.children){let v=x.textContent.replace(/…$/,"");while(v.length>1&&x.getComputedTextLength()>max+.5){v=v.slice(0,-1);x.textContent=v.trimEnd()+"…"}}}}
 function wGo(){const it=wItems(),src0=S.wsrc;if(!it.length||wSpin)return;ac();const who=wWho();wSpin=true;wDraw();$("wres").textContent="…";
   const n=it.length,seg=360/n,k=Math.random()*n|0,start=wRot,land=360-(k*seg+seg*(.15+Math.random()*.7));
   const end=start+360*7+(((land-start)%360)+360)%360;const dur=RM.matches?50:6200,t0=performance.now();let last=-1;
@@ -4087,11 +4129,16 @@ document.querySelector(".seg").onclick=e=>{const b=e.target.closest("[data-l]");
   const run=view==="pixel"&&pxPh==="run",was=pxPaused;if(run)pxPause(true);route();if(run){pxPh="run";R.pixel();pxRun();if(!was)pxPause(false)}};
 $("logo").onclick=()=>go("home");$("bHome").onclick=()=>{ac();SND.whoosh();go("home")};$("bSet").onclick=()=>go("setup");$("bJoin").onclick=()=>{ac();showJoin()};
 $("bHelp").onclick=()=>help(view);$("bScore").onclick=()=>{S.sbOn=!S.sbOn;save();renderSB()};$("bEnd").onclick=()=>ask("end_q",()=>go("podium"));
+function menuOpen(on){$("menu").classList.toggle("open",on);$("bMenu").setAttribute("aria-expanded",on)}
+$("bMenu").onclick=()=>menuOpen(!$("menu").classList.contains("open"));
+/* switches and language stay open so the change can be seen; anything else closes the menu */
+$("menu").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.dataset.l&&!b.classList.contains("sw"))menuOpen(false)});
+addEventListener("pointerdown",e=>{if(!e.target.closest("#menu,#bMenu"))menuOpen(false)});
 $("mod").onclick=e=>{if(e.target.id==="mod")modHide()};
 $("bSound").onclick=()=>{S.sound=!S.sound;if(!S.sound)themeStop(.05);if(MIX)MIX.master.gain.value=S.sound?.9:0;save();applyLang();if(S.sound){ac();SND.ding();if(view==="new")songOn()}};
 $("bVoice").onclick=()=>{S.voice=!S.voice;save();applyLang();if(S.voice)say(["Announcer on","안내 음성 켜짐"])};
 $("bFull").onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
-addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="Escape"){$("ban").hidden=true;$("mod").hidden=true;humHide()}});
+addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="Escape"){if($("menu").classList.contains("open")){menuOpen(false);$("bMenu").focus();return}$("ban").hidden=true;$("mod").hidden=true;humHide()}});
 addEventListener("hashchange",route);
 hvPlan(20,45);
 addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pcode")$("pgo")?.click();if(e.key==="Enter"&&!e.isComposing&&e.target.id==="pname")$("pnew1")?.click()});
