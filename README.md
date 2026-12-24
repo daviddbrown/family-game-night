@@ -22,7 +22,7 @@ Every finished game adds a win for its champion (a shared crown gives each of th
 
 - A game counts when the winners are revealed. Starting a new game without finishing the last one adds no win.
 - Wins are kept by name, so use the same spelling each night.
-- The list is saved in the host laptop's browser. Always host from that browser; a copy is included in the backup under **Settings → More**.
+- The list is saved in the host laptop's browser. Always host from that browser; a copy is included in the backup file under **Settings → Backup & reset (백업 · 초기화)**, along with your photos.
 
 No sign-in needed on the phones. Players, prizes and questions can be changed under **Menu → Settings (메뉴 → 설정)**.
 
