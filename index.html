@@ -2936,6 +2936,8 @@ function fix(st){const d=defS();for(const k in d)if(st[k]===undefined)st[k]=d[k]
   if(!st.lv3){delete st.seen.ladder;st.lv3=1}
   if(!Array.isArray(st.ladders))st.ladders=exampleLadders(st);
   if(!st.xmas26){st.xmas26=1;if(!st.ladders.some(L=>L.id==="xmas"))st.ladders.unshift(XMAS_LAD())}
+  /* saved ladders still holding the untouched old sample stops get the holiday list; edited ones are kept */
+  if(!st.xstops26){st.xstops26=1;const old=DSTOPS.map(rowFromLine);for(const L of st.ladders)if(L&&sameStops(L.stops,old))L.stops=XMAS_LAD().stops}
   return st}
 function load(){let st=null;try{st=JSON.parse(localStorage.getItem("fgn26v3")||"null")}catch(e){}
   if(!st){st=defS();try{const o=JSON.parse(localStorage.getItem("fgn26")||"null");if(o&&Array.isArray(o.names)){st.players=o.names.slice(0,8).map((n,i)=>({n:String(n),c:PAL[i]}));st.prizes=(o.prizes||st.prizes).map(String);st.scores=(o.scores||[]).map(Number);if(o.lang)st.lang=o.lang}}catch(e){}}
@@ -3117,12 +3119,14 @@ $("view").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(
 /* ---------- ladder ---------- */
 const MAXSTOPS=15,rowsFor=ns=>Math.max(10,ci(ns,0,MAXSTOPS)+3),LROWS=()=>S.lad?.rows||10;
 /* ---- saved ladders: each one is a name, grand prizes, stop rows {x,p} and a stop count ---- */
-const splitBi=x=>{const a=String(x||"").split("/").map(s=>s.trim());return a.length>1?[a[0],a.slice(1).join(" / ")]:[a[0]||"",a[0]||""]};
+/* " / " separates English from Korean; a bare slash inside the wording ("treat/scratcher") is left alone */
+const splitBi=x=>{const v=String(x||""),a=v.split(/\s\/\s/.test(v)?/\s\/\s/:"/").map(s=>s.trim());return a.length>1?[a[0],a.slice(1).join(" / ")]:[a[0]||"",a[0]||""]};
 const rowFromLine=l=>{const m=/^([+-]\d{1,2})\s*(.*)$/.exec(l.trim());return{x:m?m[2]:l.trim(),p:m?+m[1]:0}};
 const MISSIONS=["Sing one line of a song / 노래 한 소절 부르기","Show us your best aegyo / 애교 한 번 보여주기","Give everyone a compliment / 모두에게 칭찬 한마디","Dance for 10 seconds / 10초 동안 춤추기","Do an animal impression / 동물 흉내 내기","Tell a funny story / 웃긴 이야기 하나","Swap seats with someone / 아무하고 자리 바꾸기","Do 5 squats / 스쿼트 5번","Say something nice about the person on your left / 왼쪽 사람 칭찬하기","Make your silliest face / 제일 웃긴 표정 짓기"];
 const XMAS_LAD=()=>({id:"xmas",name:"Holiday Ladder Game / 홀리데이 사다리타기",prizes:["Lucky Cash Envelope ($40–$50) / 행운의 현금 봉투", "Universal Gift #1 ($10–$15) / 공용 선물 #1", "Scratch-Off Lottery Tickets ($5) / 스크래치 복권 세트", "Coffee or Treat Gift Card ($10) / 커피·디저트 기프트카드", "Festive Stocking Stuffer / 크리스마스 미니 선물 세트"],stops:["Unlock Gift for Mom! / 엄마 선물 개봉하기!", "Unlock Gift for Jin! / 진석 선물 개봉하기!", "Unlock Gift for David! / 데이비드 선물 개봉하기!", "Unlock Gift for Minji! / 민지 선물 개봉하기!", "Unlock Gift for Junghee! / 정희 선물 개봉하기!", "Open Gift #1 / 선물 #1 개봉", "Open Gift #2 / 선물 #2 개봉", "Open Gift #3 / 선물 #3 개봉", "Open Gift #4 / 선물 #4 개봉", "Open Gift #5 / 선물 #5 개봉", "Open Gift #6 / 선물 #6 개봉", "Open Gift #7 / 선물 #7 개봉", "Open Gift #8 / 선물 #8 개봉", "Open Gift #9 / 선물 #9 개봉", "Open Gift #10 / 선물 #10 개봉", "Sing one line of a Christmas carol / 크리스마스 캐롤 한 소절 부르기", "Give a 10-second compliment to Mom / 엄마에게 10초 동안 칭찬하기", "Do a silly holiday pose for a photo / 우스꽝스러운 크리스마스 포즈로 사진 찍기", "Show your best reindeer impression for 5 seconds / 5초 동안 루돌프 흉내 내기", "Give a quick holiday toast to the family / 가족을 위한 짧은 크리스마스 건배사 하기", "Do a 5-second celebratory holiday dance / 5초 동안 신나는 크리스마스 댄스 추기", "Take a sip of your drink / 음료 한 모금 마시기", "Santa's Tax: Everyone else takes a sip! / 산타 세금: 나머지 모두 한 모금 마시기!", "Cheers with the person on your right / 오른쪽 사람과 건배하고 마시기", "Double-Down: Take a drink to skip the wait and move again / 원샷 찬스: 한 모금 마시고 바로 한 번 더 이동!", "Pass: Wait until your next turn / 패스: 다음 차례까지 대기", "Swap ladders with any player / 원하는 사람과 사다리 자리 바꾸기", "Pick a gift for the person on your left / 왼쪽 사람을 위해 트리 아래 선물 하나 고르기", "Hijack! Trade an opened gift with someone else / 뺏기 찬스! 이미 연 선물 하나를 다른 사람과 바꾸기", "Bonus! Give a small treat/scratcher to someone who hasn't won yet / 보너스! 아직 선물 못 받은 사람에게 작은 선물/복권 양보하기"].map(x=>({x,p:0})),ns:6,gp:"luck"});
+const sameStops=(a,b)=>Array.isArray(a)&&a.length===b.length&&a.every((r,i)=>r&&r.x===b[i].x&&ci(r.p,-9,9)===b[i].p);
 function exampleLadders(st){return[XMAS_LAD(),
-  {id:"fam",name:"Family prizes / 가족 상품 사다리",prizes:st.prizes.slice(),stops:(st.lstops?String(st.lstops).split("\n").filter(l=>l.trim()):DSTOPS).map(rowFromLine),ns:ci(st.lns??2,0,MAXSTOPS),hide:true},
+  {id:"fam",name:"Family prizes / 가족 상품 사다리",prizes:st.prizes.slice(),stops:(st.lstops?String(st.lstops).split("\n").filter(l=>l.trim()).map(rowFromLine):XMAS_LAD().stops),ns:ci(st.lns??2,0,MAXSTOPS),hide:true},
   {id:"mis",name:"Mission ladder / 미션 사다리",prizes:["Pick tonight's dessert / 오늘 디저트 고르기","No dishes tonight / 오늘 설거지 면제","Choose the next game / 다음 게임 고르기","₩5,000","Hugs from everyone / 모두에게 포옹 받기"],stops:MISSIONS.map(x=>({x,p:0})).concat([{x:"Bonus point / 보너스 1점",p:1},{x:"Oops! / 앗!",p:-1}]),ns:4,hide:true}]}
 const ladName=L=>P(splitBi(L.name))||P(T.lp_untitled);
 const ladById=id=>(S.ladders||[]).find(L=>L.id===id);
@@ -3155,7 +3159,7 @@ function ladCands(p){const L=S.lad;if(L.cand[p])return L.cand[p];const R=LROWS()
   const pick4=[],usedR=new Set();for(const sp of shuffle(ok)){if(pick4.length>=4)break;if(usedR.has(sp[0]))continue;usedR.add(sp[0]);pick4.push(sp)}return L.cand[p]=pick4}
 R.ladder=()=>{ladMig();if(lstage==="edit"&&led)ladEdit();else if(lstage==="play"&&ladLive())(S.lad.pk?ladPicks():ladBoard());else{lstage="pick";ladPick()}if(view==="ladder")renderSB()};
 function playLadder(id){const L=ladById(id);if(!L)return;S.lad=newLad(L);save();lstage="play";SND.whoosh();R.ladder()}
-function prepEdit(id){const L=id?ladById(id):null;led=L?clone(L):{id:"l"+Date.now().toString(36),name:"",prizes:Array.from({length:N()},()=>""),stops:DSTOPS.map(rowFromLine),ns:2,hide:true,_new:1};lstep=1;lstage="edit"}
+function prepEdit(id){const L=id?ladById(id):null,X=XMAS_LAD();led=L?clone(L):{id:"l"+Date.now().toString(36),name:"",prizes:Array.from({length:Math.max(N(),X.prizes.length)},(_,i)=>X.prizes[i]||""),stops:X.stops,ns:X.ns,hide:true,_new:1};lstep=1;lstage="edit"}
 function editLadder(id){prepEdit(id);R.ladder()}
 
 /* picker: which ladder? */
@@ -3189,7 +3193,7 @@ function ladEdit(){const L=led,steps=5,dots=`<div class="dots">${Array.from({len
     if(b.dataset.ds!=null){L.stops.splice(+b.dataset.ds,1);ladEdit();return}
     if(id==="leaddz"){L.prizes.push("");ladEdit();v.querySelectorAll("[data-pz]")[L.prizes.length-1]?.focus();return}
     if(id==="leadds"){L.stops.push({x:"",p:0});ladEdit();$("view").querySelectorAll("[data-sx]")[L.stops.length-1]?.focus();return}
-    if(id==="lesugg"){const have=new Set(L.stops.map(r=>r.x.trim()));for(const r of DSTOPS.map(rowFromLine).concat(MISSIONS.map(x=>({x,p:0}))))if(!have.has(r.x))L.stops.push(r);ladEdit();return}
+    if(id==="lesugg"){const have=new Set(L.stops.map(r=>r.x.trim()));for(const r of XMAS_LAD().stops.concat(DSTOPS.map(rowFromLine),MISSIONS.map(x=>({x,p:0}))))if(!have.has(r.x))L.stops.push(r);ladEdit();return}
     if(id==="lensm"||id==="lensp"){L.ns=ci(L.ns+(id==="lensp"?1:-1),0,MAXSTOPS);SND.tick();ladEdit();return}
     if(id==="leback"){if(lstep===1){led=null;lstage="pick";R.ladder();return}lstep-=(lstep===5&&!L.ns)?2:1;ladEdit();return}
     if(id==="lenext"){if(lstep===4&&L.ns&&!stopsOf(L).length){toast(tp("le_need"));return}lstep+=(lstep===3&&!L.ns)?2:1;SND.pop();ladEdit();return}
