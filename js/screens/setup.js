@@ -5,7 +5,7 @@ Object.assign(T, {
   s_prizes: ["Prizes", "상품"],
   s_trivia: ["Trivia questions", "퀴즈 문제"],
   s_words: ["Charades words", "몸으로 말해요 단어"],
-  s_minds: ["Mind games", "두뇌 게임"],
+  s_minds: ["Minority wins questions", "소수가 이긴다 질문"],
   s_backup: ["Backup & reset", "백업 · 초기화"],
   s_add: ["Add", "추가"],
   s_addp: ["Add player", "참가자 추가"],
@@ -25,12 +25,17 @@ Object.assign(T, {
     "한국어나 영어 중 하나는 비워도 돼요. 동그라미로 정답을 고르세요.",
   ],
   s_wnote: ["One per line: English / 한국어", "한 줄에 하나: English / 한국어"],
-  s_mnote: [
-    "Questions for Minority wins. English or Korean can be left blank. If the list is empty, the sample pairs are used.",
-    "소수가 이긴다에 쓰는 질문이에요. 영어나 한국어 중 하나는 비워도 돼요. 목록이 비어 있으면 예시 질문을 써요.",
+  s_mhow: [
+    "In this mind game, everyone sees two choices and secretly picks the one they think fewer people will pick. The smaller side wins.",
+    "두 가지 중 더 적은 사람이 고를 것 같은 쪽을 몰래 고르는 두뇌 게임이에요. 적은 쪽이 이겨요.",
   ],
-  s_addm: ["Add pair", "질문 추가"],
-  s_minc: ["Fill in both sides to use this pair.", "양쪽을 모두 적어야 게임에 나와요."],
+  s_mnote: [
+    "Each row below is one question. The samples are ready to play, so changes are optional. One language is enough. If you delete every question, the samples are used.",
+    "아래 한 줄이 질문 하나예요. 예시 질문으로 바로 할 수 있으니 꼭 바꾸지 않아도 돼요. 한 언어만 적어도 돼요. 모두 지우면 예시 질문을 써요.",
+  ],
+  s_mc: ["Choice", "선택"],
+  s_addm: ["Add question", "질문 추가"],
+  s_minc: ["Fill in both choices to use this question.", "양쪽을 모두 적어야 게임에 나와요."],
   s_bk: ["Backup", "백업"],
   s_bnote: [
     "Save players, scores, wins, prizes, questions, ladders and photos to one file. Open that file here to bring everything back, or to move it to another laptop.",
@@ -160,14 +165,17 @@ function setupBody() {
     h += `<p class="note">${esc(tp("s_phnote"))}</p><label class="chk" style="margin:6px 0"><input type="checkbox" id="phbuilt" ${S.pxBuilt !== false ? "checked" : ""}><span>${t("s_phbuilt")}</span></label><div class="bar" style="justify-content:flex-start"><label class="gold big" style="cursor:pointer;padding:12px 24px;border-radius:18px;font-family:var(--d)">${B(T.s_phadd)}<input type="file" id="phfile" accept="image/*" multiple hidden></label></div><div class="phl">${PIX.map((x, i) => `<div class="row"><img src="${x.img}" alt=""><input type="text" data-phn="${i}" value="${esc(x.n)}" placeholder="${esc(P(T.s_phname))}"><button class="x" data-phd="${i}" aria-label="${esc(tp("del"))}">×</button></div>`).join("")}</div>`;
   if (stab === "words")
     h += `<p class="note">${esc(tp("s_wnote"))}</p><textarea id="wtx" style="min-height:55vh">${esc(S.words.map((w) => w[0] + " / " + w[1]).join("\n"))}</textarea>`;
-  if (stab === "minds")
-    h += `<p class="note">${esc(tp("s_mnote"))}</p><div class="bar" style="justify-content:flex-start"><button class="gold" id="addm">+ ${t("s_addm")}</button></div>${S.mins
+  if (stab === "minds") {
+    const head = (k) =>
+      `<div class="sd">${["English", "한국어"].map((l) => `<span>${esc(tp("s_mc"))} ${"AB"[k]}<small>${l}</small></span>`).join("")}</div>`;
+    h += `<p class="mhow">${t("s_mhow")}</p><p class="note">${esc(tp("s_mnote"))}</p><div class="bar" style="justify-content:flex-start"><button class="gold" id="addm">+ ${t("s_addm")}</button></div>${S.mins.length ? `<div class="mp mph" aria-hidden="true">${head(0)}<span class="vs">VS</span>${head(1)}</div>` : ""}${S.mins
       .map((m, i) => {
         const f = (k, l) =>
           `<input type="text" id="m${i}${k}${l}" data-m="${i}" data-f="${k}${l}" placeholder="${l ? "한국어" : "English"}" aria-label="${i + 1}${"AB"[k]} ${l ? "한국어" : "English"}" value="${esc(m[k][l])}">`;
         return `<div class="mp${minOk(m) ? "" : " inc"}"><b>${i + 1}</b><div class="sd">${f(0, 0)}${f(0, 1)}</div><span class="vs">VS</span><div class="sd">${f(1, 0)}${f(1, 1)}</div><button class="x" data-delm="${i}" aria-label="${esc(tp("del"))}">×</button><p class="miss">${esc(tp("s_minc"))}</p></div>`;
       })
       .join("")}`;
+  }
   if (stab === "backup")
     h += `<p class="note">${esc(tp("s_bnote"))}</p><div class="bar" style="justify-content:flex-start"><button class="gold" id="bdl">${t("s_dl")}</button><button id="bopen">${t("s_open")}</button><input type="file" id="bfile" accept=".json,application/json" hidden></div>
     <details class="oth"><summary><span>${t("s_txt")}</span></summary><div><p class="note">${esc(tp("s_txtn"))}</p><textarea id="btx" placeholder="{ … }" aria-label="${esc(tp("s_bk"))}"></textarea><div class="bar" style="justify-content:flex-start"><button id="bcopy">${t("s_copy")}</button><button id="bload">${t("s_load")}</button></div></div></details>
