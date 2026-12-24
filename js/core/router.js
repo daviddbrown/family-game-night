@@ -32,6 +32,7 @@ const modHide = () => {
 /* safe: for things that can't be undone, Enter means No */
 function ask(qk, onYes, safe) {
   const mi = $("modIn");
+  mi.dataset.q = qk;
   mi.innerHTML = `<div class="cf"><p class="q">${t(qk)}</p><div class="bar"><button class="big" id="cfn">${t("no")}</button><button class="pri big" id="cfy">${t("yes")}</button></div></div>`;
   $("mod").hidden = false;
   $("cfn").onclick = modHide;
@@ -75,6 +76,7 @@ function newNight() {
   clearMarks();
   pxMix();
   pxNew();
+  tGameNew();
   S.scores = S.scores.map(() => 0);
   S.lad = null;
   S.wout = [];

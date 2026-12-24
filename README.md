@@ -8,6 +8,16 @@ Open the page on the laptop and put it on the TV. The laptop is the host: it pic
 
 Phones join by scanning the QR code (or typing the room code) and entering a name. The **Join with phones (폰으로 참여하기)** button in the top bar opens the code and shows how many phones are connected out of the people in the game, like 2/4. If a player's phone dies on their turn, the host can press **Auto-play this turn (이번 차례 자동 진행)**, which plays that turn without the host choosing.
 
+## Phone remote · 폰 리모컨
+
+One person can run the night from their phone, so nobody has to walk to the laptop. On the laptop, open **Menu → Phone remote (폰 리모컨)** and tap their name, or tap 🎮 beside their name on the opening's join screen.
+
+Their phone gets a strip at the bottom with the button that matters right now (Start, Reveal answer, Next question, Play again, Reveal the winners), and between games it lists every game to pick from. **🎮 More** holds the rest: how many questions, the timer, auto-play this turn, another game, how to play, finish, and handing the remote to someone else. They still play like everyone else, and the laptop's buttons keep working. During the opening the strip shrinks to a small 🎮 in the corner that can skip ahead.
+
+## Trivia · 퀴즈
+
+Choose how many questions on the first one (5, 10, 15, 20, 30 or all). The answer shows by itself once every connected phone has answered; **Reveal answer (정답 공개)** shows it sooner. After the last question the winners of that game come up, with **Play again (다시 하기)**.
+
 ## Before everyone arrives · 준비
 
 Press **👥 Players (참가자)** on the home screen and type everyone's name. People tap their name on their phone later, so nobody has to type.
@@ -57,7 +67,7 @@ Five quick games, all played with one or two big buttons on the phone. Before a 
 | **Odd or even (홀짝)** | One player hides 1 to 10 marbles and the others guess. The hider changes every round. | 1 per right guess; the hider gets 1 per wrong guess |
 | **Minority wins (소수가 이긴다)** | Pick the side fewer people will pick. | 2 for the smaller side, 1 each for an even split |
 
-If someone's phone has dropped out, the host's button at the bottom right moves the game along.
+If someone's phone has dropped out, the host's button at the bottom right always moves the game along, even when nobody has answered.
 
 ## The Grinch and the theme song · 그린치와 주제가
 

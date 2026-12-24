@@ -8,17 +8,25 @@ Object.assign(T, {
   t_prev: ["Back", "이전"],
   t_up: ["Time's up!", "시간 끝!"],
   t_off: ["No timer", "타이머 없음"],
+  t_many: ["How many questions?", "몇 문제 할까요?"],
+  t_end: ["That's all {n} questions!", "퀴즈 {n}문제 끝!"],
   t_none: ["No questions yet. Add some in Setup.", "문제가 없어요. 설정에서 추가하세요."],
 });
 
 Object.assign(HOW, {
   trivia: [
-    ["Read the question out loud.", "문제를 소리 내어 읽어 주세요."],
     [
-      "Everyone answers on their phone, then the host presses Reveal answer. With a timer, it reveals by itself.",
-      "모두 폰으로 답하면 진행자가 '정답 공개'를 눌러요. 타이머를 쓰면 자동으로 공개돼요.",
+      "Choose how many questions to play, then read each one out loud.",
+      "몇 문제를 할지 고르고, 문제를 소리 내어 읽어 주세요.",
     ],
-    ["Right answers get 1 point automatically.", "맞힌 사람은 자동으로 1점을 받아요."],
+    [
+      "Answer on your phone. When everyone has answered, the right answer shows by itself. The host can also press Reveal answer.",
+      "폰에서 답하세요. 모두 답하면 정답이 자동으로 공개돼요. 진행자가 '정답 공개'를 눌러도 돼요.",
+    ],
+    [
+      "Right answers get 1 point automatically. The last question shows who won.",
+      "맞힌 사람은 자동으로 1점을 받아요. 마지막 문제가 끝나면 누가 이겼는지 나와요.",
+    ],
   ],
 });
 
@@ -29,13 +37,31 @@ let tShown = false,
   tRev = 0,
   tAw = new Set(),
   tLeft = 0,
-  tTimer = 0;
+  tTimer = 0,
+  tPoll = 0,
+  tAll = allNew();
 
 const tNew = () => {
   tShown = false;
   tR++;
   tSnap = null;
   tAw = new Set();
+  tAll = allNew();
+};
+/* one game is S.tn questions (0 = all of them); S.tc counts the ones already played, S.tg the points won in it by player id */
+const tTot = (n = S.qord.length) => (S.tn > 0 ? Math.min(S.tn, n) : n);
+
+const tDone = () => !tShown && S.tc >= tTot();
+
+const tGameNew = () => {
+  S.tc = 0;
+  S.tg = {};
+};
+
+const tGive = (i, d, q) => {
+  const id = S.players[i]?.id;
+  if (id) S.tg[id] = (S.tg[id] || 0) + d;
+  addPts(i, d, q);
 };
 
 const tAns = () => phoneAns("tq" + tR, (v) => ci(v, 0, 3));
@@ -50,8 +76,16 @@ function tq() {
     S.qi = 0;
     tNew();
   }
-  S.qi = ci(S.qi, 0, ok.length - 1);
-  return S.qs[S.qord[S.qi]];
+  S.qi = ci(S.qi, 0, ok.length);
+  /* too few new questions left for a whole game: play those first, then the old ones again */
+  if (!S.tc && ok.length - S.qi < tTot()) {
+    const old = S.qord.slice(0, S.qi),
+      next = S.qord.slice(S.qi).concat(shuffle(old));
+    if (next.length > 1 && next[0] === old[old.length - 1]) next.push(next.shift());
+    S.qord = next;
+    S.qi = 0;
+  }
+  return S.qs[S.qord[Math.min(S.qi, ok.length - 1)]];
 }
 
 R.trivia = () => {
@@ -61,9 +95,36 @@ R.trivia = () => {
       `<div class="v board"><p class="hint" style="font-size:24px;margin-top:10vh">${esc(tp("t_none"))}</p><div class="bar"><button class="pri big" data-go="setup">${t("g_setup")}</button></div></div>`;
     return;
   }
-  const a = ci(q.a, 0, 3);
+  if (tDone()) {
+    $("view").innerHTML = gameEndH(T.t_end, S.tc, S.tg, "tagain");
+    $("tagain").onclick = () => {
+      tGameNew();
+      tNew();
+      save();
+      SND.whoosh();
+      R.trivia();
+    };
+    pushPresence();
+    return;
+  }
+  const a = ci(q.a, 0, 3),
+    tot = tTot(),
+    first = !S.tc && !tShown;
   $("view").innerHTML =
-    `<div class="v board"><div class="qhead"><span>${esc(tp("q"))} <b>${S.qi + 1}</b> / ${S.qord.length}</span><span class="chips" id="tsec">${[0, 10, 20, 30].map((s) => `<button data-s="${s}" aria-pressed="${S.tsec === s}">${s ? s + " " + esc(pick(T.sec)) : esc(pick(T.t_off))}</button>`).join("")}</span></div>
+    `<div class="v board"><div class="qhead"><span>${esc(tp("q"))} <b>${S.tc + 1}</b> / ${tot}</span>${
+      first
+        ? `<span class="chips" id="tmany" role="group" aria-label="${esc(tp("t_many"))}"><i>${t("t_many")}</i>${[
+            5, 10, 15, 20, 30,
+          ]
+            .filter((n) => n < S.qord.length)
+            .concat(0)
+            .map(
+              (n) =>
+                `<button data-n="${n}" aria-pressed="${tot === (n || S.qord.length)}">${n || S.qord.length}</button>`,
+            )
+            .join("")}</span>`
+        : ""
+    }<span class="chips" id="tsec">${[0, 10, 20, 30].map((s) => `<button data-s="${s}" aria-pressed="${S.tsec === s}">${s ? s + " " + esc(pick(T.sec)) : esc(pick(T.t_off))}</button>`).join("")}</span></div>
   <div class="qcard"><p class="q">${B(q.q)}</p></div><div class="tbar" ${S.tsec ? "" : "hidden"}><i id="tbar"></i></div>
   <div class="opts" inert>${(q.o || [])
     .slice(0, 4)
@@ -73,7 +134,7 @@ R.trivia = () => {
     )
     .join("")}</div>
   ${tShown ? "" : `<div class="inrow" id="tin"></div>`}<div class="award" id="taw" ${tShown ? "" : "hidden"}><span style="font-weight:700;color:var(--mute)">${esc(tp("fix_pts"))}</span>${S.players.map((_, i) => `<button class="aw" style="--c:${col(i)}" data-p="${i}" aria-pressed="${tAw.has(i)}">${av(i)}${esc(nm(i))}</button>`).join("")}</div>
-  <div class="bar"><button id="tprev" ${S.qi ? "" : "disabled"}>${t("t_prev")}</button><span class="sp"></span>${S.tsec && !tShown ? `<button id="tgo">${t("t_go")}</button>` : ""}<button class="gold big" id="tshow" ${tShown ? "hidden" : ""}>${t("t_show")}</button><button class="pri big" id="tnext">${t("t_next")}</button></div></div>`;
+  <div class="bar"><button id="tprev" ${S.tc && S.qi ? "" : "disabled"}>${t("t_prev")}</button><span class="sp"></span>${S.tsec && !tShown ? `<button id="tgo">${t("t_go")}</button>` : ""}<button class="gold big" id="tshow" ${tShown ? "hidden" : ""}>${t("t_show")}</button><button class="pri big" id="tnext">${t(S.tc + 1 >= tot ? "g_done" : "t_next")}</button></div></div>`;
   $("tsec").onclick = (e) => {
     const b = e.target.closest("[data-s]");
     if (!b) return;
@@ -84,23 +145,37 @@ R.trivia = () => {
   };
   $("tshow").onclick = () => tReveal();
   $("tgo") && ($("tgo").onclick = tStart);
+  $("tmany") &&
+    ($("tmany").onclick = (e) => {
+      const b = e.target.closest("[data-n]");
+      if (!b) return;
+      const n = b.dataset.n;
+      S.tn = +n;
+      save();
+      SND.pop();
+      stopTimers();
+      R.trivia();
+      document.querySelector(`#tmany [data-n="${n}"]`)?.focus();
+    });
   inUpd();
   pushPresence();
+  tWatch();
   $("tnext").onclick = () => {
     S.qi++;
-    if (S.qi >= S.qord.length) {
-      S.qi = 0;
-      S.qord = shuffle(S.qord);
-    }
+    S.tc++;
     stopTimers();
     tNew();
     humHide();
     save();
-    SND.whoosh();
+    if (tDone()) {
+      SND.fan();
+      confetti(160);
+    } else SND.whoosh();
     R.trivia();
   };
   $("tprev").onclick = () => {
-    S.qi = Math.max(0, S.qi - 1);
+    S.qi--;
+    S.tc--;
     stopTimers();
     tNew();
     humHide();
@@ -114,14 +189,24 @@ R.trivia = () => {
     if (tAw.has(i)) {
       tAw.delete(i);
       SND.tock();
-      addPts(i, -1, true);
+      tGive(i, -1, true);
     } else {
       tAw.add(i);
-      addPts(i, 1);
+      tGive(i, 1);
     }
     b.setAttribute("aria-pressed", tAw.has(i));
   };
 };
+
+/* once every connected phone has answered, the answer comes out by itself */
+function tWatch() {
+  clearInterval(tPoll);
+  if (tShown) return;
+  tPoll = setInterval(() => {
+    if (view !== "trivia" || tShown || tRev) clearInterval(tPoll);
+    else if (allIn(tAll, tAns())) tReveal();
+  }, 200);
+}
 
 function tStart() {
   ac();
@@ -165,7 +250,7 @@ function tReveal() {
     tShown = true;
     for (const i of win) {
       tAw.add(i);
-      addPts(i, 1, true);
+      tGive(i, 1, true);
     }
     SND.ding();
     if (win.length) {

@@ -13,7 +13,7 @@ All the scripts share one global scope: no `import`/`export`, and every top-leve
 | `js/audio/` | Sound synth, sound effects (`SND`), theme song and the song player, welcome song (loops), announcer |
 | `js/games/` | One file per game. `ladder/` and `mind/` are folders |
 | `js/games/mind/` | `engine.js` runs every mind game; each game has its own file |
-| `js/screens/` | Home, the welcome screen and opening show (`reveal.js`), the first game pick (`new-game.js`), win list, prize ceremony, tie breaker, settings (`setup.js`), and what the phones show (`phone.js`) |
+| `js/screens/` | Home, the welcome screen and opening show (`reveal.js`), the first game pick (`new-game.js`), win list, prize ceremony, tie breaker, settings (`setup.js`), what the phones show (`phone.js`), and the phone remote (`remote.js`) |
 | `js/grinch.js` | The Grinch, a grumpy beetle who gloats |
 | `js/main.js` | Top bar, menu, theme, startup. Loads last |
 | `css/` | One file per area, named to match |

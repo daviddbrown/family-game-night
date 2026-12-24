@@ -30,7 +30,6 @@ Object.assign(T, {
   lv_in: ["locked in", "제출 완료"],
   lv_think: ["thinking…", "고민 중…"],
   lv_noph: ["no phone", "폰 없음"],
-  lv_noans: ["Nobody has answered yet", "아직 아무도 답하지 않았어요"],
 });
 
 Object.assign(HOW, {
@@ -172,21 +171,8 @@ function advance() {
   const h = H(),
     G = h.G;
   if (revealing || h.ph !== "ask") return;
-  const A = acts(),
-    on = phoneSet();
-  /* with nobody answering, the host can still move things along where a player has gone missing */
-  if (
-    !Object.keys(A).length &&
-    !(
-      h.g === "yut" ||
-      (h.g === "odd" && G.st === "hide") ||
-      ((h.g === "go" || h.g === "glass") && !need().some((i) => on.has(i)))
-    )
-  ) {
-    toast(tp("lv_noans"));
-    SND.tock();
-    return;
-  }
+  /* the host's button always moves on, even with no answers at all, so an idle phone can never hold up a game */
+  const A = acts();
   clearTimeout(autoT);
   autoT = 0;
   held = JSON.parse(JSON.stringify(hostSt()));
@@ -368,9 +354,8 @@ function pickLive(k) {
       hostSync();
     };
   if (revealing) return;
-  if (h.ph === "ask" || h.ph === "show") {
-    if (h.g !== k) ask("c_live", set);
-  } else set();
+  if (h.ph === "ask" || h.ph === "show") ask("c_live", set);
+  else set();
 }
 
 R.live = () => {
@@ -417,6 +402,17 @@ function renderLive() {
   autoCheck();
 }
 
+/* what the host's button does right now, as a text key */
+function liveKey() {
+  const h = H();
+  if (h.ph === "ask") {
+    if (h.g === "yut") return h.G.st === "path" ? "lv_short" : "lv_throw";
+    if (h.g === "odd" && h.G.st === "hide") return "lv_hide";
+    return h.g === "go" ? "lv_flip" : "lv_rev";
+  }
+  return h.ph === "show" ? "lv_next" : h.ph === "over" ? "lv_again" : "lv_start";
+}
+
 function liveBtn() {
   const b = $("lmain"),
     h = H();
@@ -426,26 +422,8 @@ function liveBtn() {
     $("lundo").hidden = true;
     return;
   }
-  const w = need()[0],
-    who = (x) => x.map((s) => s.replace("{n}", nm(w)));
-  paint(
-    b,
-    B(
-      h.ph === "ask"
-        ? h.g === "yut"
-          ? who(h.G.st === "path" ? T.lv_short : T.lv_throw)
-          : h.g === "odd" && h.G.st === "hide"
-            ? who(T.lv_hide)
-            : h.g === "go"
-              ? T.lv_flip
-              : T.lv_rev
-        : h.ph === "show"
-          ? T.lv_next
-          : h.ph === "over"
-            ? T.lv_again
-            : T.lv_start,
-    ),
-  );
+  const w = need()[0];
+  paint(b, B(T[liveKey()].map((s) => s.replace("{n}", nm(w)))));
   b.classList.toggle("gold", h.ph !== "ask");
   b.disabled = false;
   $("lundo").hidden = !h.last;

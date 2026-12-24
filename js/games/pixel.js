@@ -242,8 +242,7 @@ let pxPh = "ready",
   pxFor = -1,
   pxSeq = [],
   pxRes = null,
-  pxSeen = new Set(),
-  pxAllT = 0;
+  pxAll = allNew();
 
 const pxPts = (lv) => (lv <= 3 ? 3 : lv <= 6 ? 2 : 1);
 
@@ -448,7 +447,7 @@ R.pixel = () => {
   if (pxDone()) {
     pxRO.disconnect();
     pxG = null;
-    $("view").innerHTML = pxEndH();
+    $("view").innerHTML = gameEndH(T.px_end, S.pxc, S.pxg, "pxagain");
     $("pxagain").onclick = () => {
       pxNew();
       save();
@@ -540,8 +539,7 @@ function pxStart() {
     pxR++;
   pxSeq = [];
   pxRes = null;
-  pxSeen = new Set();
-  pxAllT = 0;
+  pxAll = allNew();
   pxPh = "run";
   pxPaused = false;
   pxHeld = 0;
@@ -554,23 +552,6 @@ function pxStart() {
   pxSay(pxWorthT());
   pxRun();
 }
-/* once every connected phone has answered, the round ends by itself. A phone that dropped out mid-round without answering gets a few seconds to come back */
-function pxAllIn() {
-  const on = phoneSet(),
-    A = pxPhoneAns();
-  for (const i of on) pxSeen.add(i);
-  if (!on.size || !$("mod").hidden || [...on].some((i) => !(i in A))) {
-    pxAllT = 0;
-    return false;
-  }
-  const gone = [...pxSeen].some((i) => !(i in A)),
-    now = performance.now();
-  if (!pxAllT) {
-    pxAllT = now;
-    if (!gone) SND.allin();
-  }
-  return now - pxAllT >= (gone ? 6000 : 900);
-}
 
 function pxRun() {
   clearInterval(pxT);
@@ -579,7 +560,8 @@ function pxRun() {
       clearInterval(pxT);
       return;
     }
-    if (pxAllIn()) {
+    /* once every connected phone has answered, the round ends by itself */
+    if (allIn(pxAll, pxPhoneAns())) {
       pxShow();
       return;
     }
@@ -684,14 +666,14 @@ function pxNext() {
   $(end ? "pxagain" : "pxgo")?.focus();
   pxSay(end ? $("pxend").textContent : P(T.px_pic) + " " + (S.pxc + 1));
 }
-/* the end of a game: who won the most points in it */
-function pxEndH() {
-  const g = S.players.map((p, i) => [i, S.pxg[p.id] || 0]).sort((a, b) => b[1] - a[1]),
+/* the end of a picture or trivia game: who won the most points in it. pts holds them by player id */
+function gameEndH(title, n, pts, btn) {
+  const g = S.players.map((p, i) => [i, pts[p.id] || 0]).sort((a, b) => b[1] - a[1]),
     top = g[0]?.[1] || 0,
     w = top > 0 ? g.filter((x) => x[1] === top) : [],
     rest = g.filter((x) => !w.includes(x));
-  return `<div class="v board pxfin"><div id="pxend"><p class="q">${B(T.px_end.map((x) => x.replace("{n}", S.pxc)))}</p>${w.length ? `<div class="pxwin" style="--c:${col(w[0][0])}">${w.map(([i]) => av(i)).join("")}<span>🏆 ${B(T.px_won.map((x) => x.replace("{n}", w.map(([i]) => nm(i)).join(", "))))}</span><b>+${top}</b></div>` : ""}
-  <div class="award">${rest.map(([i, q]) => `<span class="aw" style="--c:${col(i)}">${av(i)}${esc(nm(i))} <b>${q > 0 ? "+" : ""}${q}</b></span>`).join("")}</div></div><div class="bar"><button class="big" data-go="home">${t("home")}</button><button class="pri big" id="pxagain">▶ ${t("px_more")}</button></div></div>`;
+  return `<div class="v board pxfin"><div id="pxend"><p class="q">${B(title.map((x) => x.replace("{n}", n)))}</p>${w.length ? `<div class="pxwin" style="--c:${col(w[0][0])}">${w.map(([i]) => av(i)).join("")}<span>🏆 ${B(T.px_won.map((x) => x.replace("{n}", w.map(([i]) => nm(i)).join(", "))))}</span><b>+${top}</b></div>` : ""}
+  <div class="award">${rest.map(([i, q]) => `<span class="aw" style="--c:${col(i)}">${av(i)}${esc(nm(i))} <b>${q > 0 ? "+" : ""}${q}</b></span>`).join("")}</div></div><div class="bar"><button class="big" data-go="home">${t("home")}</button><button class="pri big" id="${btn}">▶ ${t("px_more")}</button></div></div>`;
 }
 
 const pxPhoneAns = () => phoneAns("px" + pxR, (v) => pxOpt[ci(v, 0, 5)]);

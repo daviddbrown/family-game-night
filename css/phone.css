@@ -59,7 +59,7 @@ body.phone #gtitle {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
   text-align: center;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -70,7 +70,7 @@ body.phone #gtitle {
   gap: 10px;
   background: var(--card);
   border-radius: 18px;
-  padding: 8px 14px;
+  padding: 4px 14px;
   border-bottom: 5px solid var(--c);
   text-align: left;
 }
@@ -283,16 +283,27 @@ body:has(#mod:not([hidden]) .join) #view .qr {
 }
 .phopts {
   display: grid;
-  gap: 14px;
-  margin-top: 8px;
+  gap: 10px;
 }
 .phopts button {
   text-align: left;
-  font-size: 22px;
-  min-height: 64px;
+  font-size: 20px;
+  line-height: 1.25;
+  min-height: 60px;
+  padding: 6px 12px;
   display: flex;
   gap: 10px;
   align-items: center;
+}
+/* six picture answers in two columns, like on the TV */
+.phopts.six {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.phopts.six button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 76px;
+  font-size: 19px;
 }
 .phopts button b {
   flex: none;
