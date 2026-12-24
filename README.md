@@ -10,10 +10,10 @@ Phones join by scanning the QR code (or typing the room code) and entering a nam
 
 ## How a game goes
 
-1. Press the big red **Start a new game (새 게임 시작하기)** button on the home screen.
+1. Press **New game (새 게임)** at the top of the home screen.
 2. Everyone scans the QR code and types their name. Then press **Next (다음)**, then tap a game.
 3. The first time you open a game, a 3-step **How to play (게임 방법)** card appears. Open it again any time from the top bar.
-4. The white **Home (처음으로)** button, top left, always takes you back to the game list. Scores are kept.
+4. The white **Home (처음으로)** button, top left, always takes you back to the game list. Points from every game add up into one total for the night, shown at the top of the home screen.
 5. Press the gold **Finish (게임 끝내기)** button to go to the prize ceremony. From there, start a new game or go home.
 
 No sign-in needed on the phones. Players, prizes and questions can be changed under **Settings (설정)**.
@@ -36,4 +36,4 @@ If someone's phone has dropped out, the host's button at the bottom right moves 
 
 **Humbug (심통이)** is a grumpy peppermint-striped beetle who pops up to gloat when someone loses a point, picks a wrong answer or runs out of time. He also makes surprise visits every minute or so, with his own voice and noises. Tap him to shoo him away.
 
-The theme song starts with a new game and fades out when you open a game (there is a Music on/off button). You can also play it any time from the home screen (🎵), and its big finish plays for the champion. All the music and sounds are original and made in the browser, so there are no audio files.
+The theme song starts with a new game and fades out when you open a game (there is a Music on/off button). Its big finish plays for the champion. All the music and sounds are original and made in the browser, so there are no audio files.
