@@ -8,23 +8,28 @@ Open the page on the laptop and put it on the TV. The laptop is the host: it pic
 
 Phones join by scanning the QR code (or typing the room code) and entering a name. The **Join with phones (폰으로 참여하기)** button in the top bar opens the code and shows how many phones are connected out of the people in the game, like 2/4. If a player's phone dies on their turn, the host can press **Auto-play this turn (이번 차례 자동 진행)**, which plays that turn without the host choosing.
 
-## The big opening · 오프닝 쇼
+## Before everyone arrives · 준비
 
-A two-minute show for the first time the family sees the game. Press **🎁 The big opening (오프닝 쇼)** on the home screen, or open the page with `#reveal` at the end of the address so the home screen is never seen.
+Press **👥 Players (참가자)** on the home screen and type everyone's name. People tap their name on their phone later, so nobody has to type.
 
-1. A wrapped present waits on the TV. Everyone scans the code, types their name, turns their sound up and presses **I'm ready (준비 완료!)**.
-2. Press **Open the present (선물 열기)**. The Grinch steals the game, breaks out of the TV and hides in the phones. Each person taps him three times to get their present back.
-3. Everyone holds the button on their phone to light him up together. Then each player gets a title card, and **Let's play (시작하자!)** opens the new game screen with everyone already joined.
+## The opening · 오프닝
 
-**Space** (or the right arrow) moves the show along if anything gets stuck. Players without a phone catch him on the TV: click him or press Space. The title cards are in `RV_ROLES` in `js/screens/reveal.js`.
+Press **▶ New game (새 게임)**. You can do this before you share your screen, so nobody sees the home page.
 
-## How a game goes
+1. **Welcome screen.** A snowy title screen with everyone's name on a present and its own song, which loops for as long as you need. The mouse and the small corner buttons (skip, sound, full screen, close) disappear when the mouse is still.
+2. Press **Let the games begin! (게임을 시작하겠습니다!)** when everyone is sitting down. The Grinch steals the presents and the title, and smashes out through the TV (about 30 seconds).
+3. **The QR code appears.** He is hiding in the phones. Everyone scans, taps their name, and presses **I'm ready (준비 완료!)**, which also checks that the phone's sound works. A guest who isn't on the list can type a name. The TV shows who is in. Someone isn't coming? Point at their name and press ×.
+4. Press **Catch him! (잡으러 가자!)**. Each person taps him three times on their phone to get their present back, then everyone holds the button to light him up together (about a minute).
+5. Each player gets a title card, and **Let's play! (시작하자!)** goes to the list of games.
 
-1. Press **New game (새 게임)** at the top of the home screen.
-2. Everyone scans the QR code and types their name. Then press **Next (다음)**, then tap a game.
+**Space** (or the right arrow) moves the show along one step if anything gets stuck, and **Skip (건너뛰기)** jumps to the next part. Players without a phone catch him on the TV: click him or press Space. **Skip the show** on the welcome screen goes straight to joining. You can rehearse as often as you like. The title cards are in `RV_ROLES` in `js/screens/reveal.js`.
+
+## How the night goes
+
+1. After the opening, tap a game. Points from every game add up into one total for the night, shown at the top of the home screen.
+2. For the next game, press the white **Home (처음으로)** button, top left, and tap another one. You don't need **New game** again: it starts the night over with scores at 0, and asks first if there are points to lose.
 3. The first time you open a game, a 3-step **How to play (게임 방법)** card appears. Open it again any time from the **Menu (메뉴)**, top right. Language, scores, sound, full screen and settings are there too.
-4. The white **Home (처음으로)** button, top left, always takes you back to the game list. Points from every game add up into one total for the night, shown at the top of the home screen.
-5. Press the gold **Finish (게임 끝내기)** button to go to the prize ceremony. From there, start a new game or go home.
+4. At the end of the night, press the gold **Finish (게임 끝내기)** button to go to the prize ceremony.
 
 ## Win list · 우승 기록
 
@@ -58,4 +63,4 @@ If someone's phone has dropped out, the host's button at the bottom right moves 
 
 **The Grinch (그린치)** is a grumpy peppermint-striped beetle who pops up to gloat when someone loses a point, picks a wrong answer or runs out of time. He also makes surprise visits every minute or so, with his own voice and noises. Tap him to shoo him away.
 
-The theme song starts with a new game and fades out when you open a game (turn it off with **Sound (소리)** in the menu). Its big finish plays for the champion. All the music and sounds are original and made in the browser, so there are no audio files.
+The welcome screen has its own looping song. The theme song plays at the end of the opening and while you pick the first game, and fades out when you open a game (turn it all off with **Sound (소리)** in the menu). Its big finish plays for the champion. All the music and sounds are original and made in the browser, so there are no audio files.

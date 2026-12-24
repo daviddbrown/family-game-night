@@ -1,12 +1,28 @@
 Object.assign(T, {
-  rv_open: ["The big opening", "오프닝 쇼"],
+  rv_begin: ["Let the games begin!", "게임을 시작하겠습니다!"],
+  rv_music: ["Click anywhere for the music", "화면을 누르면 음악이 나와요"],
+  rv_noshow: ["Skip the show", "오프닝 건너뛰기"],
+  rv_skip: ["Skip", "건너뛰기"],
+  rv_keys: ["Space: next step", "스페이스: 다음 장면"],
   rv_shh: ["Something is in the box…", "상자 안에 뭔가 있어요…"],
-  rv_scan: ["Scan me. Ask no questions.", "일단 스캔하세요. 질문은 금지!"],
-  rv_go: ["Open the present", "선물 열기"],
-  rv_keys: ["Space moves the show along if anything gets stuck", "멈추면 스페이스 키로 넘어가요"],
+  rv_inph: ["He's hiding in your phones!", "그린치가 여러분 폰에 숨었어요!"],
+  rv_s1: ["Scan the code", "코드 스캔"],
+  rv_s2: ["Tap your name", "내 이름 누르기"],
+  rv_s3: ["Press I'm ready", "준비 완료 누르기"],
+  rv_w0: ["Waiting for a phone", "폰을 기다려요"],
+  rv_w1: ["Now press I'm ready", "준비 완료를 누르세요"],
+  rv_w2: ["Ready!", "준비 완료!"],
+  rv_w3: ["Joined!", "참가 완료!"],
+  rv_nobody: ["Scan, type your name, and it pops up here", "스캔하고 이름을 적으면 여기에 나와요"],
+  rv_catch: ["Catch him!", "잡으러 가자!"],
   rv_ready: ["I'M READY", "준비 완료!"],
   rv_ready2: ["Turn your sound UP, then press the button", "소리를 크게 켜고 버튼을 누르세요"],
-  rv_set: ["Hold on to your phone. Tell no one.", "폰을 꼭 쥐고 계세요. 비밀이에요."],
+  rv_set: ["Hear him giggle? Hold on tight!", "킥킥 소리 들려요? 폰을 꼭 쥐고 계세요!"],
+  rv_mute: [
+    "No giggle? Turn off silent mode, turn the sound up and tap here",
+    "안 들려요? 무음 모드를 끄고 소리를 키운 다음 여기를 누르세요",
+  ],
+  rv_soon: ["The show is about to start!", "곧 쇼가 시작돼요!"],
   rv_look: ["Look at the TV", "TV를 보세요"],
   rv_mine: ["MINE! All mine!", "내 거야! 다 내 거!"],
   rv_letters: ["I'll take these letters too!", "이 글자도 내가 가져간다!"],
@@ -28,8 +44,18 @@ Object.assign(T, {
   rv_fine: ["Fine… can I play too?", "쳇… 나도 끼워 줄래?"],
   rv_play: ["LET'S PLAY!", "시작하자!"],
 });
+/* these take turns under the button while everyone sits down. The Grinch peeks out on the last one */
+const RV_TIPS = [
+  ["The show is about to start!", "곧 시작해요!"],
+  ["Grab a snack and a good seat", "간식 챙기고 편한 자리에 앉으세요"],
+  ["Keep your phone close. You'll need it!", "폰을 가까이 두세요. 곧 필요해요!"],
+  ["Phones on the home Wi-Fi, sound turned up", "폰은 집 와이파이에, 소리는 크게!"],
+  ["Is someone looking at the presents…?", "누가 선물을 노리고 있는 것 같은데…?"],
+];
 
-/* ---------- the opening show ----------
+/* ---------- the opening ----------
+   New game opens it. title: a welcome screen with its own song, up for as long as people need to sit down.
+   Then the show, part 1. join: the QR code, once he has escaped. Then part 2, and on to the first game.
    The Grinch robs the game on the TV, smashes out through the glass and hides in the family's phones. Each phone
    catches him once and throws its present back to the TV; then every phone shines on him together.
    The TV runs the show and tells the phones the phase (rvInfo). Every step also ends on a timer or the Space key,
@@ -70,7 +96,8 @@ const RV_ROLES = [
 ];
 
 let rv = null,
-  rvReady = false,
+  rvReady = 0,
+  rvOk = false,
   rvKey = "",
   rvTaps = 0;
 
@@ -111,62 +138,230 @@ const rvWord = (p) =>
     .map((w) => `<span>${[...w].map((c) => `<i>${esc(c)}</i>`).join("")}</span>`)
     .join(" ");
 
+/* a snowy night for the welcome screen */
+const RV_NIGHT = (() => {
+  const pine = (x, y, k) =>
+      `<path transform="translate(${x} ${y}) scale(${k})" d="M0-70 20-38H11L30-10H-30L-11-38H-20z" fill="#0c3a2c"/><path transform="translate(${x} ${y}) scale(${k})" d="M0-70 20-38 0-46-20-38zM11-38 30-10 0-20-30-10-11-38 0-30z" fill="#dbeaff" opacity=".85"/>`,
+    stars = Array.from(
+      { length: 60 },
+      (_, k) =>
+        `<circle cx="${(k * 197) % 1600}" cy="${(k * 83) % 430}" r="${1 + (k % 3) * 0.8}" opacity="${0.3 + (k % 5) * 0.14}"/>`,
+    ).join("");
+  return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="rvsky" x2="0" y2="1"><stop stop-color="#0a1238"/><stop offset=".6" stop-color="#2b2f73"/><stop offset="1" stop-color="#6d4b92"/></linearGradient><radialGradient id="rvmoon"><stop stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient></defs>
+  <path fill="url(#rvsky)" d="M0 0h1600v900H0z"/><g fill="#fff">${stars}</g><circle cx="1390" cy="170" r="190" fill="url(#rvmoon)"/><circle cx="1390" cy="170" r="62" fill="#fff3cf"/>
+  <path d="M0 610q220-120 460-30t520-40 620 30v330H0z" fill="#4a5aa8"/>${[60, 150, 230, 1290, 1390, 1530].map((x, k) => pine(x, 610 + (k % 3) * 14, 0.9 + (k % 2) * 0.4)).join("")}
+  <path d="M0 700q300-90 700-30t900-30v260H0z" fill="#9fb4ea"/>${[40, 330, 1220, 1480].map((x, k) => pine(x, 730 + (k % 2) * 16, 1.5 + (k % 2) * 0.5)).join("")}
+  <path d="M0 770q400-60 800-22t800-22v174H0z" fill="#eef4ff"/><path d="M0 830q500-40 900-8t700-20v98H0z" fill="#d5e2fb"/></svg>`;
+})();
+/* who is in the show: everyone with a name or a phone. With nobody named yet, everyone */
+const rvCast = () => {
+  const on = phoneSet(),
+    all = S.players.map((_, i) => i),
+    c = all.filter((i) => on.has(i) || !blankP(S.players[i]));
+  return c.length < 2 ? all : c;
+};
+
+function rvGifts(gone) {
+  paint(
+    $("rvGifts"),
+    rv.cast
+      .map(
+        (i, k) =>
+          `<div data-i="${i}" class="${gone ? "gone empty" : ""}${nm(i).length > 9 ? " long" : ""}" style="--c:${col(i)};--k:${k}"><span class="g">${rvGift(col(i))}</span><b>${blankP(S.players[i]) ? "&nbsp;" : esc(nm(i))}</b></div>`,
+      )
+      .join(""),
+  );
+}
+
 R.reveal = () => {
   rvEnd();
-  nstep = 1;
   document.body.classList.add("rvon");
-  const both = S.lang === "both";
-  $("view").innerHTML = `<div id="rv" class="lobby">
-  <div class="rays"></div><div class="spot"></div>
-  <h1 id="rvT" aria-label="${esc(tp("title"))}">${rvWord(main(T.title))}${both ? `<small>${rvWord(T.title[0])}</small>` : ""}</h1>
+  $("view").innerHTML = `<div id="rv">
+  <div class="rays"></div>${FEST() ? `<div class="night">${RV_NIGHT}</div>` : ""}<div class="spot"></div>
+  <h1 id="rvT" class="${main(T.title).length > 12 ? "long" : ""}" aria-label="${esc(tp("title"))}">${rvWord(main(T.title))}${S.lang === "both" ? `<small>${rvWord(T.title[0])}</small>` : ""}</h1>
   <div id="rvGifts"></div>
+  <div id="rvTip" aria-live="off"></div>
   <div id="rvBeams"></div>
-  <div id="rvBox"><div class="eyes"></div>${rvGift("#d8213a")}<div id="rvTags"></div></div>
-  <aside id="rvJoin"><h2>${t("rv_scan")}</h2><div data-join>${joinHTML()}</div></aside>
-  <div id="rvBug" hidden><div class="say"></div><button data-quiet aria-label="The Grinch"><span class="sack">${RV_SACK}</span><span class="b"></span></button></div>
+  <div id="rvBox"><div class="eyes"></div>${rvGift("#d8213a")}</div>
   <div id="rvCrack" hidden></div>
+  <section id="rvJoin" hidden><h2></h2><ol class="steps"></ol><div class="two"><div class="scan" data-join></div><ul></ul></div></section>
+  <div id="rvBug" hidden><div class="say"></div><button data-quiet aria-label="The Grinch"><span class="sack">${RV_SACK}</span><span class="b"></span></button></div>
   <div id="rvCard" hidden></div>
-  <div id="rvCap" aria-live="polite">${t("rv_shh")}</div>
+  <div id="rvCap" aria-live="polite"></div>
   <div id="rvMeter" hidden><i></i></div>
   <div id="rvFlash"></div>
-  <div class="ctl"><span>${esc(tp("rv_keys"))}</span><button id="rvFull" aria-label="${esc(tp("full"))}">⛶</button><button id="rvX" aria-label="${esc(tp("home"))}">×</button></div>
-  <button class="pri big xl" id="rvGo">🎁 ${t("rv_go")}</button></div>`;
+  <div id="rvMus">🔊 ${t("rv_music")}</div>
+  <div class="ctl"><span>${esc(tp("rv_keys"))}</span><button id="rvSkip"></button><button id="rvSnd" aria-label="${esc(tp("sound"))}"></button><button id="rvFull" aria-label="${esc(tp("full"))}">⛶</button><button id="rvX" aria-label="${esc(tp("home"))}">×</button></div></div>`;
+  $("rvT")
+    .querySelectorAll("i")
+    .forEach((el, k) => el.style.setProperty("--k", k));
   rv = {
-    ph: "lobby",
+    ph: "title",
     p: null,
     k: 0,
-    run: Date.now() % 1e8,
-    cast: [],
+    run: (Date.now() % 1e8) + 1,
+    cast: rvCast(),
     role: {},
     ready: new Set(),
-    tags: new Set(),
     tm: 0,
     nudge: null,
     hit: false,
   };
   $("rvX").onclick = () => go("home");
   $("rvFull").onclick = () => $("bFull").click();
-  $("rvGo").onclick = rvStart;
+  $("rvSkip").onclick = rvSkip;
+  $("rvSnd").onclick = () => {
+    $("bSound").click();
+    rvSndIcon();
+  };
   $("rvBug").querySelector("button").onclick = () => {
     if (rv?.ph === "hunt" && rv.p == null) rvCaught();
   };
-  rv.idle = setInterval(() => {
-    if (rv?.ph !== "lobby") return;
-    rvBump($("rvBox"));
-    if (!AC) return;
-    if (Math.random() < 0.4) SND.giggle();
-    else SND.rumble(0.5);
-  }, 4200);
-  rvUpd();
+  stayAwake();
+  rvSndIcon();
+  rvStill();
+  rvScene("title");
+  rvGifts();
+  rvButton("rv_begin", rvBegin);
+  $("rvGo").focus({ preventScroll: true });
+  let n = 0;
+  const tip = () => {
+    const k = n++ % RV_TIPS.length,
+      el = document.createElement("b");
+    el.innerHTML = B(RV_TIPS[k]);
+    $("rvTip").replaceChildren(el);
+    if (k === RV_TIPS.length - 1) rvPeek();
+  };
+  tip();
+  rv.idle = setInterval(tip, 6000);
+  rvSong();
 };
 
 function rvEnd() {
-  document.body.classList.remove("rvon");
+  document.body.classList.remove("rvon", "rvtitle");
+  clearTimeout(rvStT);
+  if (view !== "reveal") rvOk = false;
   if (!rv) return;
   clearInterval(rv.tm);
   clearInterval(rv.idle);
-  if (rv.ph !== "lobby" && view !== "new") themeStop();
+  if (view !== "new" || TH?.song !== MAINSONG) themeStop();
   rv = null;
+}
+/* the welcome song, or his sneaky tune while he hides and people join. Also called when the sound is switched on */
+function rvSong() {
+  const s = rv?.ph === "title" || (rv?.ph === "join" && rv.plain) ? WELCOMESONG : HIDESONG;
+  if ((rv?.ph === "title" || rv?.ph === "join") && TH?.song !== s) theme(0, s);
+}
+/* browsers keep a page silent until the first click or key. Coming from New game there has been one already */
+const rvSndIcon = () => {
+  if ($("rvSnd")) $("rvSnd").textContent = S.sound ? "🔊" : "🔇";
+  $("rv")?.classList.toggle("hush", !!S.sound && AC?.state !== "running");
+};
+
+for (const n of ["pointerdown", "keydown"])
+  addEventListener(n, () => {
+    if (view !== "reveal" || !rv) return;
+    ac()
+      ?.resume()
+      .then(rvSndIcon, () => {});
+    rvSong();
+  });
+/* the mouse and the small buttons in the corner disappear when nobody moves the mouse */
+let rvStT = 0;
+
+function rvStill() {
+  clearTimeout(rvStT);
+  $("rv")?.classList.remove("still");
+  rvStT = setTimeout(() => $("rv")?.classList.add("still"), 3500);
+}
+
+addEventListener("pointermove", () => {
+  if (rv && view === "reveal") rvStill();
+});
+/* a laptop drops the "stay awake" request whenever another window is on top */
+document.addEventListener("visibilitychange", () => {
+  if (view === "reveal" && !document.hidden) stayAwake();
+});
+
+/* two eyes come up behind one of the presents and sink again */
+function rvPeek() {
+  const g = $("rvGifts").querySelectorAll(".g"),
+    el = document.createElement("div");
+  $("rvPeek")?.remove();
+  el.id = "rvPeek";
+  el.innerHTML = '<div class="eyes"></div>';
+  g[(Math.random() * g.length) | 0].append(el);
+  const up = { transform: "translateY(-95%)" },
+    down = { transform: "none" };
+  rvAnim(el, [down, { ...up, offset: 0.12 }, { ...up, offset: 0.85 }, down], { duration: 4600 }).onfinish =
+    () => el.remove();
+  if (AC?.state === "running") SND.giggle(0.7);
+}
+
+function rvButton(k, f) {
+  $("rvGo")?.remove();
+  const b = document.createElement("button");
+  b.className = "pri big xl";
+  b.id = "rvGo";
+  b.innerHTML = t(k);
+  b.onclick = f;
+  $("rv").append(b);
+}
+/* a clean stage: whatever was going on before, only what "cls" shows is there now */
+function rvScene(cls, ph = cls) {
+  clearInterval(rv.tm);
+  clearInterval(rv.idle);
+  rv.nudge = null;
+  $("rv").className = cls + ($("rv").classList.contains("hush") ? " hush" : "");
+  document.body.classList.toggle("rvtitle", ph === "title");
+  $("rvGo")?.remove();
+  for (const k of ["rvBug", "rvCrack", "rvCard", "rvMeter", "rvJoin"]) $(k).hidden = true;
+  for (const el of [$("rvBug"), ...$("rvT").querySelectorAll("i"), ...$("rvGifts").querySelectorAll(".g")])
+    el.getAnimations().forEach((a) => a instanceof CSSAnimation || a.cancel());
+  $("rvBug").querySelector(".say").innerHTML = "";
+  $("rvBeams").innerHTML = "";
+  $("rvTip").innerHTML = "";
+  $("rvPeek")?.remove();
+  rvCap(null);
+  $("rvSkip").innerHTML = "⏭ " + esc(pick(T[ph === "title" ? "rv_noshow" : "rv_skip"]));
+  $("rvSkip").hidden = rv.plain || ph === "end";
+  $("rvX").hidden = !["title", "join", "end"].includes(ph);
+  rvPhase(ph);
+}
+/* stop the running part of the show. What it was waiting for never comes, because rv is a new object now */
+function rvCut() {
+  clearInterval(rv.tm);
+  clearInterval(rv.idle);
+  rv = { ...rv };
+}
+/* scores go back to 0 here, not on the button before, so looking at the welcome screen costs nothing */
+function rvBegin() {
+  const start = (f) => () => {
+    if (rv?.ph !== "title") return;
+    newNight();
+    f();
+  };
+  return pointsAtRisk() && !rvOk ? ask("c_new", start(rvShow), true) : start(rvShow)();
+}
+
+function rvSkip() {
+  const ph = rv.ph;
+  if (ph === "title") {
+    const f = () => {
+      newNight();
+      rvCut();
+      rv.cast = rvCast();
+      /* everybody already on their phones? Then there is nothing to wait for */
+      if (rv.cast.every((i) => phoneSet().has(i))) return go("new");
+      rv.plain = true;
+      rvLobby();
+    };
+    return pointsAtRisk() && !rvOk ? ask("c_new", f, true) : f();
+  }
+  rvCut();
+  themeStop(0.2);
+  if (rv.part === 1) rvLobby();
+  else rvFinish(true);
 }
 
 function rvPhase(ph, p = null) {
@@ -259,20 +454,79 @@ function rvSuck(el, delay = 0, back = false) {
 
 const rvSlot = (i) => $("rvGifts").querySelector(`[data-i="${i}"]`);
 
-/* ---- lobby: a tag drops onto the present for every phone that joins, and lights up when they press ready ---- */
-function rvUpd() {
-  if (rv?.ph !== "lobby") return;
-  const on = phoneSet();
-  let k = 0;
-  $("rvTags").innerHTML = S.players
-    .map((p, i) => {
-      if (!on.has(i)) return "";
-      const isNew = !rv.tags.has(p.id);
-      rv.tags.add(p.id);
-      const a = k++;
-      return `<span class="${isNew ? "new " : ""}${rv.ready.has(p.id) ? "ok" : ""}" style="--c:${col(i)};--r:${((a * 37) % 17) - 8}deg">${esc(nm(i))}${rv.ready.has(p.id) ? " ✓" : ""}</span>`;
-    })
+/* ---- join: he is out, and the code goes up. The host decides when everybody is in ---- */
+function rvLobby() {
+  rvScene(rv.plain ? "title join" : "off join", "join");
+  rv.part = "join";
+  $("rvJoin").hidden = false;
+  $("rvJoin").querySelector("h2").innerHTML = t(rv.plain ? "j_title" : "rv_inph");
+  $("rvJoin").querySelector(".steps").innerHTML = ["rv_s1", "rv_s2", "rv_s3"]
+    .slice(0, rv.plain ? 2 : 3)
+    .map((k) => `<li>${t(k)}</li>`)
     .join("");
+  $("rvJoin").querySelector(".scan").innerHTML = joinHTML();
+  $("rvJoin").querySelector("ul").onclick = (e) => {
+    const b = e.target.closest("[data-out]");
+    if (!b || N() <= 2) return;
+    dropPlayer(+b.dataset.out);
+    SND.leave();
+    rvUpd();
+  };
+  if (!rv.plain) {
+    if (!$("rvCrack").innerHTML) $("rvCrack").innerHTML = rvCrack();
+    $("rvCrack").hidden = false;
+    rv.idle = setInterval(() => AC?.state === "running" && SND.giggle(), 16000);
+  }
+  rvButton(rv.plain ? "rv_play" : "rv_catch", rv.plain ? () => (rvBlanks(), go("new")) : rvHunt);
+  rv.all = false;
+  rvUpd();
+  rvSong();
+}
+/* called whenever a phone comes, goes or gets ready */
+function rvUpd() {
+  if (rv?.ph === "title") {
+    rv.cast = rvCast();
+    rvGifts();
+  }
+  if (rv?.ph !== "join") return;
+  const on = phoneSet(),
+    who = S.players.map((_, i) => i).filter((i) => on.has(i) || !blankP(S.players[i])),
+    st = (i) => (!on.has(i) ? 0 : rv.plain ? 3 : rv.ready.has(S.players[i].id) ? 2 : 1),
+    ul = $("rvJoin").querySelector("ul");
+  /* row by row, so only the one that changed moves */
+  while (ul.children.length > Math.max(1, who.length)) ul.lastChild.remove();
+  while (ul.children.length < Math.max(1, who.length)) ul.append(document.createElement("li"));
+  if (!who.length) {
+    ul.firstChild.className = "none";
+    paint(ul.firstChild, t("rv_nobody"));
+  }
+  who.forEach((i, k) => {
+    const li = ul.children[k],
+      s = st(i);
+    if (li.className !== "s" + s) li.className = "s" + s;
+    li.style.setProperty("--c", col(i));
+    paint(
+      li,
+      `<span class="g">${rvGift(col(i))}</span><div><b>${esc(nm(i))}</b><span>${B(T["rv_w" + s])}</span></div>${s || N() <= 2 ? "" : `<button data-out="${i}" aria-label="${esc(tp("del"))}">×</button>`}`,
+    );
+  });
+  ul.classList.toggle("many", who.length > 5);
+  const ok = who.filter((i) => st(i) > 1).length,
+    all = ok > 1 && ok === who.length;
+  $("rvGo").classList.toggle("wait", !ok);
+  $("rvGo").classList.toggle("go", all);
+  if (all && !rv.all) {
+    SND.allin();
+    burst(60);
+    burst(60);
+  }
+  rv.all = all;
+}
+/* leftover "Player 4" rows that nobody claimed don't play */
+function rvBlanks() {
+  const on = phoneSet(),
+    gone = S.players.map((p, i) => (blankP(p) && !on.has(i) ? i : -1)).filter((i) => i >= 0);
+  if (N() - gone.length >= 2) for (const i of gone.reverse()) dropPlayer(i);
 }
 
 function rvCaught() {
@@ -286,19 +540,16 @@ function rvAct(i, a, v) {
   if (!rv) return;
   if (a === "rvok") {
     rv.ready.add(S.players[i].id);
-    if (rv.ph === "lobby") {
-      SND.locked();
-      rvBump($("rvBox"), 1.6);
-    }
+    if (rv.ph === "join") SND.locked();
     rvUpd();
   } else if (a === "rvhit" && rv.ph === "hunt" && rv.p === i && rv.k === v) rvCaught();
 }
 
 const rvInfo = () =>
-  rv ? { g: "reveal", ph: rv.ph, p: rv.p, k: rv.k, run: rv.run, role: rv.role } : { g: "home" };
+  rv && !rv.plain ? { g: "reveal", ph: rv.ph, p: rv.p, k: rv.k, run: rv.run, role: rv.role } : { g: "new" };
 
 addEventListener("keydown", (e) => {
-  if (view !== "reveal" || !rv || rv.ph === "lobby" || rv.ph === "end" || e.repeat) return;
+  if (view !== "reveal" || !rv || ["title", "join", "end"].includes(rv.ph) || e.repeat) return;
   if (e.key === " " || e.key === "ArrowRight") {
     e.preventDefault();
     if (rv.ph === "hunt" && !rv.hit) rvCaught();
@@ -306,29 +557,38 @@ addEventListener("keydown", (e) => {
   }
 });
 
-async function rvStart() {
-  if (!rv || rv.ph !== "lobby") return;
-  ac();
-  clearInterval(rv.idle);
-  const on = phoneSet();
-  let cast = S.players.map((_, i) => i).filter((i) => on.has(i) || !blankP(S.players[i]));
-  if (cast.length < 2) cast = S.players.map((_, i) => i);
-  rv.cast = cast;
-  shuffle(RV_ROLES.map((_, k) => k))
-    .slice(0, cast.length)
-    .forEach((r, k) => (rv.role[cast[k]] = r));
+async function rvShow() {
   const root = $("rv");
-  root.classList.remove("lobby");
-  $("rvGo").remove();
-  $("rvJoin").remove();
-  $("rvTags").innerHTML = "";
-  $("rvGifts").innerHTML = cast
-    .map(
-      (i) =>
-        `<div data-i="${i}" style="--c:${col(i)}"><span class="g">${rvGift(col(i))}</span><b>${esc(nm(i))}</b></div>`,
-    )
-    .join("");
+  rv.part = 1;
+  /* the button punches in, the song stops and the lights go out */
+  rv.cast = rvCast();
+  themeStop(0.25);
+  SND.start();
+  rvFlash("#ffc93c", 700);
+  $("rvGo").disabled = true;
+  rvAnim($("rvGo"), [{ scale: 1 }, { scale: 1.25, offset: 0.3 }, { scale: 0 }], { duration: 500 });
   rvPhase("watch");
+  await rvWait(900);
+  rvScene("", "watch");
+  rvGifts();
+  rvStill();
+  await rvWait(700);
+  root.classList.add("boxed");
+  rvAnim($("rvBox"), [{ transform: "translateY(-110vh) rotate(-14deg)" }, { transform: "none" }], {
+    duration: 520,
+    easing: "ease-in",
+  });
+  await rvWait(520);
+  kick(0);
+  SND.boom();
+  rvBump(root, 1.5);
+  await rvWait(900);
+  rvCap(T.rv_shh);
+  for (const n of [1, 1.6]) {
+    SND.rumble(0.6);
+    rvBump($("rvBox"), n);
+    await rvWait(1100);
+  }
 
   /* 1. the present opens, and for a moment it is a perfectly normal game */
   for (const n of [3, 2, 1]) {
@@ -359,7 +619,7 @@ async function rvStart() {
   await rvWait(1900);
   theme(TUNE.length);
   rvSay(null);
-  for (const i of cast) {
+  for (const i of rv.cast) {
     const g = rvSlot(i),
       gx = (rvMid(g)[0] / innerWidth) * 100;
     rvBug(gx, 72, 28, 330);
@@ -404,12 +664,31 @@ async function rvStart() {
   await rvWait(2600);
   rvCap(T.rv_out);
   await rvWait(2300);
+  rvLobby();
+}
+
+async function rvHunt() {
+  const root = $("rv");
+  themeStop(0.4);
+  SND.start();
+  rvBlanks();
+  const cast = (rv.cast = rvCast()),
+    now = phoneSet();
+  rv.role = {};
+  shuffle(RV_ROLES.map((_, k) => k))
+    .slice(0, cast.length)
+    .forEach((r, k) => (rv.role[cast[k]] = r));
+  rvScene("off open", "lost");
+  rv.part = 2;
+  rvGifts(true);
+  $("rvCrack").hidden = false;
+  rvStill();
+  await rvWait(900);
   rvCap(T.rv_quiet);
-  await rvWait(2200);
+  await rvWait(2400);
 
   /* 4. the hunt: phone to phone, with the players who have no phone in between */
-  const now = phoneSet(),
-    ph = shuffle(cast.filter((i) => now.has(i))),
+  const ph = shuffle(cast.filter((i) => now.has(i))),
     tv = cast.filter((i) => !now.has(i)),
     last = ph.length > 1 ? [ph.pop()] : [];
   root.classList.add("hunt");
@@ -451,6 +730,7 @@ async function rvStart() {
   );
   SND.whistle();
   theme();
+  const letters = [...$("rvT").querySelectorAll("i")];
   letters.forEach((el, k) => rvSuck(el, 500 + (k / letters.length) * 3400, true));
   confetti(200);
   rv.idle = setInterval(() => rv && burst(), 800);
@@ -475,21 +755,24 @@ async function rvStart() {
   $("rvCard").hidden = true;
   root.classList.remove("cards");
 
-  /* 8. even he wants to play */
-  rvPhase("end");
-  bug.getAnimations().forEach((a) => a.cancel());
-  root.classList.add("end");
+  rvFinish();
+}
+
+/* 8. even he wants to play */
+async function rvFinish(cut) {
+  rvScene("open bright end", "end");
+  if (cut) {
+    rvBlanks();
+    theme(16);
+    rvFlash("#ffc93c", 700);
+    confetti(200);
+  }
   rvBug(18, 130, 30, 0, "grump");
   rvBug(18, 80, 30, 700, "grump");
+  rvButton("rv_play", () => go("new"));
+  $("rvGo").focus({ preventScroll: true });
   await rvWait(800);
   rvSay(T.rv_fine);
-  const b = document.createElement("button");
-  b.className = "pri big xl";
-  b.id = "rvGo";
-  b.innerHTML = t("rv_play");
-  b.onclick = () => go("new");
-  root.append(b);
-  b.focus({ preventScroll: true });
 }
 
 async function rvHop(i) {
@@ -520,7 +803,7 @@ async function rvHop(i) {
     $("rvBug").hidden = true;
   }
   /* his time is up or he was hit: either way he drops the present */
-  slot.classList.remove("here", "gone");
+  slot.classList.remove("here", "gone", "empty");
   const g = slot.querySelector(".g");
   g.getAnimations().forEach((a) => a.cancel());
   const [x] = rvMid(g);
@@ -601,10 +884,11 @@ function rvPhone(st, tv) {
     if (AC) rvPhoneSound(tv, me);
   }
   const wrap = (cls, h) => `<div class="rvp ${cls}" style="--c:${c}">${h}</div>`;
-  if (tv.ph === "lobby")
-    return rvReady
-      ? `<div class="wait" style="font-size:26px">🤫<br>${t("rv_set")}</div>`
-      : `<p class="q">${t("rv_ready2")}</p><button class="pri big xl" data-rv="ok" style="width:100%;min-height:200px;font-size:48px">${t("rv_ready")}</button>`;
+  if (tv.ph === "title") return `<div class="wait" style="font-size:26px">🎁<br>${t("rv_soon")}</div>`;
+  if (tv.ph === "join")
+    return rvReady === tv.run
+      ? `<div class="wait" style="font-size:26px;padding-bottom:10px">🤫<br>${t("rv_set")}</div><button data-rv="hear" data-quiet>🔊 ${t("rv_mute")}</button>`
+      : `<p class="q">${t("rv_ready2")}</p><button class="pri big xl" data-rv="ok" data-quiet style="width:100%;min-height:200px;font-size:48px">${t("rv_ready")}</button>`;
   if (tv.ph === "hunt")
     return me
       ? wrap(
@@ -644,14 +928,17 @@ function rvPhoneSound(tv, me) {
 }
 
 function rvTap(b) {
-  if (b.dataset.rv === "ok") {
-    rvReady = true;
+  const st = hostState(),
+    p = b.closest(".rvp");
+  if (b.dataset.rv !== "bug") {
+    /* the giggle is the sound check */
+    SND.giggle(0.25);
+    if (b.dataset.rv === "hear") return;
+    rvReady = st?.tv?.run;
     phoneAct("rvok", { v: 0 });
     renderPhone();
     return;
   }
-  const st = hostState(),
-    p = b.closest(".rvp");
   if (st?.tv?.ph !== "hunt" || rvTaps >= 3) return;
   rvTaps++;
   SND.ow();

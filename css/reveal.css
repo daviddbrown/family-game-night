@@ -1,6 +1,14 @@
-/* the opening show, on the TV */
+/* the opening, on the TV */
 body.rvon {
   overflow: hidden;
+}
+/* a question asked during the opening goes on top of it */
+body.rvon #mod {
+  z-index: 61;
+}
+body.rvtitle #lights,
+body.rvtitle #snow {
+  z-index: 47 !important;
 }
 body.rvon #fx {
   z-index: 60;
@@ -15,6 +23,8 @@ body.rvon .v,
   z-index: 46;
   overflow: hidden;
   background: #070305;
+  /* the stage goes on past the edges, so shaking it never shows the page behind */
+  box-shadow: 0 0 0 100vmax #070305;
   text-align: center;
   font-family: var(--d);
 }
@@ -27,9 +37,6 @@ body.rvon .v,
 #rv .spot {
   inset: 0;
   background: radial-gradient(48vh 60vh at 50% 58%, rgba(255, 214, 140, 0.34), transparent 72%);
-}
-#rv.lobby .spot {
-  transform: translateX(-16%);
 }
 #rv .rays {
   left: 50%;
@@ -103,6 +110,11 @@ body.rvon .v,
 #rvGifts > div {
   flex: 0 1 19vh;
 }
+#rvGifts .long b {
+  font-size: clamp(12px, 2.3vh, 28px);
+  line-height: 1.1;
+  white-space: normal;
+}
 #rvGifts .g,
 #rvGifts svg {
   display: block;
@@ -116,6 +128,9 @@ body.rvon .v,
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+#rvGifts .empty .g {
+  visibility: hidden;
 }
 #rv.hunt .gone {
   outline: 3px dashed rgba(255, 255, 255, 0.25);
@@ -131,9 +146,6 @@ body.rvon .v,
   bottom: 20%;
   width: min(48vh, 40vw);
   margin-left: calc(min(48vh, 40vw) / -2);
-}
-#rv.lobby #rvBox {
-  left: 34%;
 }
 #rvBox > svg {
   display: block;
@@ -153,6 +165,7 @@ body.rvon .v,
   height: 16%;
 }
 .rvp .eyes,
+#rvPeek .eyes,
 #rvBox .eyes {
   background:
     radial-gradient(circle at 25% 50%, #23143a 0 12%, #ffe76b 13% 24%, transparent 25%),
@@ -161,51 +174,6 @@ body.rvon .v,
 #rv.open #rvBox {
   animation: rvburst 0.6s ease-out both;
   visibility: hidden;
-}
-#rvTags {
-  position: absolute;
-  left: -12%;
-  right: -12%;
-  top: 56%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1vh;
-}
-#rvTags span {
-  background: #fff1dc;
-  color: #2a1016;
-  border-left: 1.4vh solid var(--c);
-  border-radius: 1vh;
-  padding: 0.3vh 1.6vh;
-  font-size: 3.4vh;
-  transform: rotate(var(--r));
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-}
-#rvTags .ok {
-  background: var(--gold);
-  box-shadow: 0 0 3vh var(--gold);
-}
-#rvTags .new {
-  animation: drop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both;
-}
-#rvJoin {
-  right: 5%;
-  top: 50%;
-  width: min(30vw, 400px);
-  transform: translateY(-50%);
-  font-family: "Noto Sans KR", sans-serif;
-}
-#rvJoin h2 {
-  font-size: clamp(22px, 2.4vw, 42px);
-  margin: 0 0 2vh;
-  color: var(--gold);
-}
-#rvJoin h3,
-#rvJoin ol,
-#rvJoin .url,
-#rvJoin p {
-  display: none;
 }
 #rvCap {
   left: 3%;
@@ -228,9 +196,6 @@ body.rvon .v,
   font-size: 34vh;
   top: 2%;
   color: var(--gold);
-}
-#rv.lobby #rvCap {
-  right: 34%;
 }
 #rvBug {
   transform: translate(-50%, -50%);
@@ -375,13 +340,132 @@ body.rvon .v,
   transform: translateX(-50%);
   z-index: 5;
 }
-#rv.lobby > #rvGo {
-  left: 34%;
-}
 #rv.end > #rvGo {
   bottom: 14%;
   font-size: min(5vw, 9vh);
 }
+/* ---- the welcome screen. One beat of its song is .5172s, so everything here moves in half or whole bars ---- */
+#rv .night {
+  inset: 0;
+  display: none;
+}
+#rv .night svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#rv.title .night {
+  display: block;
+}
+#rv.title .night ~ .spot,
+#rvPeek,
+#rvTip,
+#rvBox,
+#rvMus {
+  display: none;
+}
+#rv.title .rays {
+  opacity: 1;
+}
+#rv.title #rvT {
+  visibility: visible;
+  top: 7%;
+  font-size: min(11vw, 19vh);
+  text-shadow:
+    0 0.05em 0 #a3162a,
+    0 0.1em 0 #5e0a16,
+    0 0.16em 0.3em rgba(0, 0, 0, 0.6);
+}
+#rv.title #rvT.long {
+  top: 13%;
+  font-size: min(9vw, 19vh);
+}
+#rv.title #rvT small {
+  margin-top: 0.12em;
+}
+#rv.title #rvT i {
+  animation:
+    rvdrop 0.7s calc(var(--k) * 0.04s) cubic-bezier(0.2, 1.5, 0.4, 1) backwards,
+    rvwave 4.138s calc(1.6s + var(--k) * 0.09s) ease-in-out infinite;
+}
+#rv.title #rvGifts {
+  visibility: visible;
+  bottom: 3%;
+}
+#rv.title #rvGifts > div {
+  animation: rvdrop 0.7s calc(0.9s + var(--k) * 0.12s) cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+}
+#rv.title #rvGifts .g {
+  transform-origin: 50% 100%;
+  animation: rvbop 1.0345s calc(var(--k) * -0.5172s) ease-in-out infinite;
+}
+:root[data-fest="holiday"] #rv.title #rvGifts b {
+  color: #1c1440;
+}
+#rv.title #rvGo {
+  bottom: auto;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  font-size: min(4vw, 6.4vh) !important;
+  padding: 0.32em 1.2em !important;
+  white-space: nowrap;
+  animation:
+    pop 0.6s 1.5s cubic-bezier(0.2, 1.6, 0.4, 1) backwards,
+    rvglow 2.069s 2.1s ease-in-out infinite;
+}
+#rv.title #rvTip {
+  display: block;
+  left: 5%;
+  right: 5%;
+  top: 63.5%;
+  font:
+    700 min(2.3vw, 3.5vh) / 1.2 "Noto Sans KR",
+    sans-serif;
+  color: #fff;
+  text-shadow: 0 2px 8px #1a1748;
+}
+#rv > #rvGo {
+  line-height: 1.2;
+}
+#rv > #rvGo small {
+  font-size: 0.5em;
+  margin: 0;
+  line-height: 1.2;
+}
+#rvTip b {
+  display: block;
+  animation: rvtip 6s ease both;
+}
+/* somebody behind the presents */
+#rv.title .g #rvPeek {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  left: 19%;
+  bottom: 0;
+  width: 62%;
+  height: 62%;
+  border-radius: 50% 50% 0 0;
+  background: #1b1030;
+}
+#rvPeek .eyes {
+  position: absolute;
+  inset: 8% 0 34%;
+}
+#rv.hush #rvMus {
+  display: block;
+  left: 14px;
+  bottom: 14px;
+  z-index: 8;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 99px;
+  padding: 8px 22px;
+  font:
+    700 18px "Noto Sans KR",
+    sans-serif;
+  pointer-events: none;
+}
+/* ---- the small buttons in the corner: gone when the mouse is still ---- */
 #rv > .ctl {
   right: 12px;
   bottom: 12px;
@@ -389,16 +473,339 @@ body.rvon .v,
   align-items: center;
   gap: 8px;
   z-index: 7;
+  transition: opacity 0.4s;
   font:
     14px "Noto Sans KR",
     sans-serif;
-  color: var(--mute);
+  color: #fff;
 }
-#rv:not(.lobby) > .ctl {
-  opacity: 0.15;
+#rv > .ctl button {
+  flex: none;
+  width: auto;
+  min-width: 46px;
+  padding: 0 14px;
+  white-space: nowrap;
+  background: rgba(20, 8, 12, 0.75);
 }
-#rv:not(.lobby) > .ctl span {
+/* on the welcome screen they sit at the top, away from the names */
+#rv.title:not(.join) > .ctl {
+  top: 42px;
+  bottom: auto;
+}
+#rv.title > .ctl span,
+#rv.join > .ctl span,
+#rv.end > .ctl span {
   display: none;
+}
+#rv.still {
+  cursor: none;
+}
+#rv.still > .ctl:not(:has(:focus-visible)) {
+  opacity: 0;
+}
+/* ---- joining ---- */
+#rv.off #rvT,
+#rv.off #rvBox,
+#rv.join #rvGifts,
+#rv.join #rvT {
+  visibility: hidden !important;
+}
+#rv.boxed #rvBox {
+  display: block;
+}
+#rv.join #rvCrack {
+  opacity: 0.35;
+}
+#rvJoin {
+  inset: 3vh 4vw 16.5vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+}
+#rv.title #rvJoin {
+  top: 7vh;
+}
+#rvJoin h2 {
+  margin: 0;
+  font-size: min(5vw, 7.6vh);
+  line-height: 1.05;
+  font-weight: 400;
+  color: var(--gold);
+  text-shadow: 0 3px 12px #000;
+  animation: pop 0.5s both;
+}
+#rvJoin h2 small {
+  font-size: 0.5em;
+  color: #fff;
+  opacity: 1;
+}
+#rvJoin .steps {
+  list-style: none;
+  counter-reset: s;
+  display: flex;
+  justify-content: center;
+  gap: 3vw;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  font-size: min(2.2vw, 3.6vh);
+  line-height: 1.15;
+}
+#rvJoin .steps li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 0.5em;
+  text-align: left;
+  text-shadow: 0 2px 6px #000;
+}
+#rvJoin .steps li::before {
+  content: counter(s);
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: var(--red);
+}
+#rvJoin .steps li:has(small)::before {
+  grid-row: span 2;
+}
+#rvJoin .steps small {
+  font-size: 0.68em;
+  margin: 0;
+  opacity: 1;
+}
+#rvJoin .two {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4vw;
+  align-items: center;
+}
+#rvJoin .scan {
+  width: min(44vh, 36vw);
+  font-family: "Noto Sans KR", sans-serif;
+}
+#rvJoin .scan h3,
+#rvJoin .scan ol,
+#rvJoin .scan .url,
+#rvJoin .scan p,
+#rvJoin .scan .pill.on,
+#rvJoin .scan .pill.ok {
+  display: none;
+}
+#rvJoin .qr {
+  width: 100%;
+  padding: 1.4vh;
+}
+#rvJoin .qr + div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  margin-top: 1vh;
+  border-radius: 1.6vh;
+  background: rgba(12, 6, 14, 0.8);
+}
+#rvJoin .scan .d {
+  font-size: min(6vh, 4.6vw) !important;
+  line-height: 1.2;
+}
+#rvJoin .scan .note {
+  white-space: nowrap;
+  color: #fff;
+}
+#rvJoin ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.4vh;
+}
+#rvJoin ul.many {
+  grid-template-columns: 1fr 1fr;
+}
+#rvJoin ul li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.6vw;
+  height: 8.4vh;
+  padding: 0 1.6vw;
+  text-align: left;
+  border-radius: 2.4vh;
+  border: 0.4vh dashed rgba(255, 255, 255, 0.35);
+  background: rgba(12, 6, 14, 0.85);
+}
+#rvJoin ul.many li {
+  height: 11vh;
+}
+#rvJoin ul .g {
+  flex: none;
+  width: 6.4vh;
+  filter: grayscale(1) brightness(0.45);
+}
+#rvJoin ul .g svg {
+  display: block;
+  overflow: visible;
+}
+#rvJoin ul li > div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1vw;
+}
+#rvJoin ul b {
+  font-size: min(3.6vw, 5vh);
+  line-height: 1.1;
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#rvJoin ul li > div > span {
+  flex: none;
+  font:
+    700 min(1.7vw, 2.7vh) / 1.15 "Noto Sans KR",
+    sans-serif;
+  text-align: right;
+  opacity: 0.8;
+}
+#rvJoin ul small {
+  font-size: 0.8em;
+  margin: 0;
+}
+#rvJoin ul.many li > div {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+#rvJoin ul.many li > div b {
+  max-width: 100%;
+  font-size: min(2.8vw, 4.4vh);
+}
+#rvJoin ul.many li > div > span {
+  text-align: left;
+}
+#rvJoin ul.many li small {
+  display: inline;
+  margin-left: 0.5em;
+}
+#rvJoin ul .s1,
+#rvJoin ul .s2,
+#rvJoin ul .s3 {
+  border-style: solid;
+  border-color: var(--c);
+  animation: rvin 0.5s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+#rvJoin ul .s2,
+#rvJoin ul .s3 {
+  background: color-mix(in srgb, var(--c) 38%, #0c060e);
+}
+#rvJoin ul .s2 .g,
+#rvJoin ul .s3 .g {
+  filter: none;
+}
+#rvJoin ul .s2 > div > span,
+#rvJoin ul .s3 > div > span {
+  opacity: 1;
+}
+#rvJoin ul .s2 > div > span::before,
+#rvJoin ul .s3 > div > span::before {
+  content: "✓ ";
+}
+#rvJoin ul .none {
+  height: 30vh;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  font-size: min(2.6vw, 4.4vh);
+  line-height: 1.3;
+}
+#rvJoin ul li button {
+  position: absolute;
+  right: -1vh;
+  top: -1vh;
+  min-height: 0;
+  width: 4.4vh;
+  height: 4.4vh;
+  padding: 0;
+  border-radius: 50%;
+  background: #3a1a22;
+  font-size: 2.6vh;
+  line-height: 1;
+  opacity: 0;
+}
+#rvJoin ul li:hover button,
+#rvJoin ul li button:focus-visible {
+  opacity: 1;
+}
+#rv.join > #rvGo {
+  bottom: 3vh;
+  top: auto;
+  transform: translateX(-50%);
+  font-size: min(3.4vw, 5vh) !important;
+  padding: 0.25em 1.6em !important;
+  animation: none;
+}
+#rv.join > #rvGo.wait {
+  filter: grayscale(0.7) brightness(0.7);
+}
+#rv.join > #rvGo.go {
+  animation: rvglow 1.0345s ease-in-out infinite;
+}
+@keyframes rvdrop {
+  from {
+    transform: translateY(-110vh) rotate(-20deg);
+  }
+}
+@keyframes rvwave {
+  0%,
+  16%,
+  100% {
+    transform: none;
+  }
+  8% {
+    transform: translateY(-0.12em) rotate(-4deg);
+  }
+}
+@keyframes rvbop {
+  0%,
+  100% {
+    transform: scale(1.05, 0.94);
+  }
+  50% {
+    transform: translateY(-9%) scale(0.97, 1.04) rotate(2deg);
+  }
+}
+@keyframes rvglow {
+  50% {
+    box-shadow:
+      0 6px 0 #5e0a16,
+      0 0 0 1.2vh rgba(255, 201, 60, 0.35),
+      0 0 9vh rgba(255, 201, 60, 0.85);
+    scale: 1.05;
+  }
+}
+@keyframes rvtip {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  92% {
+    opacity: 1;
+  }
+}
+@keyframes rvin {
+  from {
+    transform: scale(1.12);
+    filter: brightness(2.4);
+  }
 }
 /* the opening show, on a phone */
 .rvp {

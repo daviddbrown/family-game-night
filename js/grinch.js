@@ -126,7 +126,6 @@ const hvBusy = () =>
   ["setup", "play", "reveal"].includes(view) ||
   !$("mod").hidden ||
   !$("ban").hidden ||
-  $("splash") ||
   ($("gift") && !$("gift").hidden) ||
   ($("hum") && !$("hum").hidden) ||
   document.activeElement?.matches("input,textarea,select") ||

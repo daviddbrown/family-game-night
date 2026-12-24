@@ -283,6 +283,9 @@ const TH_BARS = [
   [thEnd, 1],
 ];
 
+/* a song: its bars, how long a bar is, the wait before bar 0, and whether it goes round and round */
+const MAINSONG = { bars: TH_BARS, bar: TH_BAR, lead: TH_LEAD, v: 1 };
+
 let TH = null;
 
 function themeStop(fade = 0.6) {
@@ -309,16 +312,19 @@ function themeStop(fade = 0.6) {
   );
 }
 
-function theme(from = 0) {
+function theme(from = 0, song = MAINSONG) {
   themeStop(0.15);
   const m = mix();
   if (!m) return;
   const bus = m.a.createGain(),
-    wet = m.a.createGain();
+    wet = m.a.createGain(),
+    len = song.bars.length,
+    opener = song.lead && !from;
+  bus.gain.value = wet.gain.value = song.v;
   bus.connect(m.master);
   wet.connect(m.rev);
-  const x = (TH = { bus, wet, tm: 0 }),
-    t0 = m.a.currentTime + (from ? 0.1 : TH_LEAD);
+  const x = (TH = { bus, wet, tm: 0, song }),
+    t0 = m.a.currentTime + (opener ? song.lead : 0.1);
   let n = from;
   const via = (f) => {
     const o = OUT;
@@ -329,19 +335,20 @@ function theme(from = 0) {
       OUT = o;
     }
   };
-  if (!from) via(intro);
+  if (opener) via(intro);
   /* write the music a little ahead of time instead of all at once */
   const fill = () => {
     const now = m.a.currentTime;
-    while (n < TH_BARS.length && t0 + (n - from) * TH_BAR < now + 3) {
-      const [f, ...a] = TH_BARS[n];
-      const at = Math.max(0, t0 + (n - from) * TH_BAR - now);
-      via(() => f(a[0], at, ...a.slice(1)));
+    while ((song.loop || n < len) && t0 + (n - from) * song.bar < now + 3) {
+      const [f, ...a] = song.bars[n % len];
+      const at = t0 + (n - from) * song.bar - now;
+      /* a loop that fell behind (the laptop slept) skips ahead instead of playing every missed bar at once */
+      if (!song.loop || at > -0.1) via(() => f(a[0], Math.max(0, at), ...a.slice(1)));
       n++;
     }
-    if (n >= TH_BARS.length && now > t0 + (n - from) * TH_BAR + 3 && TH === x) {
+    if (!song.loop && n >= len && now > t0 + (n - from) * song.bar + 3 && TH === x) {
       themeStop(0.1);
-      if (view === "new") theme();
+      if (view === "new" || view === "reveal") theme();
     }
   };
   x.tm = setInterval(fill, 500);

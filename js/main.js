@@ -118,6 +118,7 @@ $("bSound").onclick = () => {
     ac();
     SND.ding();
     if (view === "new") songOn();
+    if (view === "reveal") rvSong();
   }
 };
 

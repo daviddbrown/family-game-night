@@ -112,8 +112,7 @@ R.podium = () => {
   $("pwins") && ($("pwins").onclick = () => showWins());
   $("pnew") &&
     ($("pnew").onclick = () => {
-      nstep = 1;
-      go("new");
+      go("reveal");
     });
   $("psh") &&
     ($("psh").onclick = () => {
