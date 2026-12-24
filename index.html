@@ -560,6 +560,9 @@ body:has(#pxc) #lights i{animation:none!important}
 .pxopts .opt b,.pxans b{background:var(--ink);color:var(--bg);font-family:var(--d)}
 .pxans b{flex:none;width:1.6em;height:1.6em;border-radius:12px;display:grid;place-items:center;font-weight:400}
 .pxans{border:4px solid var(--ok);font-size:clamp(26px,2.4vw,44px)}
+.pxwin{display:flex;align-items:center;gap:14px;padding:12px 18px;border:3px solid var(--gold);border-radius:16px;background:var(--card2);font-weight:900;font-size:clamp(22px,2vw,38px);line-height:1.2;word-break:keep-all}
+.pxwin>span:not(.av){flex:1;min-width:0;overflow-wrap:anywhere}.pxwin>b{color:var(--gold);font-family:var(--d);font-weight:400;font-size:1.3em}.pxwin.none{border-color:#8aa396;font-weight:700}
+.pxalso{margin:0;font-weight:700;font-size:clamp(18px,1.4vw,26px)}.pxalso b{color:var(--gold)}
 .pxctl{display:flex;flex-wrap:wrap;gap:12px}.pxctl button{flex:1 1 auto;font-size:clamp(18px,1.4vw,26px);min-height:56px}
 .pxside .award{justify-content:flex-start}.pxside .award>span{flex-basis:100%;font-size:clamp(18px,1.3vw,22px)}
 @keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
@@ -2970,6 +2973,7 @@ ls_end:["Everyone's at the bottom!","모두 도착했어요!"],ls_endsub:["Play 
 g_land:["{n} landed on","{n}님이 도착한 곳"],g_stop:["🎁 SURPRISE STOP","🎁 깜짝 칸"],g_grand:["🏆 GRAND PRIZE","🏆 최종 상품"],g_bonus:["👑 BOTTOM BONUS","👑 도착 보너스"],g_cont:["Keep going","계속 가기"],g_next:["Next player","다음 사람"],g_done:["See the results","결과 보기"],
 px_full:["This device is out of space for photos","사진 저장 공간이 부족해요"],g_pixel:["Picture reveal","그림 맞히기"],d_pixel:["A hidden picture appears bit by bit. Guess it first!","숨은 그림이 조금씩 나타나요. 먼저 맞혀요!"],
 px_start:["Start the reveal","공개 시작"],px_show:["Show answer","정답 보기"],px_next:["Next picture","다음 그림"],px_worth:["Worth {n} pts","{n}점짜리"],px_pic:["Picture","그림"],
+px_first:["{n} got it first!","{n}님이 가장 먼저 맞혔어요!"],px_also:["Also right:","또 맞힌 사람:"],px_none:["Nobody got it this time","이번엔 아무도 못 맞혔어요"],
 px_pause:["Pause","일시정지"],px_resume:["Keep going","계속하기"],px_hid:["Hidden picture","숨은 그림"],px_is:["The answer is {n}","정답은 {n}"],
 px_ready:["Get ready… Press Start!","준비… 시작을 누르세요!"],px_phone:["answered","명 답함"],
 px_ans:["Pick your answer!","정답을 고르세요!"],px_locked:["Answer locked in","답을 냈어요"],px_right:["Correct!","정답!"],px_wrong:["Not this time","아쉬워요"],
@@ -2999,7 +3003,7 @@ const HOW={
 ladder:[["Pick a saved ladder, or make a new one.","저장된 사다리를 고르거나 새로 만드세요."],["On their phone, each player picks a starting lane, then may add one extra rung (or skip).","각자 폰에서 출발할 줄을 고르고, 가로줄 하나를 추가하거나 건너뛰어요."],["Press Go on your phone! Every surprise stop pops open on the way down, and the bottom holds the grand prize.","폰에서 출발! 내려가는 길에 깜짝 칸이 열리고, 맨 아래에 최종 상품이 있어요."]],
 wheel:[["Choose what goes on the wheel: players, prizes or your own list.","돌림판에 넣을 것을 골라요: 참가자, 상품, 직접 입력."],["The player whose turn it is presses SPIN on their phone.","차례가 된 사람이 폰에서 '돌려라!'를 눌러요."],["Wherever the arrow stops wins!","화살표가 멈춘 곳이 당첨!"]],
 trivia:[["Read the question out loud.","문제를 소리 내어 읽어 주세요."],["Everyone answers on their phone, then the host presses Reveal answer. With a timer, it reveals by itself.","모두 폰으로 답하면 진행자가 '정답 공개'를 눌러요. 타이머를 쓰면 자동으로 공개돼요."],["Right answers get 1 point automatically.","맞힌 사람은 자동으로 1점을 받아요."]],
-pixel:[["A picture is hidden under small tiles. They clear away bit by bit. Press Pause if you need more time.","작은 조각 밑에 그림이 숨어 있어요. 조각이 조금씩 사라져요. 시간이 더 필요하면 일시정지를 누르세요."],["Tap your guess on your phone. You only get one!","폰에서 정답을 고르세요. 기회는 한 번뿐!"],["The sooner you get it, the more points! Points are added automatically.","빨리 맞힐수록 점수가 커요! 점수는 자동으로 더해져요."]],
+pixel:[["A picture is hidden under small tiles. They clear away bit by bit. Press Pause if you need more time.","작은 조각 밑에 그림이 숨어 있어요. 조각이 조금씩 사라져요. 시간이 더 필요하면 일시정지를 누르세요."],["Tap your guess on your phone. You only get one! When everyone has answered, the round ends and shows who won.","폰에서 정답을 고르세요. 기회는 한 번뿐! 모두 답하면 라운드가 끝나고 누가 이겼는지 나와요."],["The sooner you get it, the more points! Points are added automatically.","빨리 맞힐수록 점수가 커요! 점수는 자동으로 더해져요."]],
 charades:[["One person acts. Only they tap the card to see the word.","한 사람이 설명해요. 그 사람만 카드를 눌러 단어를 봐요."],["Press Start and act it out. No talking!","'시작'을 누르고 몸으로 표현해요. 말하면 안 돼요!"],["Whoever guesses first: tap their name for 1 point.","먼저 맞힌 사람 이름을 누르면 1점!"]],
 live:[["Pick a game at the top, then press Start round.","위에서 게임을 고르고 '라운드 시작'을 누르세요."],["Everyone answers secretly on their phone. Scan the code to join.","모두 폰으로 몰래 답해요. 코드를 스캔해서 참가하세요."],["When everyone has a ✓, press Reveal!","모두 ✓ 표시가 되면 '공개!'를 누르세요."]],
 podium:[["Press Reveal the winners.","'우승자 발표'를 누르세요."],["Places appear from last to first.","꼴찌부터 1등까지 차례로 공개돼요."],["If first place is a tie, play the quick tie breaker or share the crown.","1등이 동점이면 짧은 결승전을 하거나 공동 우승을 하세요."],["Then start a new game, or go Home.","그다음 새 게임을 시작하거나 처음으로 가요."]]};
@@ -3628,7 +3632,7 @@ function pxLoadFile(f){return new Promise((ok,no)=>{const r=new FileReader();r.o
 function pxDeck(){const d=PIX.filter(x=>x.img).map(x=>({img:x.img,t:splitBi(x.n||"?")}));if(S.pxBuilt!==false||!d.length)for(const [e,en,ko] of PXD)d.push({e,t:[en,ko]});return d}
 /* the reveal lasts PXN steps of PXMS; the step number sets how many points a guess is worth */
 const PXN=10,PXMS=2300,PXCOLS=40;
-let pxPh="ready",pxLv=0,pxT=0,pxR=Math.floor(Date.now()/1000)%1e8,pxOpt=[],pxAw=new Map(),pxStamp={},pxWorth=3,pxSrc=null,pxG=null,pxT0=0,pxHeld=0,pxPaused=false,pxEnd=0,pxRaf=0,pxFor=-1;
+let pxPh="ready",pxLv=0,pxT=0,pxR=Math.floor(Date.now()/1000)%1e8,pxOpt=[],pxAw=new Map(),pxStamp={},pxWorth=3,pxSrc=null,pxG=null,pxT0=0,pxHeld=0,pxPaused=false,pxEnd=0,pxRaf=0,pxFor=-1,pxSeq=[],pxRes=null,pxSeen=new Set(),pxAllT=0;
 const pxPts=lv=>lv<=3?3:lv<=6?2:1;
 function pxCur(){const D=pxDeck();if(!Array.isArray(S.pxord)||S.pxord.length!==D.length){S.pxord=shuffle(D.map((_,i)=>i));S.pxi=0;if(pxPh!=="ready"){clearInterval(pxT);pxPh="ready";pxLv=0;pxR++;pxAw=new Map();pxOpt=[]}}S.pxi=ci(S.pxi||0,0,D.length-1);return{D,k:S.pxord[S.pxi]}}
 function pxOptsFor(D,k){if(pxFor===pxR+"_"+k&&pxOpt.length)return pxOpt;const same=D.map((_,i)=>i).filter(i=>i!==k&&(!!D[i].img)===(!!D[k].img));const other=D.map((_,i)=>i).filter(i=>i!==k&&!same.includes(i));
@@ -3666,11 +3670,14 @@ const pxSay=x=>{$("srl").textContent=x};
 const pxWorthT=()=>P(T.px_worth.map(x=>x.replace("{n}",pxWorth)));
 const pxName=(k,o)=>P(T[k].map((x,j)=>x.replace("{n}",pxT_(pxDeck(),o)[j]||pxT_(pxDeck(),o)[0])));
 const pxRO=new ResizeObserver(()=>{if(view==="pixel")pxLayout()});
+/* who won the round */
+const pxResH=()=>{if(!pxRes)return"";if(!pxRes.length)return`<div class="pxwin none">${t("px_none")}</div>`;const [[i,pt],...more]=pxRes;
+  return`<div class="pxwin" style="--c:${col(i)}">${av(i)}<span>🏆 ${B(T.px_first.map(x=>x.replace("{n}",nm(i))))}</span><b>+${pt}</b></div>${more.length?`<p class="pxalso">${esc(tp("px_also"))} ${more.map(([j,q])=>`<span>${esc(nm(j))} <b>+${q}</b></span>`).join(" · ")}</p>`:""}`};
 R.pixel=()=>{const {D,k}=pxCur(),it=D[k],opts=pxOptsFor(D,k),shown=pxPh==="shown",run=pxPh==="run";
   pxWorth=shown?pxWorth:pxPts(pxPh==="ready"?0:pxLv);
   $("view").innerHTML=`<div class="v board pxw"><div class="pxtop"><span>${esc(P(T.px_pic))} <b>${S.pxi+1}</b> / ${D.length}<span id="pxin"></span></span>${shown?"":`<span class="pxworth" id="pxw">${esc(pxWorthT())}</span>`}</div>
   <div class="pxgrid"><div class="pxmain" id="pxmain"><canvas id="pxc" role="img" aria-label="${esc(shown?P(pxT_(D,k)):P(T.px_hid))}"></canvas>${pxPh==="ready"?`<div class="pxmid"><button class="pri big xl" id="pxgo">▶ ${t("px_start")}</button></div>`:""}</div>
-  <div class="pxside">${shown?`<div class="pxans" id="pxans" tabindex="-1"><b>${"ABCDEF"[opts.indexOf(k)]}</b><span>${B(pxT_(D,k))}</span></div>
+  <div class="pxside">${shown?`<div class="pxans" id="pxans" tabindex="-1"><b>${"ABCDEF"[opts.indexOf(k)]}</b><span>${B(pxT_(D,k))}</span></div>${pxResH()}
   <div class="award" id="pxaw" role="group" aria-labelledby="pxwho"><span id="pxwho" style="font-weight:700">${esc(tp("fix_pts"))}</span>${S.players.map((_,i)=>`<button class="aw" style="--c:${col(i)}" data-p="${i}" aria-pressed="${pxAw.has(i)}">${av(i)}${esc(nm(i))}</button>`).join("")}</div>
   <div class="pxctl"><button class="pri" id="pxnext"><span>${t("px_next")}</span> ▶</button></div>`
   :`<div class="pxopts" id="pxopts" inert>${opts.map((o,j)=>`<button class="opt" data-px="${o}"><b>${"ABCDEF"[j]}</b><span>${B(pxT_(D,o))}</span></button>`).join("")}</div>${run?`<div class="pxctl"><button id="pxpause">${t(pxPaused?"px_resume":"px_pause")}</button><button class="gold" id="pxshow">${t("px_show")}</button></div>`:""}`}</div></div></div>`;
@@ -3678,14 +3685,20 @@ R.pixel=()=>{const {D,k}=pxCur(),it=D[k],opts=pxOptsFor(D,k),shown=pxPh==="shown
   $("pxgo")&&($("pxgo").onclick=pxStart);$("pxshow")&&($("pxshow").onclick=pxShow);$("pxpause")&&($("pxpause").onclick=()=>pxPause(!pxPaused));$("pxnext")&&($("pxnext").onclick=pxNext);
   $("pxaw")&&($("pxaw").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const i=+b.dataset.p;if(pxAw.has(i)){const w=pxAw.get(i);pxAw.delete(i);SND.tock();addPts(i,-w,true)}else{pxAw.set(i,pxWorth);addPts(i,pxWorth);confetti(40)}b.setAttribute("aria-pressed",pxAw.has(i))});
   inUpd();pushPresence()};
-function pxStart(){ac();pxPh="run";pxPaused=false;pxHeld=0;pxLv=0;pxT0=performance.now();pxStamp={};SND.whoosh();R.pixel();$("pxpause")?.focus();pxSay(pxWorthT());pxRun()}
+function pxStart(){ac();/* answers left from an interrupted run of this picture don't count */if(Object.keys(pxPhoneAns()).length)pxR++;pxSeq=[];pxRes=null;pxSeen=new Set();pxAllT=0;pxPh="run";pxPaused=false;pxHeld=0;pxLv=0;pxT0=performance.now();pxStamp={};SND.whoosh();R.pixel();$("pxpause")?.focus();pxSay(pxWorthT());pxRun()}
+/* once every connected phone has answered, the round ends by itself. A phone that dropped out mid-round without answering gets a few seconds to come back */
+function pxAllIn(){const on=phoneSet(),A=pxPhoneAns();for(const i of on)pxSeen.add(i);
+  if(!on.size||!$("mod").hidden||[...on].some(i=>!(i in A))){pxAllT=0;return false}
+  const gone=[...pxSeen].some(i=>!(i in A)),now=performance.now();if(!pxAllT){pxAllT=now;if(!gone)SND.allin()}return now-pxAllT>=(gone?6000:900)}
 function pxRun(){clearInterval(pxT);
-  pxT=setInterval(()=>{if(view!=="pixel"||pxPh!=="run"){clearInterval(pxT);return}const lv=Math.floor(pxElapsed()/PXMS);if(pxPaused||lv<=pxLv)return;pxLv=lv;if(pxLv>=PXN){pxShow();return}pxLv>=PXN-2?SND.tock():SND.tick();
+  pxT=setInterval(()=>{if(view!=="pixel"||pxPh!=="run"){clearInterval(pxT);return}if(pxAllIn()){pxShow();return}const lv=Math.floor(pxElapsed()/PXMS);if(pxPaused||lv<=pxLv)return;pxLv=lv;if(pxLv>=PXN){pxShow();return}pxLv>=PXN-2?SND.tock():SND.tick();
     const w=pxPts(pxLv);if(w!==pxWorth){pxWorth=w;const el=$("pxw");if(el)el.textContent=pxWorthT();pxSay(pxWorthT());SND.pop()}pushPresence()},100)}
 function pxPause(on){if(pxPh!=="run"||on===pxPaused)return;if(on){pxHeld=pxElapsed();pxPaused=true}else{pxT0=performance.now()-pxHeld;pxPaused=false}const b=$("pxpause");if(b)b.innerHTML=t(on?"px_resume":"px_pause");pxDraw()}
 function pxShow(){clearInterval(pxT);if(pxPh==="shown")return;humHide();ac();pxWorth=pxPts(pxLv);pxHeld=pxElapsed();pxPaused=false;pxPh="shown";pxEnd=performance.now();
   const {D,k}=pxCur();for(const [i,v] of Object.entries(pxPhoneAns()))if(+v===k&&!pxAw.has(+i)){const pts=pxPts(pxStamp[i]??pxLv);pxAw.set(+i,pts);addPts(+i,pts,true)}
-  const ph=Object.values(pxPhoneAns()),miss=ph.length&&!ph.some(v=>+v===k),r0=pxR;SND.drum(.6);setTimeout(()=>{if(view!=="pixel"||pxR!==r0)return;if(miss){SND.ding();setTimeout(()=>{if(view==="pixel"&&pxR===r0)humbug("wrong")},700)}else{SND.fan();confetti(120)}say([`It's ${D[k].t[0]}!`,`정답은 ${D[k].t[1]}!`])},600);R.pixel();if($("mod").hidden)$("pxans")?.focus({preventScroll:true});pxSay(pxName("px_is",k))}
+  /* right answers, fastest first */
+  const A=pxPhoneAns();pxRes=Object.keys(A).length?pxSeq.filter(i=>i<N()&&+A[i]===k).map(i=>[i,pxAw.get(i)]):null;const w1=pxRes?.[0]?T.px_first.map(x=>" "+x.replace("{n}",nm(pxRes[0][0]))):["",""];
+  const ph=Object.values(A),miss=ph.length&&!ph.some(v=>+v===k),r0=pxR;SND.drum(.6);setTimeout(()=>{if(view!=="pixel"||pxR!==r0)return;if(miss){SND.ding();setTimeout(()=>{if(view==="pixel"&&pxR===r0)humbug("wrong")},700)}else{SND.fan();confetti(120)}say([`It's ${D[k].t[0]}!${w1[0]}`,`정답은 ${D[k].t[1]}!${w1[1]}`])},600);R.pixel();if($("mod").hidden)$("pxans")?.focus({preventScroll:true});pxSay(pxName("px_is",k)+P(w1))}
 function pxNext(){S.pxi=(S.pxi||0)+1;const D=pxDeck();if(S.pxi>=D.length){/* every picture has been seen: reshuffle, but never show the last one twice in a row */const last=S.pxord[S.pxord.length-1];S.pxi=0;S.pxord=shuffle(D.map((_,i)=>i));if(D.length>1&&S.pxord[0]===last)S.pxord.push(S.pxord.shift())}pxPh="ready";pxLv=0;pxR++;pxAw=new Map();pxStamp={};pxOpt=[];save();SND.whoosh();R.pixel();$("pxgo")?.focus();pxSay(P(T.px_pic)+" "+(S.pxi+1))}
 const pxPhoneAns=()=>phoneAns("px"+pxR,v=>pxOpt[ci(v,0,5)]);
 
@@ -3745,7 +3758,7 @@ function onNet(){peers=room?room.peers():[];netAfter()}
 let hadPh=0,hadAns="",hadN=0;
 function netSounds(){const p=phoneCount();if(p>hadPh)SND.join();else if(p<hadPh)SND.leave();hadPh=p;if(view==="live")ansSounds()}
 function ansSounds(){const h=H(),n=h.ph==="ask"?Object.keys(answers()).length:0,k=h.g+h.r;if(k!==hadAns){hadAns=k;hadN=0}if(n>hadN){if(n>=phoneCount())SND.allin();else SND.locked()}hadN=n}
-function netAfter(){if(view==="live")renderLive();if(view==="play")renderPhone();if(wasHost&&view!=="play"){netSounds();tvActs();hostUpd();if(view==="pixel"&&pxPh==="run")for(const i in pxPhoneAns())if(pxStamp[i]==null)pxStamp[i]=pxLv}}
+function netAfter(){if(view==="live")renderLive();if(view==="play")renderPhone();if(wasHost&&view!=="play"){netSounds();tvActs();hostUpd();if(view==="pixel"&&pxPh==="run")for(const i in pxPhoneAns())if(pxStamp[i]==null){pxStamp[i]=pxLv;pxSeq.push(+i)}}}
 function hostCode(){let c="";try{c=localStorage.getItem("fgn26code")||""}catch(e){}if(!/^[A-Z]{4}$/.test(c)){const L="ABCDEFGHJKMNPQRSTUVWXYZ";c=Array.from({length:4},()=>L[Math.random()*L.length|0]).join("");try{localStorage.setItem("fgn26code",c)}catch(e){}}return c}
 const QUIET=9000;
 function netHost(tries=0){if(NET&&NET.mode==="host")return;if(NET)NET.close();const code=hostCode();netState="wait";
