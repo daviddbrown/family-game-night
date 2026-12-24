@@ -69,12 +69,6 @@ label{font-weight:700}
 @keyframes bump{40%{transform:scale(1.5);color:var(--gold)}}
 
 /* home */
-.hero{text-align:center;padding:clamp(8px,2vh,24px) 0 clamp(10px,2.4vh,28px)}
-.marq{display:inline-block;position:relative;padding:clamp(14px,2.2vh,26px) clamp(26px,4vw,64px);border-radius:28px;background:linear-gradient(180deg,#2a0d14,#14070a);border:3px solid #5a1a24;box-shadow:0 0 60px rgba(232,40,60,.35),inset 0 0 40px rgba(0,0,0,.6)}
-.marq::before{content:"";position:absolute;inset:8px;border-radius:21px;border:5px dotted var(--gold);opacity:.9;animation:bulb 1.2s steps(2) infinite;pointer-events:none}
-@keyframes bulb{50%{opacity:.35}}
-.hero h1{margin:0;font-size:clamp(44px,6vw,96px);color:#fff;text-shadow:0 4px 0 var(--red2),0 0 40px rgba(232,40,60,.7)}
-.hero p{margin:.4em 0 0;font-family:var(--d);color:var(--gold);font-size:clamp(18px,1.9vw,30px);letter-spacing:.02em}
 .games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,22px);flex:1;align-content:start}
 .gc{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0;overflow:hidden;border-radius:22px;background:var(--card);border:2px solid var(--line);min-height:0}
 .gc:hover,.gc:focus-visible{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px var(--gold)}
@@ -85,7 +79,6 @@ label{font-weight:700}
 .gc p{margin:.35em 0 0;color:var(--mute);font-size:clamp(13px,.95vw,16px);line-height:1.4}
 .gc.wide{grid-column:span 2}
 .tag{position:absolute;top:10px;right:10px;background:var(--gold);color:#2a1400;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900}
-.homebar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:clamp(12px,2vh,22px)}
 
 /* shared board bits */
 .board{flex:1;display:flex;flex-direction:column;gap:clamp(8px,1.4vh,16px)}
@@ -374,21 +367,21 @@ body{font-size:18px}
 .gc p{font-size:clamp(15px,1.1vw,19px);color:var(--mute)}
 .gc h3{font-size:clamp(24px,2vw,34px)}
 .gc small.al{font-size:.6em}
-.sech{font-size:clamp(26px,2.4vw,40px);margin:clamp(14px,2.4vh,28px) 0 clamp(8px,1.4vh,16px);display:flex;align-items:baseline;gap:12px}
-.sech small{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:.5em;opacity:.7}
-.hero.sm{padding:clamp(10px,2.4vh,28px) 0 clamp(18px,3.6vh,42px)}
-.hero.sm h1{font-size:clamp(32px,3.6vw,60px)}
-.hero.sm .marq{padding:clamp(24px,3.8vh,44px) clamp(40px,5.5vw,92px)}
-.hero.sm h1{line-height:1.1}
-.hero.sm p{font-size:clamp(16px,1.5vw,24px)}
 .gobar{position:sticky;bottom:0;padding:14px 0 10px;background:linear-gradient(transparent,var(--bg) 35%);z-index:3}
-.startbtn{display:flex;align-items:center;gap:clamp(14px,2vw,28px);width:min(100%,900px);margin:0 auto;padding:clamp(16px,2.6vh,28px) clamp(20px,3vw,40px);border-radius:28px;text-align:left;font-family:var(--d);font-weight:400}
-.startbtn .pl{flex:none;width:clamp(64px,6vw,96px);aspect-ratio:1;border-radius:50%;background:#fff;color:var(--red2);display:grid;place-items:center;font-size:clamp(30px,3vw,48px);padding-left:.15em}
-.startbtn b{display:block;font-weight:400;font-size:clamp(30px,3.6vw,58px);line-height:1.05}
-.startbtn small{display:block;font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:clamp(16px,1.4vw,22px);opacity:.9;margin-top:6px}
-.contc{width:min(100%,1100px);margin:0 auto;background:rgba(255,255,255,.05);border:3px solid var(--gold);border-radius:28px;padding:clamp(14px,2vw,26px);display:flex;flex-direction:column;gap:14px}
-.contc .ch{font-family:var(--d);font-size:clamp(24px,2.4vw,38px);color:var(--gold);text-align:center}
-.contc .ch small{display:block;font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:.5em;color:var(--ink);opacity:.8}
+.tonight{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin:4px 0 clamp(10px,1.6vh,18px);padding:10px 18px;background:rgba(255,255,255,.05);border:2px solid var(--line);border-radius:20px}
+.tonight.on{border-color:var(--gold)}
+.tonight .ch{font-family:var(--d);font-size:clamp(20px,1.7vw,30px);line-height:1.15;color:var(--gold)}
+.tonight .ch small{display:block;font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:15px;line-height:1.35;color:var(--ink);opacity:.8;margin-top:2px;max-width:300px}
+.tonight .mini{flex:1;justify-content:flex-start}
+@media(max-width:800px){.tonight .ch,.tonight .mini,.tonight .bar{flex:1 1 100%}.tonight .ch small{max-width:none}}
+.tonight .bar button{font-size:clamp(16px,1.2vw,21px);padding:8px 18px;min-height:48px}
+/* the game cards share all the room that is left, so the home screen has no empty space */
+.homev .games{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);align-content:stretch}
+.homev .gc.wide{grid-column:auto}
+.homev .gc .art{flex:1 1 0;height:auto;min-height:88px}
+.homev .gc .art svg{width:78%;height:82%;max-height:420px}
+@media(min-width:1000px) and (max-height:820px){.homev .gc .art{min-height:64px}.homev .gc .tx{padding:8px 14px 10px}.homev .games{gap:12px}.homev .tonight{padding:6px 16px;margin-bottom:10px}.homev .mini{gap:8px}.homev .mini span.m{font-size:15px;padding:2px 12px 2px 3px}.homev .mini span.m b{font-size:20px}.homev .mini .av{width:30px;height:30px;font-size:16px}}
+@media(min-width:601px) and (max-aspect-ratio:1/1){.homev .games{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mini{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .mini span.m{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:4px 16px 4px 4px;border:2px solid var(--line);font-weight:700;font-size:18px}
 .mini span.m b{font-family:var(--d);font-weight:400;font-size:24px;color:var(--gold)}
@@ -443,10 +436,10 @@ body.phone #menu #bSound{width:40px;min-height:44px;padding:0;justify-content:ce
 body.phone #menu #bSound span,body.phone #menu #bSound::after{display:none}
 body.phone #menu #bSound[aria-pressed=false]{opacity:.45}
 @media(max-width:1100px){#bJoin .jl{display:none}}
-@media(max-width:700px){#top{flex-wrap:wrap;gap:8px}.ctl{flex:1;justify-content:flex-end;gap:6px}.ctl>button.navb{padding:6px 12px}#bFull,#bMenu span{display:none}.seg button{font-size:13px;white-space:nowrap}#bHome{font-size:17px;padding:6px 12px 6px 10px}#bHome small{display:none}#bEnd span{display:none}.startbtn{flex-direction:column;text-align:center}}
+@media(max-width:700px){#top{flex-wrap:wrap;gap:8px}.ctl{flex:1;justify-content:flex-end;gap:6px}.ctl>button.navb{padding:6px 12px}#bFull,#bMenu span{display:none}.seg button{font-size:13px;white-space:nowrap}#bHome{font-size:17px;padding:6px 12px 6px 10px}#bHome small{display:none}#bEnd span{display:none}}
 @media(max-width:1100px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.lwrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.wwrap,.cwrap{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}.stn{position:static;flex-direction:row;flex-wrap:wrap}.qe .two{grid-template-columns:minmax(0,1fr)}.qe .oo{grid-template-columns:auto minmax(0,1fr)}.qe .oo input.ko{grid-column:2}}
-@media(max-width:600px){#logo span{display:none}.seg button{padding:4px 8px}.games{grid-template-columns:minmax(0,1fr)}.gc.wide{grid-column:auto}.opts{grid-template-columns:minmax(0,1fr)}.tok{flex-basis:46%}.tok .pm{display:none}#gtitle{display:none}}
+@media(max-width:600px){#logo span{display:none}.seg button{padding:4px 8px}.games,.homev .games{grid-template-columns:minmax(0,1fr)}.gc.wide{grid-column:auto}.opts{grid-template-columns:minmax(0,1fr)}.tok{flex-basis:46%}.tok .pm{display:none}#gtitle{display:none}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 
 /* ===== Holiday theme (default) ===== */
@@ -3024,14 +3017,13 @@ le_need:["Add at least one stop, or go back and choose 0 stops","칸을 하나 �
 l_again:["New ladder, same setup","같은 설정으로 새 사다리"],l_other:["Choose another ladder","다른 사다리 고르기"],s_ladders:["Ladders","사다리"],s_ladnote:["Your saved ladders. Each has its own grand prizes and stops.","저장된 사다리예요. 사다리마다 최종 상품과 중간 칸이 따로 있어요."],l_stops:["Stops on the way","중간 칸 수"],l_grand:["Grand prize","최종 상품"],l_stop:["Stop!","도착!"],
 l_restart:["Make a new ladder with this many stops? The current one is cleared.","이 개수로 새 사다리를 만들까요? 지금 사다리는 지워져요."],
 s_lstops:["Ladder stops","사다리 중간 칸"],s_lsnote:["One stop per line. Start a line with +1, +2 or -1 to add or take away points automatically. Add Korean after a slash, for example: +1 Bonus point / 보너스 1점, or Sing a song / 노래 부르기. Changes show up on the next new ladder.","한 줄에 하나씩. 줄 앞에 +1, +2, -1을 쓰면 점수가 자동으로 더해지거나 빠져요. 슬래시 뒤에 한국어를 쓰세요. 예: +1 Bonus point / 보너스 1점, Sing a song / 노래 부르기. 바꾼 내용은 새 사다리부터 적용돼요."],s_lsamp:["Restore suggestions","추천 목록으로 되돌리기"],menu:["Menu","메뉴"],voice:["Announcer voice","안내 음성"],help:["How to play","게임 방법"],end:["Finish","게임 끝내기"],settings:["Settings","설정"],sound:["Sound","소리"],full:["Full screen","전체 화면"],
-start_new:["Start a new game","새 게임 시작하기"],start_sub:["Choose who's playing, then pick a game","참가자를 정하고 게임을 골라요"],
-cont:["Game in progress","게임 진행 중"],cont_sub:["Pick the next game below, or finish to see who won","아래에서 다음 게임을 고르거나, 끝내고 우승자를 확인하세요"],
+tot:["Tonight's total","오늘의 총점"],tot_sub:["Points from every game add up here","모든 게임의 점수가 여기에 더해져요"],
 pick_game:["Pick a game","게임 고르기"],pick_first:["What should we play first?","먼저 무슨 게임을 할까요?"],pick_hint:["Tap a game to start. You can always come back with the Home button.","게임을 누르면 시작해요. 언제든 '처음으로' 버튼으로 돌아올 수 있어요."],
-phone_join:["Show the QR code to join","참가용 QR 코드 보기"],p_tv:["On the TV? Show the QR code instead","TV 화면인가요? QR 코드 보기"],
+p_tv:["On the TV? Show the QR code instead","TV 화면인가요? QR 코드 보기"],
 n_title:["Who's playing tonight?","오늘 누가 하나요?"],n_sub:["Everyone scans the code and types their name. You can edit names here too.","모두 코드를 스캔하고 이름을 적으세요. 여기서 이름을 고칠 수도 있어요."],n_go:["Next","다음"],n_new:["New game","새 게임"],
 got:["Got it!","알겠어요!"],yes:["Yes","네"],no:["No, go back","아니요"],
 c_new:["Start a new game? Everyone's score goes back to 0.","새 게임을 시작할까요? 모든 점수가 0이 돼요."],c_reset:["Reset all scores to 0?","모든 점수를 0으로 할까요?"],c_all:["Erase everything and start over with the samples?","모두 지우고 처음 상태로 돌아갈까요?"],
-song:["Play the theme song","주제가 듣기"],song_off:["Stop the music","음악 끄기"],c_lad:["A ladder is still being played. Start a new one?","아직 진행 중인 사다리가 있어요. 새로 시작할까요?"],lv_noans:["Nobody has answered yet","아직 아무도 답하지 않았어요"],p_badcode:["The code is 4 letters","코드는 영어 글자 4개예요"],champs:["Champions of the night","오늘의 공동 챔피언"],champ0:["Everyone ties at 0!","모두 0점, 무승부!"],stolen:["Taken from {n}","{n}님에게서 가져왔어요"],
+c_lad:["A ladder is still being played. Start a new one?","아직 진행 중인 사다리가 있어요. 새로 시작할까요?"],lv_noans:["Nobody has answered yet","아직 아무도 답하지 않았어요"],p_badcode:["The code is 4 letters","코드는 영어 글자 4개예요"],champs:["Champions of the night","오늘의 공동 챔피언"],champ0:["Everyone ties at 0!","모두 0점, 무승부!"],stolen:["Taken from {n}","{n}님에게서 가져왔어요"],
 end_q:["Finish the game and see who won?","게임을 끝내고 우승자를 볼까요?"],pod_new:["Start a new game","새 게임 시작"],
 sp_big:["GAME TIME!","게임 시작!"],mus_on:["Music on","음악 켜짐"],mus_off:["Music off","음악 꺼짐"],
 tie_k:["It's a tie for first!","공동 1등이에요!"],tie_go:["Play the tie breaker","결승전으로 정하기"],tie_sh:["Share the crown","공동 우승"],
@@ -3213,7 +3205,7 @@ function thEnd(b,at){const Q=TH_BEAT;
 const TH_BARS=[...TUNE.map((_,b)=>[thTune,b,0,false]),...SNEAK.map((_,b)=>[thSneak,b]),...TUNE.map((_,b)=>[thTune,b,2,true]),[thEnd,0],[thEnd,1]];
 let TH=null;
 function themeStop(fade=.6){if(!TH)return;const x=TH;TH=null;clearInterval(x.tm);try{const g=x.bus.gain,now=MIX.a.currentTime;g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);g.linearRampToValueAtTime(0,now+fade);x.wet.gain.linearRampToValueAtTime(0,now+fade)}catch(e){}
-  setTimeout(()=>{try{x.bus.disconnect();x.wet.disconnect()}catch(e){}},fade*1000+100);themeBtn()}
+  setTimeout(()=>{try{x.bus.disconnect();x.wet.disconnect()}catch(e){}},fade*1000+100)}
 function theme(from=0){themeStop(.15);const m=mix();if(!m)return;const bus=m.a.createGain(),wet=m.a.createGain();bus.connect(m.master);wet.connect(m.rev);
   const x=TH={bus,wet,tm:0},t0=m.a.currentTime+(from?.1:TH_LEAD);let n=from;
   const via=f=>{const o=OUT;OUT=x;try{f()}finally{OUT=o}};
@@ -3221,8 +3213,7 @@ function theme(from=0){themeStop(.15);const m=mix();if(!m)return;const bus=m.a.c
   /* write the music a little ahead of time instead of all at once */
   const fill=()=>{const now=m.a.currentTime;while(n<TH_BARS.length&&t0+(n-from)*TH_BAR<now+3){const [f,...a]=TH_BARS[n];const at=Math.max(0,t0+(n-from)*TH_BAR-now);via(()=>f(a[0],at,...a.slice(1)));n++}
     if(n>=TH_BARS.length&&now>t0+(n-from)*TH_BAR+3&&TH===x){themeStop(.1);if(view==="new"&&S.music)theme()}};
-  x.tm=setInterval(fill,500);fill();themeBtn()}
-function themeBtn(){const b=$("hsong");if(b)b.innerHTML=(TH?"⏹ ":"🎵 ")+t(TH?"song_off":"song")}
+  x.tm=setInterval(fill,500);fill()}
 const PENT=[1046.5,1174.7,1318.5,1568,1760,2093,2349.3];
 const SND={
 tick:()=>{const f=PENT[Math.random()*PENT.length|0];osc(f,.12,{type:"triangle",v:.15,att:.001,rv:.25});osc(f*2,.04,{v:.04,att:.001,rv:0})},
@@ -3377,15 +3368,9 @@ live:`<svg viewBox="0 0 160 80"><rect x="18" y="6" width="34" height="62" rx="7"
 podium:`<svg viewBox="0 0 160 80"><rect x="62" y="30" width="36" height="46" fill="#ffc93c"/><rect x="26" y="44" width="36" height="32" fill="#c9ced6"/><rect x="98" y="54" width="36" height="22" fill="#d9894a"/><path d="M80 4l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#fff5ea"/></svg>`};
 function gamesGrid(){const G=[["ladder","#3a0c16"],["wheel","#0d2147"],["trivia","#3a1606"],["pixel","#0b2e1c"],["live","#1d0b2c",1],["podium","#2e2405",1]];
   return`<div class="games">${G.map(([k,g,w])=>`<button class="gc${w?" wide":""}" data-go="${k}" style="--g:${g}"><div class="art">${ART[k]}</div><div class="tx"><h3>${t(k==="podium"?"g_pod":"g_"+k)}</h3><p>${esc(pick(T["d_"+(k==="podium"?"pod":k)]))}</p></div></button>`).join("")}</div>`}
-const secH=k=>`<h2 class="sech">${esc(main(T[k]))}${S.lang==="both"?`<small>${esc(T[k][0])}</small>`:""}</h2>`;
 const miniScores=()=>`<div class="mini">${S.players.map((_,i)=>`<span class="m">${av(i)}${esc(nm(i))} <b>${S.scores[i]}</b></span>`).join("")}</div>`;
 R.home=()=>{const prog=inProgress();
-  const top=prog?`<div class="contc"><div class="ch">${B(T.cont)}<small>${esc(tp("cont_sub"))}</small></div>${miniScores()}<div class="bar"><button class="gold big" id="hend">🏆 ${t("end")}</button><button class="big" id="hnew">${t("n_new")}</button></div></div>`
-    :`<button class="startbtn pri" id="hnew"><span class="pl">▶</span><span><b>${B(T.start_new)}</b><small>${esc(tp("start_sub"))}</small></span></button>`;
-  $("view").innerHTML=`<div class="v"><div class="hero sm"><div class="marq"><h1>${esc(main(T.title))}</h1><p>${S.lang==="both"?esc(T.title[0])+" · "+esc(T.sub[1]):esc(pick(T.sub))}</p></div></div>
-  ${top}${secH("pick_game")}${gamesGrid()}
-  <div class="homebar"><button class="big" id="hjoin">📱 ${t("phone_join")}</button><button class="big" id="hsong"></button></div></div>`;
-  $("hjoin").onclick=showJoin;themeBtn();$("hsong").onclick=()=>{if(TH)themeStop();else if(!S.sound){S.sound=true;save();applyLang();SND.theme()}else SND.theme()};
+  $("view").innerHTML=`<div class="v homev"><section class="tonight${prog?" on":""}"><div class="ch">${B(T.tot)}<small>${esc(tp("tot_sub"))}</small></div>${miniScores()}<div class="bar"><button id="hnew">${t("n_new")}</button>${prog?`<button class="gold" id="hend">🏆 ${t("end")}</button>`:""}</div></section>${gamesGrid()}</div>`;
   $("hnew").onclick=()=>{nstep=1;ac();themeStop();if(inProgress())ask("c_new",()=>go("new"));else go("new")};
   $("hend")&&($("hend").onclick=()=>go("podium"))};
 
