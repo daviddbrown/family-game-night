@@ -1,7 +1,7 @@
 .join {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 .qr {
   background: #fff;
@@ -59,7 +59,7 @@ body.phone #gtitle {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
   text-align: center;
 }
 .ph .me {
@@ -99,7 +99,7 @@ body.phone #gtitle {
 .who {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 14px;
 }
 .who button {
   display: flex;
@@ -119,7 +119,7 @@ body.phone #gtitle {
 .pad {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
 .pad button {
   min-height: 58px;
@@ -130,7 +130,7 @@ body.phone #gtitle {
 }
 .pad2 {
   display: grid;
-  gap: 10px;
+  gap: 14px;
 }
 .pad2 button {
   min-height: 78px;
@@ -217,7 +217,7 @@ body.phone #gtitle {
 }
 @media (max-height: 860px) {
   #modIn .join {
-    gap: 8px;
+    gap: 12px;
   }
   #modIn .join .qr {
     width: min(100%, 30vh);
@@ -271,7 +271,7 @@ body:has(#mod:not([hidden]) .join) #view .qr {
 }
 .phopts {
   display: grid;
-  gap: 10px;
+  gap: 14px;
   margin-top: 8px;
 }
 .phopts button {

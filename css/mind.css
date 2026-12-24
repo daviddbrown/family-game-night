@@ -8,7 +8,7 @@
 .gpick {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
   justify-content: center;
 }
 .gpick button {
@@ -166,7 +166,7 @@
 }
 .lcg {
   display: grid;
-  gap: 10px;
+  gap: 14px;
   flex: 1;
   grid-auto-rows: minmax(0, 1fr);
 }
@@ -174,9 +174,9 @@
   display: grid;
   grid-template-columns: clamp(44px, 4vw, 70px) minmax(150px, 0.42fr) minmax(0, 1fr);
   align-items: center;
-  gap: 4px 16px;
+  gap: 6px 20px;
   text-align: left;
-  padding: 8px 20px;
+  padding: 10px 24px;
   border-radius: 20px;
   white-space: normal;
   word-break: keep-all;
@@ -216,8 +216,8 @@
 }
 @media (max-height: 1000px) and (min-width: 801px) {
   .stage {
-    padding: 16px 26px;
-    gap: 10px;
+    padding: 18px 28px;
+    gap: 12px;
   }
   .stage > .ds,
   .lwrap .join ol,
@@ -242,14 +242,14 @@
     padding: 6px 14px;
   }
   .lwrap .join {
-    gap: 6px;
-    padding: 12px;
+    gap: 16px;
+    padding: 20px;
   }
 }
 @media (max-height: 820px) and (min-width: 801px) {
   .stage {
-    padding: 10px 20px;
-    gap: 6px;
+    padding: 14px 22px;
+    gap: 10px;
   }
   .stage .pr,
   .stage .ms {
@@ -277,7 +277,7 @@
     padding: 2px 16px;
   }
   .lcg {
-    gap: 7px;
+    gap: 10px;
   }
   .lgc .ru {
     font-size: 17px;
@@ -287,7 +287,7 @@
     min-height: 270px;
   }
   .ymid {
-    gap: 3px;
+    gap: 8px;
   }
   .ymid .ms {
     font-size: 21px;
@@ -367,7 +367,7 @@
 .lpts {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 .lpts span {
   display: flex;
@@ -725,7 +725,8 @@
 .ywt {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  padding-top: 8px;
+  gap: 14px;
   align-items: center;
   justify-content: center;
   color: var(--mute);

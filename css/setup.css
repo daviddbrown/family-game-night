@@ -1,21 +1,25 @@
 /* setup */
 .st {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: clamp(12px, 2vw, 28px);
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 52px);
   flex: 1;
   align-items: start;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
 }
 .stn {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
   position: sticky;
-  top: 10px;
+  top: 16px;
 }
 .stn button {
   text-align: left;
   font-size: 17px;
+  min-height: 52px;
 }
 .stn button[aria-current="true"] {
   background: var(--red);
@@ -25,7 +29,7 @@
 .sp2 {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 .sp2 h2 {
   margin: 0;
@@ -33,7 +37,7 @@
 }
 .row {
   display: flex;
-  gap: 10px;
+  gap: 14px;
   align-items: center;
 }
 .row .av {
@@ -45,30 +49,34 @@
 }
 .row input[type="text"] {
   flex: 1;
+  min-height: 50px;
+  padding: 8px 16px;
+  font-size: 18px;
 }
 .x {
   width: 44px;
   padding: 0;
   flex: none;
   font-size: 20px;
+  min-height: 44px;
 }
 .qe {
   background: var(--card);
   border: 2px solid var(--line);
   border-radius: 18px;
-  padding: 12px 14px;
+  padding: 16px 20px;
   display: grid;
-  gap: 8px;
+  gap: 12px;
 }
 .qe .two {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 8px;
+  gap: 12px;
 }
 .qe .oo {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
-  gap: 8px;
+  gap: 12px;
   align-items: center;
 }
 .qe .oo input[type="radio"] {
@@ -85,8 +93,24 @@
 }
 .note {
   color: var(--mute);
-  font-size: 15px;
+  font-size: 17px;
   margin: 0;
+  max-width: 75ch;
+}
+/* the theme switch is its own group above the player list */
+.look {
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--line);
+}
+/* grid gaps don't reach inside an opened <details>, so its rows space themselves */
+details.qe {
+  display: block;
+}
+details.qe > div {
+  margin-top: 12px;
+}
+details.qe > .two {
+  margin: 16px 0;
 }
 details.qe summary {
   cursor: pointer;
@@ -129,7 +153,7 @@ details.qe summary b {
 }
 .oth > div {
   display: grid;
-  gap: 10px;
+  gap: 14px;
 }
 .oth textarea {
   min-height: 100px;
@@ -138,12 +162,12 @@ details.qe summary b {
 .mp {
   display: grid;
   grid-template-columns: 2em minmax(0, 1fr) auto minmax(0, 1fr) auto;
-  gap: 8px 12px;
+  gap: 12px 16px;
   align-items: center;
   background: var(--card);
   border: 2px solid var(--line);
   border-radius: 18px;
-  padding: 10px 14px;
+  padding: 14px 18px;
 }
 .mp > b {
   color: var(--gold);
@@ -151,7 +175,7 @@ details.qe summary b {
 .mp .sd {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 12px;
 }
 .mp .vs {
   font-weight: 900;
@@ -205,12 +229,16 @@ details.qe summary b {
 }
 /* things that can't be taken back sit apart, in red */
 .dz {
-  margin-top: 18px;
+  margin-top: 20px;
   border: 2px solid var(--bad);
   border-radius: 18px;
-  padding: 16px;
+  padding: 22px 24px;
   display: grid;
-  gap: 14px;
+  gap: 18px;
+}
+.dz .row + .row {
+  padding-top: 18px;
+  border-top: 2px solid var(--line);
 }
 .dz h2 {
   color: var(--bad);
@@ -280,7 +308,7 @@ details.qe summary b {
 }
 .phl {
   display: grid;
-  gap: 10px;
+  gap: 14px;
   margin: 8px 0;
 }
 .phl .row img {
@@ -289,4 +317,10 @@ details.qe summary b {
   object-fit: cover;
   border-radius: 12px;
   flex: none;
+}
+/* mid-width windows: stack English over Korean so the words stay readable */
+@media (min-width: 801px) and (max-width: 1100px) {
+  .mp .sd {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
