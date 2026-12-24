@@ -333,6 +333,28 @@ details.qe summary b{color:var(--gold)}
 #ban .k{font-family:var(--d);color:var(--gold);font-size:clamp(22px,2.6vw,44px)}
 #ban .t{font-family:var(--d);font-size:clamp(50px,9vw,170px);line-height:1;color:#fff;text-shadow:0 6px 0 var(--red2),0 0 60px rgba(232,40,60,.8);overflow-wrap:anywhere;margin:.15em 0}
 #ban .s{font-size:clamp(18px,1.8vw,30px);font-weight:700;color:var(--ink)}
+/* the winner of a phone game round */
+#ban.win{overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(150,24,44,.93),rgba(16,5,8,.96) 75%)}
+#ban.win::before{content:"";position:absolute;left:50%;top:42%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(rgba(255,201,60,.24) 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 55%);mask:radial-gradient(circle,#000 8%,transparent 55%);animation:spin 26s linear infinite}
+#ban.win .in{position:relative;max-width:100vw;padding:20px}
+.wav{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(18px,3vw,52px);padding-top:clamp(40px,9vh,110px)}
+.wav .av{--z:clamp(96px,min(15vw,25vh),260px);width:var(--z);height:var(--z);font-size:calc(var(--z)*.5);box-shadow:inset 0 -8px 0 rgba(0,0,0,.25),0 0 0 8px var(--gold),0 0 80px var(--gold);animation:wjump .8s cubic-bezier(.3,0,.5,1) infinite;animation-delay:calc(var(--k)*.13s)}
+.wav.many .av{--z:clamp(64px,min(9vw,16vh),150px)}
+@keyframes wjump{0%,100%{transform:translateY(0) scale(1.08,.92)}20%{transform:translateY(-14%) scale(.96,1.05) rotate(-5deg)}50%{transform:translateY(-26%) rotate(6deg)}80%{transform:translateY(-10%) rotate(-2deg)}}
+#ban.win .t{color:var(--gold);text-shadow:0 6px 0 #7a1020,0 0 70px rgba(255,201,60,.7);margin:.2em 0 .1em}
+#ban.win .t small.al{font-family:var(--d);font-weight:400;font-size:.45em;color:#fff;opacity:1;text-shadow:none}
+.wpt{display:inline-block;background:var(--gold);color:#2a1400;border-radius:999px;padding:.08em .7em;font-family:var(--d);font-weight:400;font-size:clamp(32px,4.4vw,80px);animation:wpt 1s ease-in-out infinite alternate}
+@keyframes wpt{to{transform:scale(1.12) rotate(-2deg)}}
+.wwhy{font-size:clamp(20px,2.2vw,38px);margin-top:.6em;color:#fff}
+.tile.top{background:linear-gradient(180deg,#ffe08a,#f2b01e);color:#2a1400;border-color:#fff3c4;animation:wtile 1.3s ease-in-out infinite alternate}
+@keyframes wtile{from{box-shadow:0 0 16px rgba(255,201,60,.5)}to{box-shadow:0 0 54px rgba(255,201,60,.95)}}
+.tile.top .av{animation:bob 1.1s ease-in-out infinite}
+.tile.top .tn{font-family:var(--d);font-weight:400;font-size:clamp(20px,2vw,36px)}
+.tile.top .td{color:#a3162a;font-size:clamp(28px,2.6vw,46px);line-height:1.1}.tile.top small,.tile.top small.al{color:inherit;opacity:.8}.tile.top small{opacity:1}
+.tile.lost{opacity:.68;filter:saturate(.6)}
+.owin{text-align:center}.owin .wh{font-family:var(--d);font-size:clamp(34px,4.6vw,84px);line-height:1.1;color:var(--gold);overflow-wrap:anywhere;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}.owin .wh small.al{font-family:var(--d);font-weight:400;font-size:.5em;color:#fff;opacity:.9}
+.owin .ms{color:var(--ink);font-size:clamp(20px,2vw,36px);min-height:0}.owin .ms small.al{display:inline;margin-left:.6em;font-size:.75em}
+.mb i{animation:flip .5s ease both;animation-delay:calc(var(--k)*.09s)}
 #mod{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:rgba(8,3,5,.85);padding:16px}
 #mod .in{background:var(--stage);border:3px solid #4a1520;border-radius:26px;padding:22px;width:min(560px,100%);max-height:94vh;overflow:auto}
 #toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:900;padding:10px 22px;border-radius:999px;z-index:60;animation:pop .3s both}
@@ -3271,6 +3293,9 @@ name:()=>{mar(1046.5,0,.12);mar(1568,.08,.12)},
 start:()=>{snare(0,.08);snare(.07,.12);brass(392,.12,.14,.13);brass(523.3,.6,.27,.14);brass(659.3,.6,.27,.07);kick(.27);crash(.27,.12);[1568,2093,2637].forEach((f,i)=>bell(f,.33+i*.05,.05,1))},
 yes:()=>{mar(784,0,.15);mar(1174.7,.07,.15);bell(2349.3,.14,.04,.8)},
 grump:()=>grump(),
+/* a firework's thump and crackle, and a room full of clapping */
+boom:()=>{kick(0);noise(.5,{v:.22,type:"lowpass",f:900,rv:.5});for(let i=0;i<8;i++)noise(.03,{v:.07,at:.18+Math.random()*.5,f:5200,rv:.3})},
+clap:(d=3)=>{for(let i=0;i<d*26;i++){const q=i/(d*26);noise(.035,{v:.1*(1-q*q),at:q*d+Math.random()*.04,type:"bandpass",f:1100+Math.random()*1300,q:1.1,rv:.25})}},
 /* Humbug's own noises: a mumbling voice, a giggle, scurrying feet, a spring, a slide whistle, a rolling rumble and an "ow!" */
 mumble:(n=7,at=0)=>{for(let i=0;i<n;i++){const f=120+Math.random()*95;osc(f,.12,{type:"sawtooth",v:.2,at:at+i*.135,att:.012,slide:f*(.75+Math.random()*.6),lp:500+Math.random()*1100,env:"sus",rv:.15})}},
 giggle:(at=0)=>[430,520,410,500,390,480].forEach((f,i)=>osc(f,.1,{type:"square",v:.085,at:at+i*.115,att:.004,slide:f*.72,lp:1700,rv:.25})),
@@ -3301,8 +3326,12 @@ function confetti(n=180){if(RM.matches)return;fx.width=innerWidth;fx.height=inne
   if(!fxOn){fxOn=true;requestAnimationFrame(fxStep)}}
 function fxStep(){cx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.y<fx.height+40&&p.l<400);for(const p of parts){p.l++;p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));cx.restore()}
   if(parts.length)requestAnimationFrame(fxStep);else{fxOn=false;cx.clearRect(0,0,fx.width,fx.height)}}
+/* one firework, anywhere in the top half */
+function burst(n=70){if(RM.matches)return;if(!fxOn){fx.width=innerWidth;fx.height=innerHeight}const x=fx.width*(.12+Math.random()*.76),y=fx.height*(.12+Math.random()*.36),cs=[["#ffc93c","#fff5ea"],["#ff4d5e","#ffc93c"],["#3d8bff","#fff5ea"],["#2ed47a","#ffc93c"],["#ff7ac0","#fff5ea"]][Math.random()*5|0];
+  for(let i=0;i<n;i++){const a=i/n*6.283,v=(i%2?6:11)*(.85+Math.random()*.3);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,r:a,vr:.2,w:9,h:9,c:cs[i%2],l:0})}
+  if(!fxOn){fxOn=true;requestAnimationFrame(fxStep)}}
 let banT=0;
-function banner(k,tt,s,ms=4200){$("banK").innerHTML=k||"";$("banT").textContent=tt;$("banT").style.fontSize="";$("banS").innerHTML=s||"";$("ban").hidden=false;const el=$("ban").firstElementChild;el.style.animation="none";el.offsetWidth;el.style.animation="";clearTimeout(banT);banT=setTimeout(()=>$("ban").hidden=true,ms);SND.fan();confetti()}
+function banner(k,tt,s,ms=4200,cls=""){$("ban").className=cls;$("banK").innerHTML=k||"";$("banT").textContent=tt;$("banT").style.fontSize="";$("banS").innerHTML=s||"";$("ban").hidden=false;const el=$("ban").firstElementChild;el.style.animation="none";el.offsetWidth;el.style.animation="";clearTimeout(banT);banT=setTimeout(()=>$("ban").hidden=true,ms);SND.fan();confetti()}
 $("ban").onclick=()=>{$("ban").hidden=true};
 let toastT=0;function toast(m){let el=$("toast");if(!el){el=document.createElement("div");el.id="toast";document.body.append(el)}el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,1600)}
 
@@ -3974,7 +4003,7 @@ function gPub(){const h=H(),G=h.G;if(!G)return null;
 const goPot=G=>G.cards.filter(c=>c!==RAIN).length;
 function startRound(){const h=H(),on=onList(),min=h.g==="go"||h.g==="glass"?1:2;if(!h.g||revealing)return;ac();
   if(on.length<min){toast(P([`Connect at least ${min} phone${min>1?"s":""} first`,`폰을 ${min}대 이상 연결하세요`]));SND.tock();return}
-  clearTimeout(stepT);h.r++;h.ph="ask";h.res=[];h.msg=["",""];h.last=null;
+  celStop();clearTimeout(stepT);h.r++;h.ph="ask";h.res=[];h.msg=["",""];h.last=null;
   if(h.g==="go"){const f=shuffle([0,1,2,3,4,5,6,7,8,9,10]);h.G={inn:on,bank:{},cards:[f.pop()],deck:shuffle([...f,RAIN,RAIN])}}
   if(h.g==="yut")h.G={pl:shuffle(on),turn:0,pos:S.players.map(()=>0),th:null,st:"throw"};
   if(h.g==="glass")h.G={step:0,at:S.players.map(()=>0),lp:null};
@@ -3990,8 +4019,24 @@ function advance(){const h=H(),G=h.G;if(revealing||h.ph!=="ask")return;const A=a
   if(!Object.keys(A).length&&!(h.g==="yut"||(h.g==="odd"&&G.st==="hide")||((h.g==="go"||h.g==="glass")&&!need().some(i=>on.has(i))))){toast(tp("lv_noans"));SND.tock();return}
   clearTimeout(autoT);autoT=0;held=JSON.parse(JSON.stringify(hostSt()));revealing=true;
   PLAY[h.g](h,G,A).catch(()=>{}).finally(()=>{const mine=H()===h;revealing=false;held=null;lfx=null;hostSync();renderSB();if(!mine||view!=="live")return;
-    if(h.ph==="over"){if(h.res.some(x=>x[2]>0)){SND.fan();confetti(120)}else{SND.oops();setTimeout(()=>{if(view==="live")humbug("none")},900)}say(h.msg)}
+    if(h.ph==="over"){if(topOf(h.res).length)celebrate(h);else{SND.oops();setTimeout(()=>{if(view==="live")humbug("none")},900);say(h.msg)}}
     autoCheck()})}
+/* ---- who won the round: whoever scored the most. Ties share it ---- */
+const topOf=res=>{const m=Math.max(0,...res.map(x=>x[2]));return m?res.filter(x=>x[2]===m).map(x=>x[0]):[]};
+const winMsg=(w,n)=>w.length>1&&w.length===n?["Everyone wins!","모두 승리!"]:w.length>3?[`${w.length} winners!`,`${w.length}명 승리!`]:w.length>1?[`${w.map(nm).join(" & ")} win!`,`${w.map(nm).join(", ")} 승리!`]:[`${nm(w[0])} wins!`,`${nm(w[0])} 승리!`];
+function winWhy(h,w){const G=h.G;if(h.g==="odd"){const by=ok=>h.res.filter(x=>x[1]!=="h"&&(x[1]===G.n%2)===ok).map(x=>nm(x[0]));
+    if(w.length===1&&w[0]===G.hid){const f=by(false);return[`Sneaky! Fooled ${f.join(" & ")}!`,`감쪽같이 ${f.join(", ")} 속이기 성공!`]}
+    if(!w.includes(G.hid))return[`Nobody fools ${w.length>1?"them":nm(w[0])}!`,"속지 않았어요! 딱 맞혔어요!"]}
+  if(h.g==="glass"){const k=G.at[w[0]];return[`${k} safe step${k>1?"s":""}!`,`안전한 걸음 ${k}번!`]}
+  if(h.g==="go"&&G.hit)return["Stopped just before the storm!","비바람 직전에 딱 멈췄어요!"];
+  return h.msg}
+let celT=[];const celStop=()=>{celT.forEach(clearTimeout);celT=[];if($("ban").className==="win")$("ban").hidden=true};
+/* let everyone see the result for a moment, then throw the party */
+function celebrate(h){celStop();const w=topOf(h.res),r=h.r,n=h.res.length,m=winMsg(w,n),d=h.res.find(x=>x[0]===w[0])[2],ok=()=>view==="live"&&H()===h&&h.r===r&&h.ph==="over";
+  const at=(ms,f)=>celT.push(setTimeout(()=>{if(ok())f()},ms)),wait=h.g==="odd"?1000+h.G.n*90:1100;SND.up();say([`${h.msg[0]} ${m[0]}`,`${h.msg[1]} ${m[1]}`]);
+  at(wait,()=>{banner(`<div class="wav${w.length>2?" many":""}">${w.map((i,k)=>av(i).replace('style="',`style="--k:${k};`)).join("")}</div>`,"",`<span class="wpt">+${d}</span><div class="wwhy">${B(winWhy(h,w))}</div>`,6000,"win");
+    $("banT").innerHTML=B(m);const len=Math.max(...m.map(x=>x.length));if(len>16)$("banT").style.fontSize=`clamp(30px,${Math.max(3,130/len).toFixed(1)}vw,120px)`;SND.clap(3.5)});
+  for(const x of [700,1400,2000,2700,3500])at(wait+x,()=>{if($("ban").hidden)return;burst();SND.boom()})}
 /* add the points. res rows are [player, what to show, points] */
 function finish(res,msg){const h=H();h.res=res;h.msg=msg;h.last=res.map(x=>[x[0],x[2]]);for(const [i,d] of h.last)S.scores[i]+=d;S.over=false;h.ph="over"}
 function nextStep(){const h=H();if(h.ph!=="show"||revealing)return;clearTimeout(stepT);h.ph="ask";h.r++;h.G.lp=null;h.msg=["",""];hostSync()}
@@ -4034,8 +4079,8 @@ async minority(h,G,A){const ids=Object.keys(A).map(Number),c=[0,1].map(k=>ids.fi
   finish(ids.map(i=>[i,A[i],all?0:tie?1:A[i]===k?2:0]),all?["Everyone picked the same side!","모두 같은 쪽을 골랐어요!"]:tie?["An even split! Everyone gets 1.","똑같이 나뉘었어요! 모두 1점!"]:[`${m[k][0]||m[k][1]} wins, ${c[k]} to ${c[1-k]}!`,`${c[k]} 대 ${c[1-k]}, ${m[k][1]||m[k][0]} 승리!`]);
   frame({wait:1});SND.drum(1.6);await nap(1800)}};
 let revealing=false;
-function undoRound(){const h=H();if(!h.last||revealing)return;for(const [i,d] of h.last)if(i<N())S.scores[i]-=d;h.last=null;h.ph="idle";h.G=null;h.res=[];h.msg=["",""];SND.tock();hostSync();renderSB()}
-function pickLive(k){const h=H(),set=()=>{clearTimeout(stepT);if(revealing)return;Object.assign(H(),{g:k,ph:"idle",G:null,res:[],last:null,msg:["",""]});SND.pop();hostSync()};
+function undoRound(){const h=H();if(!h.last||revealing)return;celStop();for(const [i,d] of h.last)if(i<N())S.scores[i]-=d;h.last=null;h.ph="idle";h.G=null;h.res=[];h.msg=["",""];SND.tock();hostSync();renderSB()}
+function pickLive(k){const h=H(),set=()=>{clearTimeout(stepT);if(revealing)return;celStop();Object.assign(H(),{g:k,ph:"idle",G:null,res:[],last:null,msg:["",""]});SND.pop();hostSync()};
   if(revealing)return;if(h.ph==="ask"||h.ph==="show"){if(h.g!==k)ask("c_live",set)}else set()}
 R.live=()=>{$("view").innerHTML=`<div class="v board"><div class="gpick" id="gpick"></div><div class="lwrap" id="lwrap"><div class="stage" id="stage"></div><aside class="panel join" data-join></aside></div>
   <div class="bar" id="lbar"><button id="lundo">${t("lv_undo")}</button><span class="sp"></span><button class="big" id="lmain"></button></div></div>`;
@@ -4053,9 +4098,9 @@ function liveBtn(){const b=$("lmain"),h=H();if(!b||!h.g)return;if(revealing){b.d
   paint(b,B(h.ph==="ask"?(h.g==="yut"?who(h.G.st==="path"?T.lv_short:T.lv_throw):h.g==="odd"&&h.G.st==="hide"?who(T.lv_hide):h.g==="go"?T.lv_flip:T.lv_rev):h.ph==="show"?T.lv_next:h.ph==="over"?T.lv_again:T.lv_start));
   b.classList.toggle("gold",h.ph!=="ask");b.disabled=false;$("lundo").hidden=!h.last}
 /* one tile per player: [player, big text, small text, extra class] */
-const tilesH=a=>`<div class="tiles">${a.map(([i,v,s,c])=>`<div class="tile ${c||""}" style="--c:${col(i)}">${av(i)}<div class="tn">${esc(nm(i))}</div><div class="tv sm">${v}</div>${s?`<small>${s}</small>`:""}</div>`).join("")}</div>`;
+const tilesH=a=>`<div class="tiles">${a.map(([i,v,s,c])=>`<div class="tile ${c||""}" style="--c:${col(i)}">${av(i)}<div class="tn">${c==="top"?"🏆 ":""}${esc(nm(i))}</div><div class="tv sm">${v}</div>${s?`<small>${s}</small>`:""}</div>`).join("")}</div>`;
 const askTiles=ids=>{const A=acts(),on=phoneSet();return tilesH(ids.map(i=>[i,i in A?"✓":on.has(i)?"…":"📵",esc(pick(i in A?T.lv_in:on.has(i)?T.lv_think:T.lv_noph)),i in A?"in":""]))};
-const pts=d=>`<b class="td">${d>0?"+"+d:"0"}</b>`,resTiles=f=>tilesH(H().res.map(([i,v,d])=>[i,f?f(v,i):pts(d),f?pts(d):"",d>0?"win":""]));
+const pts=d=>`<b class="td">${d>0?"+"+d:"0"}</b>`,resTiles=f=>{const w=topOf(H().res);return tilesH(H().res.map(([i,v,d])=>[i,f?f(v,i):pts(d),f?pts(d):"",w.includes(i)?"top":d>0?"win":"lost"]))};
 const SIDE=[["Left","왼쪽"],["Right","오른쪽"]],OE=[["Even","짝"],["Odd","홀"]],GS={go:["Go!","고!"],stop:["Stop","스톱"]};
 function drawStage(){const el=$("stage");if(!el||view!=="live")return;const h=H();liveBtn();
   if(!h.g){paint(el,`<div class="pr">${t("lv_pick")}</div><div class="lcg">${LKEYS.map(k=>`<button class="lgc" data-lg="${k}"><span class="em">${LG[k].e}</span><span class="nm">${B(LG[k].n)}${k==="minority"?`<span class="pill on">${esc(tp("lv_first"))}</span>`:""}</span><span class="ru">${B(LG[k].d)}</span></button>`).join("")}</div>`);return}
@@ -4088,7 +4133,7 @@ glass(h,G,f,over){const lp=f.A?{A:f.A,safe:G.lp.safe}:G.lp,brk=lp&&!f.wait,ids=f
   const A=acts(),on=phoneSet();
   return head+panes+tilesH(ids.map(i=>{const n=(G.at[i]||0)-(old&&lp.A[i]===lp.safe?1:0);return[i,`<span class="dots5">${Array.from({length:GLEN},(_,j)=>`<i class="${j<n?"on":""}"></i>`).join("")}</span>`,lp?(brk&&i in lp.A?(lp.A[i]===lp.safe?"✓":"✗"):"&nbsp;"):esc(pick(i in A?T.lv_in:on.has(i)?T.lv_think:T.lv_noph)),lp?(brk&&lp.A[i]===lp.safe?"win":""):i in A?"in":""]}))+(lp?"":rule())},
 odd(h,G,f,over){const w=nm(G.hid),MC=["#ff4d5e","#3d8bff","#ffc93c","#2ed47a","#c07bff"];
-  if(over)return msgH(h.msg)+`<div class="mb">${Array.from({length:G.n},(_,k)=>`<i style="--c:${MC[k%5]};--k:${k}"></i>`).join("")}</div>`+resTiles(v=>v==="h"?esc(tp("odd_hider")):B(OE[ci(v,0,1)]));
+  if(over){const tw=topOf(h.res);return(tw.length?`<div class="owin"><div class="wh">${B(winMsg(tw,h.res.length))}</div>${msgH(h.msg)}</div>`:msgH(h.msg))+`<div class="mb">${Array.from({length:G.n},(_,k)=>`<i style="--c:${MC[k%5]};--k:${k}"></i>`).join("")}</div>`+resTiles(v=>v==="h"?esc(tp("odd_hider")):B(OE[ci(v,0,1)]))}
   const fist=`<div class="fist${f.wait?" shake":""}">✊</div>`;
   if(G.st==="hide")return`<p class="pr">${B([`${w} is hiding the marbles…`,`${w}, 구슬 숨기는 중…`])}</p>${fist}${pst(G.hid)}`+rule();
   return(f.wait?msgH(["Open your hand!","손을 펴세요!"]):`<p class="pr">${B([`Is ${w} hiding odd or even?`,`${w}의 구슬은 홀? 짝?`])}</p>`)+fist+askTiles(f.wait?[]:need())+(f.wait?"":rule())},
@@ -4156,7 +4201,7 @@ function renderPhone(){const el=$("pv");if(!el)return;const st=hostState();
   if(!g||st.ph==="idle")h+=`<div class="wait">${g?LG[g].e+" "+B(LG[g].n)+"<br><br>":""}${t("p_wr")}</div>`;
   else if(st.ph==="ask"){const mine=myAns&&myAns.r===st.r?myAns.v:null;h+=`<div class="d" style="color:var(--gold);font-size:24px">${LG[g].e} ${B(LG[g].n)}</div>${padHTML(st,myIdx,mine)}<p class="prule">${B(LG[g].d)}</p>`}
   else if(st.ph==="show"){const lp=st.G?.lp,a=lp?.A?.[myIdx];h+=a==null?`<div class="wait">${t("tv_look")}</div>`:`<div class="res" style="font-size:56px;color:${a===lp.safe?"var(--ok)":"var(--mute)"}">${B(a===lp.safe?["Safe!","안전!"]:["Crack!","와장창!"])}</div><p class="q">${B([`Safe steps: ${+st.G.at?.[myIdx]||0}`,`안전한 걸음: ${+st.G.at?.[myIdx]||0}`])}</p>`}
-  else{const r=Array.isArray(st.res)?st.res.find(x=>Array.isArray(x)&&x[0]===myIdx):null,d=r?+r[2]||0:0;h+=`<div class="res" style="color:${d>0?"var(--ok)":"var(--mute)"}">${r?(d>0?"+"+d:"0"):"–"}</div><p class="q" style="font-size:24px">${Array.isArray(st.msg)?B(st.msg):""}</p><div class="wait" style="padding:10px 0;font-size:20px">${t("p_wr")}</div>`}
+  else{const r=Array.isArray(st.res)?st.res.find(x=>Array.isArray(x)&&x[0]===myIdx):null,d=r?+r[2]||0:0;const pw=r&&topOf(st.res).includes(myIdx);h+=`${pw?`<div class="q" style="color:var(--gold);font-size:clamp(38px,11vw,60px)">🏆 ${B(["You win!","승리!"])}</div>`:""}<div class="res" style="color:${d>0?"var(--ok)":"var(--mute)"}">${r?(d>0?"+"+d:"0"):"–"}</div><p class="q" style="font-size:24px">${Array.isArray(st.msg)?B(st.msg):""}</p><div class="wait" style="padding:10px 0;font-size:20px">${t("p_wr")}</div>`}
   h+=`<div class="bar"><button id="psw">${t("p_sw")}</button></div>`;el.innerHTML=h}
 /* the phone cheers or groans once per result */
 let phHeard=null;
@@ -4164,7 +4209,7 @@ function phoneSounds(st){let key="",d=0;const tv=st.tv||{};
   if(st.v==="pixel"&&tv.ph==="shown"&&myAns?.r==="px"+tv.r){key="px"+tv.r;d=myAns.v===tv.ok?1:-1}
   else if(st.v==="trivia"&&tv.ph==="shown"&&myAns?.r==="tq"+tv.r){key="tq"+tv.r;d=myAns.v===tv.ok?1:-1}
   else if(!st.v||st.v==="live"){if(st.ph==="show"&&st.G?.lp?.A?.[myIdx]!=null){key="gl"+st.r;d=st.G.lp.A[myIdx]===st.G.lp.safe?1:0}const r=st.ph==="over"&&Array.isArray(st.res)?st.res.find(x=>Array.isArray(x)&&x[0]===myIdx):null;if(r){key="lv"+st.g+st.r;d=+r[2]||0}}
-  const first=phHeard===null;if(key===phHeard)return;phHeard=key;if(first||!key||!AC)return;if(d>0){SND.ding();confetti(60)}else if(d<0){SND.oops();setTimeout(()=>SND.grump(),900)}else SND.tock()}
+  const first=phHeard===null;if(key===phHeard)return;phHeard=key;if(first||!key||!AC)return;if(d>0){SND.ding();if(key.startsWith("lv")&&topOf(st.res).includes(myIdx)){SND.fan();confetti(130)}else confetti(60)}else if(d<0){SND.oops();setTimeout(()=>SND.grump(),900)}else SND.tock()}
 const phBug=()=>`<div class="phbug">${bugSvg("laugh")}</div>`;
 function tvPhone(st){const tv=st.tv||{},pn=k=>st.pl?.[k]?.n||"?",ttl=TITLES[tv.g]?`<div class="d" style="color:var(--gold);font-size:22px">${B(T[TITLES[tv.g]])}</div>`:"";
   const look=`<div class="wait" style="font-size:26px">${t("tv_look")}</div>`,turn=`<div class="res" style="font-size:44px;color:var(--gold)">${t("tv_your")}</div>`,others=`<p class="q">${esc(P(T.tv_turn.map(x=>x.replace("{n}",pn(tv.p)))))}</p>`;
