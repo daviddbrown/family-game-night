@@ -232,6 +232,43 @@ body.phone #top .ctl>button:not(#bSound),body.phone #sb,body.phone #gtitle{displ
 .col.hid .blk{height:12px}
 .col .av,.col .nm{transition:opacity .6s,transform .6s}
 
+/* new game entrance */
+#splash{position:fixed;inset:0;z-index:44;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:radial-gradient(circle,#c81e33,#4a0713 75%);animation:spOut .45s 2.5s ease-in both}
+#splash::before{content:"";position:absolute;width:220vmax;height:220vmax;background:repeating-conic-gradient(rgba(255,201,60,.2) 0 10deg,transparent 10deg 20deg);animation:spin 14s linear infinite}
+#splash .in{position:relative;text-align:center;font-family:var(--d);padding:20px}
+#splash .big{font-size:clamp(54px,11vw,200px);line-height:1.05;color:#fff;text-shadow:0 .05em 0 #7d0f20,0 0 .5em rgba(255,201,60,.7)}
+#splash .big i{font-style:normal;display:inline-block;white-space:pre;animation:drop .6s cubic-bezier(.2,1.7,.4,1) both;animation-delay:calc(.25s + var(--k)*.06s)}
+#splash .sm{font-size:clamp(24px,4vw,70px);color:var(--gold);animation:pop .5s 1.15s cubic-bezier(.2,1.6,.4,1) both}
+#splash .em{font-size:clamp(40px,6vw,100px);animation:pop .5s .05s both}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drop{from{transform:translateY(-90vh) rotate(-25deg)}}
+@keyframes spOut{to{transform:translateY(-105%)}}
+.nrow.fly{animation:fly .55s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--w,0s) + var(--k)*.13s)}
+@keyframes fly{from{transform:translateX(var(--fx));opacity:0}}
+/* avatars bob in time with the theme (one beat = .42s) */
+.dance .nrow .av{animation:bob .84s ease-in-out infinite;animation-delay:calc(var(--k)*-.21s)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-7deg)}25%,75%{transform:translateY(-6px)}50%{transform:translateY(0) rotate(7deg)}}
+
+/* tie breaker: don't wake Santa */
+.tb.still{animation:none}
+.tb{align-items:center;text-align:center;gap:clamp(8px,1.6vh,18px)}
+.tb h1{font-size:clamp(32px,4.2vw,76px);margin:0}.tb h1 small{display:block;font-size:.42em;color:var(--mute)}
+.tbp{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tbp span.p{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;border:3px solid var(--line);background:var(--card);font-weight:700;font-size:clamp(18px,1.6vw,28px)}
+.tbp span.p.now{border-color:var(--gold);transform:scale(1.1);box-shadow:0 0 30px rgba(255,201,60,.5)}
+.tbp span.p.out{opacity:.4;filter:grayscale(1)}
+.tbs{position:relative;font-size:clamp(76px,16vh,190px);line-height:1.1}
+.tbs .f{display:inline-block;rotate:-78deg;filter:brightness(.72);animation:snore 2.6s ease-in-out infinite}
+.tbs .z{position:absolute;left:72%;top:-6%;font-size:.36em;white-space:nowrap;animation:twk 1.3s ease-in-out infinite alternate}
+.tbs.stir .f{animation:shk .35s 2}.tbs.up .f{rotate:0deg;filter:none;animation:gjump .45s 3}
+@keyframes snore{50%{transform:scale(1.06) rotate(3deg)}}
+.tbm{font-family:var(--d);font-size:clamp(24px,2.6vw,48px);min-height:1.5em;color:var(--gold)}
+.tbg{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:clamp(8px,1vw,16px);width:min(100%,1100px)}
+.tbg button{font-size:clamp(38px,8vh,84px);line-height:1;padding:10px 0;min-height:clamp(70px,13vh,130px);border-radius:22px}
+.tbg button:disabled{opacity:1}.tbg button.op{background:transparent;border-style:dashed}
+.tbg button.sus{animation:gshake .7s ease both}.tbg button.bad{background:var(--red);border-color:#fff}
+@media (max-width:800px){.tbg{grid-template-columns:repeat(4,minmax(0,1fr))}.tbg button{min-height:62px;font-size:36px}.tb .hint{font-size:14px;line-height:1.35}.tbs{font-size:76px}.tbm{font-size:20px}.tbp span.p{padding:4px 12px 4px 4px;font-size:16px}}
+
 /* setup */
 .st{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(12px,2vw,28px);flex:1;align-items:start}
 .stn{display:flex;flex-direction:column;gap:6px;position:sticky;top:10px}
@@ -2888,6 +2925,10 @@ n_title:["Who's playing tonight?","오늘 누가 하나요?"],n_sub:["Type each 
 got:["Got it!","알겠어요!"],yes:["Yes","네"],no:["No, go back","아니요"],
 c_new:["Start a new game? Everyone's score goes back to 0.","새 게임을 시작할까요? 모든 점수가 0이 돼요."],c_reset:["Reset all scores to 0?","모든 점수를 0으로 할까요?"],c_all:["Erase everything and start over with the samples?","모두 지우고 처음 상태로 돌아갈까요?"],
 end_q:["Finish the game and see who won?","게임을 끝내고 우승자를 볼까요?"],pod_new:["Start a new game","새 게임 시작"],
+sp_big:["GAME TIME!","게임 시작!"],mus_on:["Music on","음악 켜짐"],mus_off:["Music off","음악 꺼짐"],
+tie_k:["It's a tie for first!","공동 1등이에요!"],tie_go:["Play the tie breaker","결승전으로 정하기"],tie_sh:["Share the crown","공동 우승"],cochamp:["Champions of the night","오늘의 공동 챔피언"],
+tb_t:["Don't wake Santa!","산타를 깨우지 마세요!"],tb_tc:["Don't wake Grandpa!","할아버지를 깨우지 마세요!"],tb_s:["Take turns opening a present. Wake him up and you're out. Last one left wins!","차례대로 선물을 여세요. 깨우면 탈락! 마지막까지 남으면 우승!"],
+tb_turn:["{n}, pick a present!","{n}, 선물을 고르세요!"],tb_ok:["Phew… still asleep!","휴… 아직 자요!"],tb_bad:["HE'S AWAKE! {n} is out!","깼다! {n} 탈락!"],
 };
 const HOW={
 ladder:[["Pick a saved ladder, or make a new one.","저장된 사다리를 고르거나 새로 만드세요."],["Each player picks a starting lane, then may add one extra rung (or skip).","각자 출발할 줄을 고르고, 가로줄 하나를 추가하거나 건너뛰어요."],["Press Go! Every surprise stop pops open on the way down, and the bottom holds the grand prize.","출발! 내려가는 길에 깜짝 칸이 열리고, 맨 아래에 최종 상품이 있어요."]],
@@ -2896,7 +2937,7 @@ trivia:[["Read the question out loud.","문제를 소리 내어 읽어 주세요
 pixel:[["The whole screen fills with tiny pixels. One by one they change into a picture.","화면이 작은 픽셀로 가득 차고, 하나씩 바뀌면서 그림이 나타나요."],["Shout your guess, or tap it on your phone. Tap a wrong one on the TV to cross it out.","정답을 외치거나 폰으로 고르세요. 틀린 건 TV에서 눌러 지워요."],["The sooner you get it, the more points! Phone answers score themselves.","빨리 맞힐수록 점수가 커요! 폰으로 낸 답은 자동으로 채점돼요."]],
 charades:[["One person acts. Only they tap the card to see the word.","한 사람이 설명해요. 그 사람만 카드를 눌러 단어를 봐요."],["Press Start and act it out. No talking!","'시작'을 누르고 몸으로 표현해요. 말하면 안 돼요!"],["Whoever guesses first: tap their name for 1 point.","먼저 맞힌 사람 이름을 누르면 1점!"]],
 live:[["Pick a game at the top, then press Start round.","위에서 게임을 고르고 '라운드 시작'을 누르세요."],["Everyone answers secretly: on their phone (scan the code), or by tapping their name on this screen.","모두 몰래 답해요: 폰으로(코드 스캔) 또는 이 화면에서 내 이름을 눌러서."],["When everyone has a ✓, press Reveal!","모두 ✓ 표시가 되면 '공개!'를 누르세요."]],
-podium:[["Press Reveal the winners.","'우승자 발표'를 누르세요."],["Places appear from last to first.","꼴찌부터 1등까지 차례로 공개돼요."],["Then start a new game, or go Home.","그다음 새 게임을 시작하거나 처음으로 가요."]]};
+podium:[["Press Reveal the winners.","'우승자 발표'를 누르세요."],["Places appear from last to first.","꼴찌부터 1등까지 차례로 공개돼요."],["If first place is a tie, play the quick tie breaker or share the crown.","1등이 동점이면 짧은 결승전을 하거나 공동 우승을 하세요."],["Then start a new game, or go Home.","그다음 새 게임을 시작하거나 처음으로 가요."]]};
 const LG={
 auction:{n:["Secret auction","비밀 경매"],d:["Everyone starts with 20 coins. Bid secretly. Highest bid wins the points and pays the coins. A tie wins nothing.","모두 코인 20개로 시작. 몰래 입찰! 최고가가 점수를 얻고 코인을 냅니다. 동점이면 무효."]},
 minority:{n:["Minority wins","소수가 이긴다"],d:["Pick a side. Everyone on the smaller side scores 2.","둘 중 하나! 더 적은 쪽을 고른 사람이 2점."]},
@@ -2928,7 +2969,7 @@ const main=p=>S.lang==="en"?(p[0]||p[1]):(p[1]||p[0]);
 /* ---------- state ---------- */
 function defS(){const st={v:3,lang:"both",players:["Player 1","Player 2","Player 3","Player 4","Player 5"].map((n,i)=>({n,c:PAL[i]})),
   prizes:["Gift card 상품권","Chocolate 초콜릿","₩10,000","Lottery ticket 복권","Face masks 마스크팩"],scores:[0,0,0,0,0],
-  qs:clone(DQS),words:clone(DWORDS),mins:clone(DMIN),sound:true,voice:false,night:false,theme:"holiday",sbOn:false,seen:{},ladders:null,
+  qs:clone(DQS),words:clone(DWORDS),mins:clone(DMIN),sound:true,music:true,voice:false,night:false,theme:"holiday",sbOn:false,seen:{},ladders:null,
   lad:null,wsrc:"players",wlist:"",wout:[],wrm:false,qord:[],qi:0,tsec:20,word:[],wi:0,csec:60,
   H:{g:null,r:0,ph:"idle",i:0,lot:0,co:{},res:[],msg:["",""],loc:{},last:null,liar:null,t:0}};
   return st}
@@ -2975,7 +3016,8 @@ function mix(){const a=ac();if(!a)return null;if(MIX&&MIX.a===a)return MIX;
   const wet=a.createGain();wet.gain.value=.3;rev.connect(wet);wet.connect(master);
   NZ=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const z=NZ.getChannelData(0);for(let i=0;i<z.length;i++)z[i]=Math.random()*2-1;
   return MIX={a,master,rev}}
-function send(node,rv){node.connect(MIX.master);if(rv){const g=MIX.a.createGain();g.gain.value=rv;node.connect(g);g.connect(MIX.rev)}}
+let BUS=null; /* while set, notes go to the theme song's own volume control so it can be stopped */
+function send(node,rv){if(BUS){node.connect(BUS);return}node.connect(MIX.master);if(rv){const g=MIX.a.createGain();g.gain.value=rv;node.connect(g);g.connect(MIX.rev)}}
 /* one note. env "pluck" decays at once; "sus" holds then fades (brass, pads) */
 function osc(f,d,{type="sine",v=.2,at=0,att=.005,slide=0,lp=0,lpEnd=0,det=0,rv=.5,env="pluck",vib=0}={}){const m=mix();if(!m)return;const a=m.a,t0=a.currentTime+at;
   const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(det)o.detune.value=det;if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+d);
@@ -3008,6 +3050,23 @@ function intro(){const B=.4,E=.2,T=.4;
     .forEach(([f,s,l])=>{brass(f,l*E*.9,T+s*E,.1);osc(f,l*E*.8,{type:"square",v:.025,at:T+s*E,att:.005,lp:f*3,rv:.3})});
   const F=T+24*E;kick(F);crash(F,.22);brass(C6,1.6,F,.13);[130.8,261.6,329.6,392,523.3].forEach(f=>brass(f,1.6,F,.06));
   [1568,2093,2637,3136].forEach((f,i)=>bell(f,F+.08+i*.06,.05,1.2))}
+/* original looping theme for the "who's playing" screen: 8 bars, scheduled one bar at a time */
+const mf=n=>440*2**((n-69)/12);
+const TH_M=[[67,0,72,76,0,72,67,0],[69,0,72,76,0,74,72,0],[69,0,72,77,0,76,74,72],[74,0,71,67,0,69,71,0],[76,76,0,76,0,74,72,0],[72,72,0,72,0,71,69,0],[77,0,76,74,71,0,74,0],[72,0,67,0,72,0,0,0]];
+const TH_C=[[48,64,67,72],[45,64,69,72],[41,65,69,72],[43,62,67,71],[48,64,67,72],[45,64,69,72],[43,65,67,71],[48,64,67,72]];
+const TH_E=.21;let thT=0,thBus=null,thN=0,thAt=0;
+function thBar(n,at){const b=n%8,full=n>=8,C=TH_C[b],fill=b===7;
+  for(let j=0;j<8;j++){const t=at+j*TH_E,m=TH_M[b][j];
+    if(m){mar(mf(m+12),t,.13);if(full)brass(mf(m),TH_E*.9,t,.07)}
+    if(j%2===0)bass(mf(C[0]-(j%4?5:0)),t,TH_E*1.5);else C.slice(1).forEach(c=>osc(mf(c),.12,{type:"triangle",v:.05,at:t}));
+    if(FEST())noise(.09,{v:j%2?.05:.09,at:t,f:6500});else hat(t,j%2?.03:.05)}
+  kick(at);kick(at+4*TH_E);if(fill)[240,210,180,150].forEach((f,k)=>tom(f,at+(4+k)*TH_E));else{snare(at+2*TH_E,.11);snare(at+6*TH_E,.11)}
+  if(full&&b%4===0)crash(at,.08)}
+function thTick(){if(!AC||!thBus||AC.state!=="running"||document.hidden)return;const now=AC.currentTime;if(thAt<now+.03)thAt=now+.06;
+  while(thAt<now+.9){BUS=thBus;try{thBar(thN,thAt-now)}finally{BUS=null}thN++;thAt+=8*TH_E}}
+function themeStart(delay=0){if(thBus||!S.music)return;const m=mix();if(!m)return;const g=m.a.createGain(),w=m.a.createGain();g.gain.value=.62;w.gain.value=.22;g.connect(m.master);g.connect(w);w.connect(m.rev);
+  thBus=g;thN=0;thAt=m.a.currentTime+Math.max(.06,delay);thT=setInterval(thTick,200);thTick()}
+function themeStop(){clearInterval(thT);const g=thBus;thBus=null;if(!g)return;const n=AC.currentTime;g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+.25);setTimeout(()=>g.disconnect(),400)}
 const PENT=[1046.5,1174.7,1318.5,1568,1760,2093,2349.3];
 const SND={
 tick:()=>{const f=PENT[Math.random()*PENT.length|0];osc(f,.12,{type:"triangle",v:.15,att:.001,rv:.25});osc(f*2,.04,{v:.04,att:.001,rv:0})},
@@ -3074,7 +3133,7 @@ const inProgress=()=>S.night||S.scores.some(x=>x);
 function newNight(){S.scores=S.scores.map(()=>0);S.lad=null;S.wout=[];S.H=defS().H;S.night=true;save()}
 let view="home";
 function go(v){if(location.hash!=="#"+v)location.hash=v;else route()}
-function route(){const pv=view;let h=location.hash.slice(1);const jm=/^play-([A-Za-z]{4})$/.exec(h);if(jm){joinCode=jm[1].toUpperCase();h="play"}view=VIEWS.includes(h)?h:"home";if(view==="live")wasHost=true;if(PEERMODE){if(view==="live")netHost();else if(view==="play"&&joinCode)netJoin(joinCode)}stopTimers();document.body.classList.toggle("phone",view==="play");
+function route(){const pv=view;let h=location.hash.slice(1);const jm=/^play-([A-Za-z]{4})$/.exec(h);if(jm){joinCode=jm[1].toUpperCase();h="play"}view=VIEWS.includes(h)?h:"home";if(view==="live")wasHost=true;if(PEERMODE){if(view==="live")netHost();else if(view==="play"&&joinCode)netJoin(joinCode)}stopTimers();$("splash")?.remove();if(view!=="new")themeStop();if(view==="podium"&&pv!=="podium")podReset();else if(view!=="podium")podTok++;nwIn=view==="new"&&pv!=="new"&&nstep===1;document.body.classList.toggle("phone",view==="play");
   if(view==="ladder"&&pv!=="ladder")lstage=ladNext||"pick";ladNext=null;
   const titles=TITLES;
   $("gtitle").innerHTML=titles[view]?(S.lang==="both"?esc(T[titles[view]][1])+"<small>"+esc(T[titles[view]][0])+"</small>":esc(tp(titles[view]))):"";
@@ -3106,22 +3165,29 @@ R.home=()=>{const prog=inProgress();
   $("hend")&&($("hend").onclick=()=>go("podium"))};
 
 /* ---------- new game: step 1 who's playing, step 2 pick a game ---------- */
-let nstep=1;
+let nstep=1,nwIn=false,nwAdd=-1;
+/* big entrance: title drops in, then the player rows fly on while the theme starts */
+function splash(){if(RM.matches){themeStart(.8);return 0}const el=document.createElement("div");el.id="splash";const w=main(T.sp_big);
+  el.innerHTML=`<div class="in"><div class="em">${FEST()?"🎄🎁🎅":"🎲🏆🎉"}</div><div class="big">${[...w].map((c,k)=>`<i style="--k:${k}">${esc(c)}</i>`).join("")}</div>${S.lang==="both"?`<div class="sm">${esc(T.sp_big[0])}</div>`:""}</div>`;
+  const done=()=>el.remove();el.onclick=done;el.onanimationend=e=>{if(e.target===el&&e.animationName==="spOut")done()};document.body.append(el);
+  SND.drum(1.1);setTimeout(()=>{if(el.isConnected){SND.fan();confetti(160)}},1150);themeStart(2.5);return 2.6}
 R.new=()=>{const dots=`<div class="dots"><i class="${nstep===1?"on":""}"></i><i class="${nstep===2?"on":""}"></i></div>`;
   if(nstep===2){$("view").innerHTML=`<div class="v wiz" style="max-width:1400px">${dots}<h1>${t("pick_first")}</h1><p class="wsub">${esc(tp("pick_hint"))}</p>${gamesGrid()}</div>`;return}
-  $("view").innerHTML=`<div class="v wiz">${dots}<h1>${t("n_title")}</h1><p class="wsub">${esc(tp("n_sub"))}</p>
-  <div class="plist" id="plist">${S.players.map((p,i)=>`<div class="nrow" style="--c:${col(i)}"><button class="av" data-col="${i}" style="--c:${col(i)}" aria-label="colour">${ini(nm(i))}</button><input type="text" id="pn${i}" data-pn="${i}" maxlength="24" value="${esc(/^Player \d+$/.test(p.n)?"":p.n)}" placeholder="${esc(nm(i))}"><button class="x" data-delp="${i}" ${N()<=2?"disabled":""} aria-label="${esc(tp("del"))}">×</button></div>`).join("")}</div>
+  const ent=nwIn;nwIn=false;const wait=ent?splash():0;if(!ent)themeStart();
+  $("view").innerHTML=`<div class="v wiz dance">${dots}<h1>${t("n_title")}</h1><p class="wsub">${esc(tp("n_sub"))}</p><div><button id="nmus" aria-pressed="${!!S.music}">🎵 ${t(S.music?"mus_on":"mus_off")}</button></div>
+  <div class="plist" id="plist">${S.players.map((p,i)=>`<div class="nrow${ent||i===nwAdd?" fly":""}" style="--c:${col(i)};--k:${ent?i:0};--w:${wait}s;--fx:${i%2?"":"-"}110vw"><button class="av" data-col="${i}" style="--c:${col(i)};--k:${i}" aria-label="colour">${ini(nm(i))}</button><input type="text" id="pn${i}" data-pn="${i}" maxlength="24" value="${esc(/^Player \d+$/.test(p.n)?"":p.n)}" placeholder="${esc(nm(i))}"><button class="x" data-delp="${i}" ${N()<=2?"disabled":""} aria-label="${esc(tp("del"))}">×</button></div>`).join("")}</div>
   <div><button class="gold big" id="naddp" ${N()>=8?"disabled":""}>+ ${t("s_addp")}</button></div>
   <div class="bar gobar"><button class="pri big xl" id="ngo">${t("n_go")}</button></div></div>`;
-  const pl=$("plist");
+  nwAdd=-1;const pl=$("plist");
+  $("nmus").onclick=()=>{S.music=!S.music;save();if(S.music)themeStart();else themeStop();$("nmus").setAttribute("aria-pressed",S.music);$("nmus").innerHTML="🎵 "+t(S.music?"mus_on":"mus_off")};
   pl.oninput=e=>{const x=e.target;if(x.dataset.pn!=null){S.players[+x.dataset.pn].n=x.value;save();const a=x.parentNode.querySelector(".av");if(a)a.innerHTML=ini(nm(+x.dataset.pn))}};
   pl.onclick=e=>{const b=e.target.closest("button");if(!b)return;
     if(b.dataset.col!=null){const p=S.players[+b.dataset.col];p.c=PAL[(PAL.indexOf(p.c)+1)%PAL.length];save();SND.sparkle();R.new();return}
     if(b.dataset.delp!=null&&N()>2){const i=+b.dataset.delp;S.players.splice(i,1);S.scores.splice(i,1);S.lad=null;save();SND.leave();R.new()}};
   pl.onchange=e=>{const x=e.target;if(x.dataset.pn!=null&&x.value.trim())SND.name()};
   pl.onkeydown=e=>{const x=e.target;if(e.key==="Enter"&&x.dataset.pn!=null){e.preventDefault();const nx=$("pn"+(+x.dataset.pn+1));if(nx)nx.focus();else x.blur()}};
-  $("naddp").onclick=()=>{if(N()>=8)return;const used=S.players.map(p=>p.c);S.players.push({n:"",c:PAL.find(c=>!used.includes(c))||PAL[0]});S.scores.push(0);S.lad=null;save();ac();SND.join();R.new();$("pn"+(N()-1))?.focus()};
-  $("ngo").onclick=()=>{newNight();nstep=2;ac();SND.intro();R.new()}};
+  $("naddp").onclick=()=>{if(N()>=8)return;const used=S.players.map(p=>p.c);S.players.push({n:"",c:PAL.find(c=>!used.includes(c))||PAL[0]});S.scores.push(0);S.lad=null;save();ac();SND.join();nwAdd=N()-1;R.new();$("pn"+(N()-1))?.focus()};
+  $("ngo").onclick=()=>{newNight();nstep=2;ac();themeStop();SND.intro();R.new()}};
 $("view").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){ac();SND.whoosh();go(b.dataset.go)}});
 
 /* ---------- ladder ---------- */
@@ -3625,16 +3691,52 @@ function phoneClick(e){const b=e.target.closest("button");if(!b)return;ac();
   const st=hostState();if(!st||st.ph!=="ask")return;padClick(e,v=>{myAns={r:st.r,v};SND.coin();pushPresence();renderPhone()})}
 
 /* ---------- podium ---------- */
-R.podium=()=>{const order=S.players.map((_,i)=>i).sort((a,b)=>S.scores[b]-S.scores[a]);const rank=i=>1+S.scores.filter(s=>s>S.scores[i]).length;
-  const arr=order.slice(0,Math.min(N(),5));const vis=[3,1,0,2,4].filter(k=>k<arr.length).map(k=>arr[k]);const mx=Math.max(1,...S.scores);
-  $("view").innerHTML=`<div class="v board"><div class="pod" id="pod">${vis.map(i=>{const r=rank(i),hgt=r===1?44:r===2?34:r===3?26:18;return`<div class="col hid" data-r="${r}" style="--c:${r===1?"#ffc93c":r===2?"#cfd5de":r===3?"#d9894a":col(i)};--h:${hgt}vh">${av(i)}<div class="nm">${esc(nm(i))}</div><div class="blk"><b>${r}</b><span>${S.scores[i]} ${esc(pick(T.pts))}</span></div></div>`}).join("")}</div>
-  ${N()>5?`<p class="hint">${order.slice(5).map(i=>`${rank(i)}. ${esc(nm(i))} (${S.scores[i]})`).join(" · ")}</p>`:""}
-  <div class="bar" id="pbar"><button class="gold big xl" id="prev">${t("pod_rev")}</button></div>
-  <div class="bar" id="pafter" hidden><button class="pri big" id="pnew">${t("pod_new")}</button><button class="big" data-go="home">${t("home")}</button></div></div>`;
-  $("pnew").onclick=()=>{nstep=1;go("new")};
-  $("prev").onclick=async()=>{ac();$("prev").disabled=true;const cols=[...document.querySelectorAll(".col")].sort((a,b)=>b.dataset.r-a.dataset.r);
-    for(const c of cols){const r=+c.dataset.r;SND.drum(r===1?2:.8);await new Promise(z=>setTimeout(z,r===1?2100:900));if(view!=="podium")return;c.classList.remove("hid");if(r===1){const w=order[0];banner(t("champ"),nm(w),`${S.scores[w]} ${esc(pick(T.pts))}`,6000);say([`The champion of the night is ${nm(w)}!`,`오늘의 챔피언은 ${nm(w)}!`])}else SND.ding()}
-    S.night=false;save();$("pbar").hidden=true;$("pafter").hidden=false;$("pafter").scrollIntoView({behavior:"smooth",block:"end"})}};
+/* podPh: ready -> run -> (tie -> game) -> done. podTB holds the tied players in finishing order once the tie breaker is over */
+let podPh="ready",podTB=null,podTok=0,tb=null;
+function podReset(){podPh="ready";podTB=null;podTok++;tb=null}
+const podTied=()=>{const m=Math.max(...S.scores);return S.scores.map((s,i)=>s===m?i:-1).filter(i=>i>=0)};
+const podNames=a=>a.map(nm).join(" & ");
+function podWin(ws){podPh="done";S.night=false;save();const one=ws.length===1;
+  banner(t(one?"champ":"cochamp"),podNames(ws),`${S.scores[ws[0]]} ${esc(pick(T.pts))}`,6500);if(ws.length>2)$("banT").style.fontSize="clamp(34px,5vw,90px)";
+  say(one?[`The champion of the night is ${nm(ws[0])}!`,`오늘의 챔피언은 ${nm(ws[0])}!`]:[`The champions are ${ws.map(nm).join(" and ")}!`,`오늘의 공동 챔피언은 ${ws.map(nm).join(", ")}!`])}
+R.podium=()=>{if(podPh==="game"&&tb){tbDraw();return}if(podPh==="run"){podPh="ready";podTok++}
+  const rank=i=>1+S.scores.filter(s=>s>S.scores[i]).length+(podTB?.includes(i)?podTB.indexOf(i):0);
+  const order=S.players.map((_,i)=>i).sort((a,b)=>rank(a)-rank(b)),open=podPh!=="ready",tied=podTied();
+  const arr=order.slice(0,Math.min(N(),5));const vis=[3,1,0,2,4].filter(k=>k<arr.length).map(k=>arr[k]);
+  $("view").innerHTML=`<div class="v board"><div class="pod" id="pod">${vis.map(i=>{const r=rank(i),hgt=r===1?44:r===2?34:r===3?26:18;return`<div class="col${open?"":" hid"}" data-r="${r}" style="--c:${r===1?"#ffc93c":r===2?"#cfd5de":r===3?"#d9894a":col(i)};--h:${podPh==="tie"?hgt*.72:hgt}vh">${av(i)}<div class="nm">${esc(nm(i))}</div><div class="blk"><b>${r}</b><span>${S.scores[i]} ${esc(pick(T.pts))}</span></div></div>`}).join("")}</div>
+  ${N()>5?`<p class="hint" id="prest" ${open?"":"hidden"}>${order.slice(5).map(i=>`${rank(i)}. ${esc(nm(i))} (${S.scores[i]})`).join(" · ")}</p>`:""}
+  ${podPh==="tie"?`<div class="tbm" style="text-align:center">🤝 ${esc(tp("tie_k"))}</div>`:""}
+  <div class="bar" id="pbar">${podPh==="ready"?`<button class="gold big xl" id="prev">${t("pod_rev")}</button>`:podPh==="tie"?`<button class="pri big xl" id="ptb">${t("tie_go")}</button><button class="big" id="psh">${t("tie_sh")}</button>`:`<button class="pri big" id="pnew">${t("pod_new")}</button><button class="big" data-go="home">${t("home")}</button>`}</div></div>`;
+  $("pnew")&&($("pnew").onclick=()=>{nstep=1;go("new")});
+  $("psh")&&($("psh").onclick=()=>{ac();podWin(tied);R.podium()});
+  $("ptb")&&($("ptb").onclick=()=>{ac();SND.start();tbStart(tied)});
+  $("prev")&&($("prev").onclick=async()=>{ac();$("prev").disabled=true;podPh="run";const tok=++podTok;const cols=[...document.querySelectorAll(".col")].sort((a,b)=>b.dataset.r-a.dataset.r);
+    /* everyone who shares a place is revealed together */
+    for(const r of [...new Set(cols.map(c=>+c.dataset.r))]){SND.drum(r===1?2:.8);await new Promise(z=>setTimeout(z,r===1?2100:900));if(view!=="podium"||tok!==podTok)return;
+      cols.filter(c=>+c.dataset.r===r).forEach(c=>c.classList.remove("hid"));if(r>1)SND.ding()}
+    if($("prest"))$("prest").hidden=false;
+    if(tied.length>1){podPh="tie";SND.fan();confetti(80);say(["It's a tie for first place!","공동 1등이에요!"])}else podWin(tied);
+    await new Promise(z=>setTimeout(z,1300));if(view==="podium"&&tok===podTok)R.podium()})};
+
+/* ---------- tie breaker: tied players take turns opening presents; one of them wakes Santa and that player is out ---------- */
+const TBOK=["🍪","🍬","🧦","🧸","🍫","🔔","🧣","🍭","🕯️","🥛"];
+function tbStart(players){podPh="game";tb={all:players.slice(),alive:shuffle(players),out:[],turn:0};tbRound()}
+/* the number of presents is a multiple of the players left, so everyone has the same chance of waking him */
+function tbRound(){const n=tb.alive.length,c=n*Math.max(1,Math.round(8/n));tb.box=Array.from({length:c},()=>null);tb.bad=Math.random()*c|0;tb.st="ask";tb.sus=-1;tbDraw()}
+function tbDraw(){const n=tb.box.length,p=tb.alive[tb.turn],fest=FEST(),up=tb.st==="bad",who=x=>x.map(w=>w.replace("{n}",nm(p))),ti=T[fest?"tb_t":"tb_tc"];
+  $("view").innerHTML=`<div class="v board tb${tb.seen?" still":""}"><h1>${esc(main(ti))}${S.lang==="both"?`<small>${esc(ti[0])}</small>`:""}</h1><p class="hint" style="margin:0">${esc(tp("tb_s"))}</p>
+  <div class="tbp">${tb.all.map(i=>`<span class="p${tb.out.includes(i)?" out":i===p?" now":""}">${av(i)}${esc(nm(i))}</span>`).join("")}</div>
+  <div class="tbs ${up?"up":tb.st==="ok"?"stir":""}"><span class="f">${fest?"🎅":"👴"}</span><span class="z">${up?"❗❗":"💤"}</span></div>
+  <div class="tbm" aria-live="polite">${esc(P(up?who(T.tb_bad):tb.st==="ok"?T.tb_ok:who(T.tb_turn)))}</div>
+  <div class="tbg" style="--c:${n>8?Math.ceil(n/2):Math.min(n,n===8?4:n)}">${tb.box.map((b,k)=>`<button data-tb="${k}" class="${b?"op":""}${b&&k===tb.bad?" bad":""}${tb.sus===k?" sus":""}" ${b||tb.st!=="ask"?"disabled":""} aria-label="${k+1}">${b||"🎁"}</button>`).join("")}</div></div>`;
+  tb.seen=1;$("view").querySelector(".tbg").onclick=e=>{const b=e.target.closest("[data-tb]");if(b&&tb?.st==="ask")tbPick(+b.dataset.tb)}}
+async function tbPick(k){if(tb.box[k])return;const G=tb,tok=podTok,nap=ms=>new Promise(z=>setTimeout(z,ms)),live=()=>tb===G&&view==="podium"&&tok===podTok;
+  ac();G.st="sus";G.sus=k;tbDraw();SND.drum(.7);await nap(800);if(!live())return;G.sus=-1;
+  if(k!==G.bad){G.st="ok";G.box[k]=TBOK[Math.random()*TBOK.length|0];SND.ding();tbDraw();await nap(1100);if(!live())return;G.turn=(G.turn+1)%G.alive.length;G.st="ask";tbDraw();return}
+  const p=G.alive[G.turn];G.st="bad";G.box[k]="⏰";SND.oops();SND.buzz();tbDraw();say([`${nm(p)} is out!`,`${nm(p)} 탈락!`]);await nap(2600);if(!live())return;
+  G.out.unshift(p);G.alive.splice(G.turn,1);if(G.turn>=G.alive.length)G.turn=0;
+  if(G.alive.length>1){tbRound();return}
+  podTB=[G.alive[0],...G.out];tb=null;podWin([podTB[0]]);R.podium()}
 
 /* ---------- setup ---------- */
 let stab="players";
@@ -3691,7 +3793,7 @@ document.querySelector(".seg").onclick=e=>{const b=e.target.closest("[data-l]");
 $("logo").onclick=()=>go("home");$("bHome").onclick=()=>{ac();SND.whoosh();go("home")};$("bSet").onclick=()=>go("setup");
 $("bHelp").onclick=()=>help(view);$("bScore").onclick=()=>{S.sbOn=!S.sbOn;save();renderSB()};$("bEnd").onclick=()=>ask("end_q",()=>go("podium"));
 $("mod").onclick=e=>{if(e.target.id==="mod")modHide()};
-$("bSound").onclick=()=>{S.sound=!S.sound;save();applyLang();if(S.sound){ac();SND.ding()}};
+$("bSound").onclick=()=>{S.sound=!S.sound;save();applyLang();if(S.sound){ac();SND.ding();if(view==="new"&&nstep===1)themeStart(.5)}else themeStop()};
 $("bVoice").onclick=()=>{S.voice=!S.voice;save();applyLang();if(S.voice)say(["Announcer on","안내 음성 켜짐"])};
 $("bFull").onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="Escape"){$("ban").hidden=true;$("mod").hidden=true}
