@@ -188,6 +188,9 @@ button.tile:hover{border-color:var(--gold)}
 .join{display:flex;flex-direction:column;gap:12px}
 .qr{background:#fff;border-radius:18px;padding:12px;width:min(100%,240px);margin:0 auto}
 .qr svg{display:block;width:100%;height:auto}
+#joinPop .qr{width:min(100%,340px,42vh)}
+body:has(#mod:not([hidden]) #joinPop) #join .qr{visibility:hidden}
+@media(max-height:860px){#joinPop{gap:8px}#joinPop .qr{width:min(100%,30vh)}#joinPop .url{display:none}}
 .join h3{margin:0;font-size:clamp(22px,1.8vw,30px);text-align:center}
 .join ol{margin:0;padding-left:1.3em;color:var(--mute);font-size:15px}
 .url{font-size:12px;color:var(--mute);text-align:center;overflow-wrap:anywhere}
@@ -411,7 +414,8 @@ body{font-size:18px}
 .hw li small.al{font-size:.75em;font-weight:400}
 #mod .in{width:min(680px,100%)}
 body.phone #bEnd,body.phone #bHelp{display:none}
-@media(max-width:1250px){.ctl .lb{display:none}}
+@media(max-width:1400px){.ctl .lb{display:none}}
+@media(max-width:700px){#bJoin span{display:none}}
 @media(max-width:700px){#top{flex-wrap:wrap;gap:8px}.ctl{flex:1;flex-wrap:wrap;justify-content:flex-end}#bFull{display:none}.seg button{font-size:13px;white-space:nowrap}#bHome{font-size:17px;padding:6px 12px 6px 10px}#bHome small{display:none}#bEnd span{display:none}.startbtn{flex-direction:column;text-align:center}}
 @media(max-width:1100px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.lwrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.wwrap,.cwrap{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}.stn{position:static;flex-direction:row;flex-wrap:wrap}.qe .two{grid-template-columns:minmax(0,1fr)}.qe .oo{grid-template-columns:auto minmax(0,1fr)}.qe .oo input.ko{grid-column:2}}
@@ -563,6 +567,7 @@ body:has(#pxc) #lights i{animation:none!important}
   <div id="gtitle"></div>
   <div class="ctl">
     <div class="seg" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="ko">한국어</button><button data-l="both">둘 다 · Both</button></div>
+    <button id="bJoin" class="navb" aria-label="Join with phones"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v3M14 21h3M21 21v-.01"/></svg><span data-ib="joinBtn">폰으로 참여하기</span></button>
     <button id="bHelp" class="navb" hidden><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span class="lb" data-ib="help">게임 방법</span></button>
     <button id="bScore" class="navb" hidden aria-label="Scores"><svg class="ico" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6M3 20h18"/></svg><span class="lb" data-ib="scores">점수</span></button>
     <button id="bEnd" class="navb end" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/></svg><span data-ib="end">게임 끝내기</span></button>
@@ -3293,7 +3298,7 @@ function newNight(){clearMarks();S.scores=S.scores.map(()=>0);S.lad=null;S.wout=
 function dropPlayer(i){S.players.splice(i,1);S.scores.splice(i,1);S.lad=null;S.H=freshH();clearMarks();save()}
 let view="home";
 function go(v){if(location.hash!=="#"+v)location.hash=v;else route()}
-function route(){const pv=view;let h=location.hash.slice(1);const jm=/^play-([A-Za-z]{4})$/.exec(h);if(jm){joinCode=jm[1].toUpperCase();h="play"}view=VIEWS.includes(h)?h:"home";if(view==="live"){wasHost=true;try{sessionStorage.setItem("fgn26host","1")}catch(e){}}if(PEERMODE){if(view==="live"||(wasHost&&view!=="play"))netHost();else if(view==="play"&&joinCode)netJoin(joinCode)}stopTimers();$("splash")?.remove();if(view==="podium"&&pv!=="podium")podReset();else if(view!=="podium")podTok++;nwIn=view==="new"&&pv!=="new"&&nstep===1;document.body.classList.toggle("phone",view==="play");
+function route(){const pv=view;let h=location.hash.slice(1);const jm=/^play-([A-Za-z]{4})$/.exec(h);if(jm){joinCode=jm[1].toUpperCase();h="play"}view=VIEWS.includes(h)?h:"home";if(view==="live")beHost();if(PEERMODE){if(view==="live"||(wasHost&&view!=="play"))netHost();else if(view==="play"&&joinCode)netJoin(joinCode)}stopTimers();$("splash")?.remove();if(view==="podium"&&pv!=="podium")podReset();else if(view!=="podium")podTok++;nwIn=view==="new"&&pv!=="new"&&nstep===1;document.body.classList.toggle("phone",view==="play");
   if(pv!==view){humHide();$("ban").hidden=true;$("gnext")?.closest("#gift")&&giftClose();if(!["home","new"].includes(view))themeStop()}
   if(view==="ladder"&&pv!=="ladder")lstage=ladNext||"pick";ladNext=null;
   const titles=TITLES;
@@ -3321,8 +3326,9 @@ R.home=()=>{const prog=inProgress();
     :`<button class="startbtn pri" id="hnew"><span class="pl">▶</span><span><b>${B(T.start_new)}</b><small>${esc(tp("start_sub"))}</small></span></button>`;
   $("view").innerHTML=`<div class="v"><div class="hero sm"><div class="marq"><h1>${esc(main(T.title))}</h1><p>${S.lang==="both"?esc(T.title[0])+" · "+esc(T.sub[1]):esc(pick(T.sub))}</p></div></div>
   ${top}${secH("pick_game")}${gamesGrid()}
-  <div class="homebar"><button class="big" data-go="live">📱 ${t("phone_join")}</button><button class="big" id="hsong"></button></div></div>`;
+  <div class="homebar"><button class="big" id="hjoin">📱 ${t("phone_join")}</button><button class="big" id="hsong"></button></div></div>`;
   themeBtn();$("hsong").onclick=()=>{if(TH)themeStop();else if(!S.sound){S.sound=true;save();applyLang();SND.theme()}else SND.theme()};
+  $("hjoin").onclick=joinPop;
   $("hnew").onclick=()=>{nstep=1;ac();themeStop();if(inProgress())ask("c_new",()=>go("new"));else go("new")};
   $("hend")&&($("hend").onclick=()=>go("podium"))};
 
@@ -3720,7 +3726,7 @@ function onNet(){peers=room?room.peers():[];netAfter()}
 let hadPh=0,hadAns="",hadN=0;
 function netSounds(){const p=phoneCount();if(p>hadPh)SND.join();else if(p<hadPh)SND.leave();hadPh=p;if(view==="live")ansSounds()}
 function ansSounds(){const h=H(),n=h.ph==="ask"?Object.keys(answers()).length:0,k=h.g+h.r;if(k!==hadAns){hadAns=k;hadN=0}if(n>hadN){if(n>=N())SND.allin();else SND.locked()}hadN=n}
-function netAfter(){if(view==="live")renderLive();if(view==="play")renderPhone();if(wasHost&&view!=="play"){netSounds();tvActs();if(view==="pixel"&&pxPh==="run")for(const i in pxPhoneAns())if(pxStamp[i]==null)pxStamp[i]=pxLv}}
+function netAfter(){joinPopFill();if(view==="live")renderLive();if(view==="play")renderPhone();if(wasHost&&view!=="play"){netSounds();tvActs();if(view==="pixel"&&pxPh==="run")for(const i in pxPhoneAns())if(pxStamp[i]==null)pxStamp[i]=pxLv}}
 function hostCode(){let c="";try{c=localStorage.getItem("fgn26code")||""}catch(e){}if(!/^[A-Z]{4}$/.test(c)){const L="ABCDEFGHJKMNPQRSTUVWXYZ";c=Array.from({length:4},()=>L[Math.random()*L.length|0]).join("");try{localStorage.setItem("fgn26code",c)}catch(e){}}return c}
 function netHost(tries=0){if(NET&&NET.mode==="host")return;if(NET)NET.close();const code=hostCode();netState="wait";
   const pr=new Peer("fgn26-"+code.toLowerCase(),window.FGN_PEER||{}),conns=new Map(),pres=new Map();let own=null;
@@ -3745,6 +3751,7 @@ let roomTried=false,room=null,peers=[],myIdx=null,myAns=null,kpv="";
 try{myIdx=JSON.parse(localStorage.getItem("fgn26me")||"null")}catch(e){}
 const H=()=>S.H;
 function hostSt(){const h=H();return{g:h.g,r:h.r,ph:h.ph,lot:h.lot,co:h.co,res:h.res,msg:h.msg,pl:S.players.map((p,i)=>({n:nm(i),c:col(i)})),sc:S.scores,q:h.g==="quiz"?h.q:null,m:h.g==="minority"?h.m:null,lw:h.g==="liar"&&h.liar?h.liar:null,t:h.t}}
+function beHost(){wasHost=true;try{sessionStorage.setItem("fgn26host","1")}catch(e){}}
 let wasHost=false,myAct=null,actTm=0;const seenActs=new Set();
 function tvInfo(){if(view==="ladder"&&lstage==="play"&&ladLive()){const L=S.lad,tu=ladTurn();return{g:"ladder",k:tu.k,p:tu.p??null,free:tu.k==="lane"?Array.from({length:L.n},(_,c)=>c).filter(c=>!Object.values(L.lane).includes(c)):[],nc:tu.k==="add"?ladCands(tu.p).length:0,pop:giftNow}}
   if(view==="pixel"){const {D,k}=pxCur();return{g:"pixel",r:pxR,ph:pxPh,opts:pxOpt.map(o=>{try{return pxT_(D,o)}catch(e){return["",""]}}),ok:pxPh==="shown"?pxOpt.indexOf(k):-1}}
@@ -3806,10 +3813,17 @@ function renderLive(){if(view!=="live"||!$("stage")||revealing)return;const h=H(
     else s+=`<div class="tiles">${h.res.map(([i,v,d],k)=>`<div class="tile rv${d>0?" win":""}" style="--c:${col(i)};--k:${k}">${av(i)}<div class="tn">${esc(nm(i))}</div><div class="tv${h.g==="liar"?" sm":""}">${esc(valText(st,v))}</div><div class="td">${d>0?"+"+d:d<0?d:"·"}</div>${h.g==="auction"?`<small>${h.co[i]??COINS} ${esc(pick(T.coins))}</small>`:""}</div>`).join("")}</div>`}
   $("stage").innerHTML=s;
   const pc=phoneCount();
-  if(PEERMODE){const url=location.href.split("#")[0]+"#play-"+(NET?.code||hostCode());$("join").innerHTML=`<h3>${t("j_title")}</h3><div class="qr">${liveQR(url)}</div><div style="text-align:center"><div class="note">${esc(tp("j_code"))}</div><div class="d" style="font-size:clamp(40px,4vw,64px);letter-spacing:.15em;color:var(--gold)">${esc(NET?.code||hostCode())}</div></div><ol><li>${esc(tp("j1"))}</li><li>${esc(tp("j3"))}</li></ol><div style="text-align:center"><span class="pill${pc?" on":""}">${netState==="on"?pc+" "+esc(pick(T.j_on)):esc(pick(netState==="err"?T.j_err:T.j_wait))}</span></div><p class="note">${esc(tp("j_wifi"))}</p><div class="url">${esc(url)}</div>`}else
-  $("join").innerHTML=`<h3>${t("j_title")}</h3><div class="qr">${QR}</div><ol><li>${esc(tp("j1"))}</li><li>${esc(tp("j2"))}</li><li>${esc(tp("j3"))}</li></ol>${room?`<div style="text-align:center"><span class="pill${pc?" on":""}">${pc} ${esc(pick(T.j_on))}</span></div>`:`<p class="note">${esc(tp("j_off"))}</p>`}<div class="url">${esc(ARTURL)}</div>`;
+  $("join").innerHTML=joinHTML(pc);
   $("lstart").disabled=!h.g||h.ph==="ask";$("lrev").disabled=h.ph!=="ask";$("lundo").disabled=!h.last}
 
+function joinHTML(pc){
+  if(PEERMODE){const url=location.href.split("#")[0]+"#play-"+(NET?.code||hostCode());return`<h3>${t("j_title")}</h3><div class="qr">${liveQR(url)}</div><div style="text-align:center"><div class="note">${esc(tp("j_code"))}</div><div class="d" style="font-size:clamp(40px,4vw,64px);letter-spacing:.15em;color:var(--gold)">${esc(NET?.code||hostCode())}</div></div><ol><li>${esc(tp("j1"))}</li><li>${esc(tp("j3"))}</li></ol><div style="text-align:center"><span class="pill${pc?" on":""}">${netState==="on"?pc+" "+esc(pick(T.j_on)):esc(pick(netState==="err"?T.j_err:T.j_wait))}</span></div><p class="note">${esc(tp("j_wifi"))}</p><div class="url">${esc(url)}</div>`}
+  return`<h3>${t("j_title")}</h3><div class="qr">${QR}</div><ol><li>${esc(tp("j1"))}</li><li>${esc(tp("j2"))}</li><li>${esc(tp("j3"))}</li></ol>${room?`<div style="text-align:center"><span class="pill${pc?" on":""}">${pc} ${esc(pick(T.j_on))}</span></div>`:`<p class="note">${esc(tp("j_off"))}</p>`}<div class="url">${esc(ARTURL)}</div>`;}
+/* the QR code as a pop-up, so phones can join from any screen */
+function joinPop(){beHost();if(PEERMODE)netHost();pushPresence();if(view==="pixel")pxPause(true);
+  $("modIn").innerHTML=`<div class="join" id="joinPop"></div><button class="pri big" id="jok" style="width:100%;margin-top:18px">${t("got")}</button>`;joinPopFill();
+  $("mod").hidden=false;$("jok").onclick=modHide;$("jok").focus({preventScroll:true})}
+function joinPopFill(){const el=$("joinPop");if(el)el.innerHTML=joinHTML(phoneCount())}
 function liveQR(url){if(typeof window.qrcode!=="function")return QR;try{const q=window.qrcode(0,"M");q.addData(url);q.make();const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return`<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges"><path fill="#14070a" d="${d}"/></svg>`}catch(e){return QR}}
 /* input pads, shared by phone and pass-and-play */
 function padHTML(st,i,mine){const g=st.g;let h="";
@@ -3985,7 +3999,7 @@ document.querySelector(".seg").onclick=e=>{const b=e.target.closest("[data-l]");
   /* changing language mid-picture keeps the round going */
   const run=view==="pixel"&&pxPh==="run",was=pxPaused;if(run)pxPause(true);route();if(run){pxPh="run";R.pixel();pxRun();if(!was)pxPause(false)}};
 $("logo").onclick=()=>go("home");$("bHome").onclick=()=>{ac();SND.whoosh();go("home")};$("bSet").onclick=()=>go("setup");
-$("bHelp").onclick=()=>help(view);$("bScore").onclick=()=>{S.sbOn=!S.sbOn;save();renderSB()};$("bEnd").onclick=()=>ask("end_q",()=>go("podium"));
+$("bJoin").onclick=joinPop;$("bHelp").onclick=()=>help(view);$("bScore").onclick=()=>{S.sbOn=!S.sbOn;save();renderSB()};$("bEnd").onclick=()=>ask("end_q",()=>go("podium"));
 $("mod").onclick=e=>{if(e.target.id==="mod")modHide()};
 $("bSound").onclick=()=>{S.sound=!S.sound;if(!S.sound)themeStop(.05);if(MIX)MIX.master.gain.value=S.sound?.9:0;save();applyLang();if(S.sound){ac();SND.ding();if(view==="new")songOn()}};
 $("bVoice").onclick=()=>{S.voice=!S.voice;save();applyLang();if(S.voice)say(["Announcer on","안내 음성 켜짐"])};

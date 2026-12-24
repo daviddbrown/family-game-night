@@ -10,7 +10,7 @@ A bilingual (English / 한국어) game show for the TV: ladder (사다리 타기
 4. The white **Home (처음으로)** button, top left, always takes you back to the game list. Scores are kept.
 5. Press the gold **Finish (게임 끝내기)** button to go to the prize ceremony. From there, start a new game or go home.
 
-For Mind games, phones join by scanning the QR code. No sign-in needed. Players, prizes and questions can be changed under **Settings (설정)**.
+To join from a phone, press **Join with phones (폰으로 참여하기)** in the top bar on any screen and scan the QR code. No sign-in needed. Players, prizes and questions can be changed under **Settings (설정)**.
 
 ## Humbug and the theme song · 심통이와 주제가
 
