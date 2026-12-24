@@ -226,15 +226,21 @@ body.phone #top .ctl>button,body.phone #menu>button:not(#bSound),body.phone #sb,
 .lgc .em{font-size:clamp(34px,3.2vw,58px);line-height:1}.lgc .nm{font-family:var(--d);font-weight:400;font-size:clamp(21px,2vw,38px);color:var(--gold);line-height:1.1}.lgc .nm .pill{font-family:"Noto Sans KR",sans-serif;margin-top:6px;letter-spacing:0}.lgc .ru{font-size:clamp(14px,1.15vw,21px);font-weight:400;line-height:1.35;color:var(--ink)}.lgc .ru small.al{font-size:.88em}
 @media(max-width:700px){.lgc{grid-template-columns:44px minmax(0,1fr)}.lgc .ru{grid-column:2}}
 @media(max-height:1000px) and (min-width:801px){.stage{padding:16px 26px;gap:10px}.stage>.ds,.lwrap .join ol,.lwrap .join .note,.lwrap .join .url{display:none}.lwrap .join .qr{width:min(100%,26vh)}.stage .tile{padding:8px;gap:2px}#lbar button.big{min-height:0;padding:10px 28px;font-size:26px}.gpick button{min-height:0;padding:6px 14px}.lwrap .join{gap:6px;padding:12px}}
-@media(max-height:820px) and (min-width:801px){.stage{padding:10px 20px;gap:6px}.stage .pr,.stage .ms{font-size:clamp(22px,2.4vw,36px)}.stage .tile{padding:6px;gap:1px}.stage .tile .av{width:36px;height:36px;font-size:18px}.stage .hwc{width:clamp(60px,6.8vw,92px)}.gp strong{display:none}.yb:has(+.tiles){min-height:200px}.lgc{padding:2px 16px}.lcg{gap:7px}.lgc .ru{font-size:13px;line-height:1.25}.yb{min-height:270px;gap:5px}.ymid{gap:3px}.ymid .ms{font-size:21px}.stage .ysk i{height:46px;width:13px}.stage .gl{min-height:120px}.stage .gl .gp{padding:6px;gap:4px}#lbar button.big{min-height:0;padding:8px 24px;font-size:22px}.fist{font-size:110px}}
+@media(max-height:820px) and (min-width:801px){.stage{padding:10px 20px;gap:6px}.stage .pr,.stage .ms{font-size:clamp(22px,2.4vw,36px)}.stage .tile{padding:6px;gap:1px}.stage .tile .av{width:36px;height:36px;font-size:18px}.stage .hwc{width:clamp(60px,6.8vw,92px)}.gp strong{display:none}.yb:has(+.tiles){min-height:200px}.lgc{padding:2px 16px}.lcg{gap:7px}.lgc .ru{font-size:13px;line-height:1.25}.yb{min-height:270px}.ymid{gap:3px}.ymid .ms{font-size:21px}.stage .ysk i{height:46px;width:13px}.stage .gl{min-height:120px}.stage .gl .gp{padding:6px;gap:4px}#lbar button.big{min-height:0;padding:8px 24px;font-size:22px}.fist{font-size:110px}}
 .hw8{display:flex;flex-wrap:wrap;gap:clamp(6px,.8vw,14px)}.hwc{width:clamp(66px,7.4vw,128px);text-align:center;font-weight:700;font-size:clamp(12px,1vw,18px)}.hwc svg{display:block;width:100%;height:auto;margin-bottom:4px}
 .hwc.back i{display:grid;place-items:center;aspect-ratio:92/140;border-radius:8px;background:#c2182b;border:3px solid #ff8a96;color:#fff;font:400 clamp(30px,3.4vw,60px) var(--d)}.hwc.flip{animation:flip .6s ease both}
 .shake{animation:shk .28s linear infinite}@keyframes shk{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
-.yb{flex:1;min-height:330px;display:grid;grid-template:repeat(4,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:8px}
-.yc{position:relative;border-radius:16px;background:rgba(255,255,255,.07);border:2px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;align-items:center;align-content:center;justify-content:center;padding:4px}
-.yc em{position:absolute;left:8px;top:4px;font-style:normal;font-size:14px;color:var(--mute)}.yc.home{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
-.yc .av{width:clamp(30px,2.9vw,48px);height:clamp(30px,2.9vw,48px);font-size:clamp(15px,1.5vw,26px)}.yc .av.now{box-shadow:0 0 0 4px var(--gold)}
-.ymid{grid-area:2/2/4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}.ymid .ms{font-size:clamp(20px,2.1vw,38px)}.yr{font-family:var(--d);font-size:clamp(24px,2.6vw,46px);line-height:1.05}.yr small.al{display:inline;margin-left:.4em}
+.yb{flex:1;min-height:330px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(12px,2vw,34px)}
+.ybd{position:relative;container-type:size;min-height:0}.ybd svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ybd line{stroke:rgba(255,255,255,.2);stroke-width:4;vector-effect:non-scaling-stroke}.ybd polyline{fill:none;stroke-width:9;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.ybd .r1{stroke:var(--gold)}.ybd .r0{stroke:#6db3ff;stroke-dasharray:3 16}
+.yc{--z:min(11.5cqh,10cqw);position:absolute;width:var(--z);height:var(--z);transform:translate(-50%,-50%);border-radius:50%;background:#33191f;border:2px solid rgba(255,255,255,.35);display:grid;grid-template:100%/100%;place-items:center}
+.yc.hub{--z:min(15cqh,13cqw);border:4px double var(--gold);background:#43261c}.yc.home{font-size:calc(var(--z)*.45)}
+.yc .av{width:80%;height:80%;font-size:calc(var(--z)*.42)}.yc .av.now{box-shadow:0 0 0 4px var(--gold)}
+.yc.to{border:4px solid var(--gold)}.yc.to0{border-color:#6db3ff}.yc b{position:absolute;right:-22%;top:-22%;z-index:2;width:58%;height:58%;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:#1c0b00;font:700 calc(var(--z)*.4)/1 "Noto Sans KR",sans-serif}.yc.to0 b{background:#6db3ff}
+.ywt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;color:var(--mute);font-weight:700}.ywt .av{width:clamp(28px,2.6vw,46px);height:clamp(28px,2.6vw,46px);font-size:clamp(14px,1.3vw,24px)}.ywt .av.now{box-shadow:0 0 0 4px var(--gold)}
+.ych{display:grid;gap:6px;width:100%;font-size:clamp(17px,1.5vw,28px);font-weight:700}.ych>div{border:3px solid var(--gold);border-radius:14px;padding:4px 10px}.ych small.al{font-size:.8em}.ych>div.c0{border-color:#6db3ff}
+.ymid{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}.ymid .ms{font-size:clamp(20px,2.1vw,38px)}.yr{font-family:var(--d);font-size:clamp(24px,2.6vw,46px);line-height:1.05}.yr small.al{display:inline;margin-left:.4em}
+@media(max-width:700px){.yb{grid-template-columns:minmax(0,1fr)}.ybd{aspect-ratio:1}}
 .ysk{display:flex;gap:10px}.ysk i{width:clamp(15px,1.5vw,26px);height:clamp(58px,6.6vw,112px);border-radius:12px;background:linear-gradient(90deg,#4a2a14,#8a5529,#4a2a14)}.ysk i.fl{background:#f3d9a4 repeating-linear-gradient(0deg,transparent 0 12px,#8a5529 12px 15px)}
 .ysk.tum i{animation:tum .36s linear infinite;animation-delay:calc(var(--k)*-.11s)}@keyframes tum{50%{transform:translateY(-34px) rotate(180deg)}to{transform:rotate(360deg)}}
 .gl{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,30px);flex:1;min-height:150px}
@@ -2985,7 +2991,7 @@ l_hint:["Tap a player to send them down the ladder.","참가자를 누르면 사
 w_spin:["SPIN!","돌려라!"],w_src:["On the wheel","돌림판 항목"],w_players:["Players","참가자"],w_prizes:["Prizes","상품"],w_custom:["My list","직접 입력"],w_rm:["Remove each winner","당첨된 항목은 빼기"],w_back:["Put everything back","모두 되돌리기"],w_list:["One item per line","한 줄에 하나씩"],w_empty:["Add items to spin","항목을 넣어 주세요"],w_all:["All picked! Tap “Put everything back” to go again","모두 뽑혔어요! ‘모두 되돌리기’를 누르면 다시 할 수 있어요"],w_win:["And the wheel says…","돌림판의 선택은…"],
 q:["Question","문제"],t_go:["Start timer","타이머 시작"],t_show:["Reveal answer","정답 공개"],t_next:["Next question","다음 문제"],t_prev:["Back","이전"],t_up:["Time's up!","시간 끝!"],t_off:["No timer","타이머 없음"],t_none:["No questions yet. Add some in Setup.","문제가 없어요. 설정에서 추가하세요."],sec:["sec","초"],
 c_tap:["Actor only! Tap to peek","설명하는 사람만! 눌러서 보기"],c_go:["Start","시작"],c_stop:["Stop","멈춤"],c_next:["Next word","다음 단어"],c_who:["Who guessed it? +1","맞힌 사람 +1"],
-lv_pick:["Pick a game","게임을 고르세요"],lv_start:["Start","시작"],lv_rev:["Reveal now","지금 공개"],lv_flip:["Flip now","지금 뒤집기"],lv_next:["Next step","다음"],lv_again:["Play again","한 판 더"],lv_throw:["Throw for {n}","{n} 대신 던지기"],lv_hide:["Hide for {n}","{n} 대신 숨기기"],lv_first:["Start here","여기부터"],go_kept:["kept","지킴"],odd_hider:["Hider","숨긴 사람"],c_live:["A round is still going. Leave it?","아직 진행 중이에요. 그만할까요?"],lv_undo:["Undo last round","지난 라운드 취소"],
+lv_pick:["Pick a game","게임을 고르세요"],lv_start:["Start","시작"],lv_rev:["Reveal now","지금 공개"],lv_flip:["Flip now","지금 뒤집기"],lv_next:["Next step","다음"],lv_again:["Play again","한 판 더"],lv_throw:["Throw for {n}","{n} 대신 던지기"],lv_short:["Shortcut for {n}","{n} 대신 지름길로"],lv_hide:["Hide for {n}","{n} 대신 숨기기"],lv_first:["Start here","여기부터"],go_kept:["kept","지킴"],odd_hider:["Hider","숨긴 사람"],c_live:["A round is still going. Leave it?","아직 진행 중이에요. 그만할까요?"],lv_undo:["Undo last round","지난 라운드 취소"],
 lv_in:["locked in","제출 완료"],lv_think:["thinking…","고민 중…"],lv_noph:["no phone","폰 없음"],
 j_title:["Join on your phone","폰으로 참여"],j1:["Scan with your phone camera","폰 카메라로 스캔"],j2:["Sign in to Claude if asked","Claude 로그인 (요청 시)"],j3:["Type or tap your name. Done!","이름을 적거나 누르면 끝!"],
 j_on:["phones connected","대 연결됨"],j_off:["Phones can't connect right now. Reload this page.","지금은 폰 연결이 안 돼요. 페이지를 새로 고침하세요."],
@@ -3064,7 +3070,7 @@ live:[["Tap a game, then press Start.","게임을 고르고 '시작'을 누르�
 podium:[["Press Reveal the winners.","'우승자 발표'를 누르세요."],["Places appear from last to first.","꼴찌부터 1등까지 차례로 공개돼요."],["If first place is a tie, play the quick tie breaker or share the crown.","1등이 동점이면 짧은 결승전을 하거나 공동 우승을 하세요."],["Then start a new game, or go Home.","그다음 새 게임을 시작하거나 처음으로 가요."]]};
 const LG={
 go:{e:"🎴",n:["Go or Stop","고! 스톱!"],d:["Each flower card adds 1 point. Tap Stop to keep your points. If the storm card comes, everyone still going gets nothing.","꽃 카드마다 1점씩 쌓여요. '스톱'을 누르면 점수를 지켜요. 비바람 카드가 나오면 계속 간 사람은 0점!"]},
-yut:{e:"🏁",n:["Yut race","윷놀이"],d:["Throw the sticks and race around the board. Land on someone to send them back to the start. First one home gets 5 points!","윷을 던져 한 바퀴 돌아요. 다른 말을 잡으면 처음으로 돌려보내요. 먼저 들어오면 5점!"]},
+yut:{e:"🏁",n:["Yut race","윷놀이"],d:["Throw the sticks and race home. Stop exactly on a corner or the middle and you can pick the shortcut. Land on someone to send them back. First one home gets 5 points!","윷을 던져 먼저 들어오면 5점! 모서리나 한가운데에 딱 멈추면 지름길을 고를 수 있어요. 다른 말을 잡으면 처음으로 돌려보내요."]},
 glass:{e:"🌉",n:["Glass bridge","유리 다리"],d:["Left or right? One side breaks each time. Every safe step is 1 point.","왼쪽? 오른쪽? 한쪽은 깨져요. 안전한 쪽을 고를 때마다 1점!"]},
 odd:{e:"✊",n:["Odd or even","홀짝"],d:["One player hides marbles. Guess odd or even for 1 point. The hider gets 1 point for each wrong guess.","한 사람이 구슬을 숨겨요. 홀짝을 맞히면 1점! 틀린 사람 수만큼 숨긴 사람이 점수를 받아요."]},
 minority:{e:"⚖️",n:["Minority wins","소수가 이긴다"],d:["Pick the side fewer people will pick. The smaller side gets 2 points. An even split gives everyone 1.","더 적은 사람이 고를 쪽을 고르세요. 적은 쪽이 2점! 똑같이 나뉘면 모두 1점."]}};
@@ -3915,18 +3921,32 @@ const answers=()=>phoneAns(H().r,v=>v);
    A round is a list of steps. In "ask" the players named by need() answer on their phones; when every connected one has,
    the step plays by itself. "show" is a short pause between steps and "over" is the end of the round, when points are added.
    h.G holds the game's own state. Anything still secret stays out of gPub(), which is what the phones get. */
-const GOMAX=8,YLEN=14,GLEN=5,RAIN=11;
+const GOMAX=8,YHOME=20,GLEN=5,RAIN=11;
 const YUT=[["Mo","모"],["Do","도"],["Gae","개"],["Geol","걸"],["Yut","윷"]];
+/* The yut board has 29 stations. 0 is the start and 1-19 run anticlockwise around the outside, with corners at 5, 10 and 15.
+   21 22 (23) 24 25 is the diagonal from corner 5 to corner 15; 26 27 (23) 28 29 is the one from corner 10 home. 23 is the middle.
+   20 is home, the same spot as the start. Only a piece that stopped exactly on 5, 10 or 23 chooses its way on its next move.
+   YFORK: station -> [the long way, the shortcut], each as [first step, arrow, label] */
+const YFORK={5:[[6,"←",["Outside path","바깥길"]],[21,"↙",["Shortcut","지름길"]]],10:[[11,"↓",["Outside path","바깥길"]],[26,"↘",["Shortcut","지름길"]]],23:[[24,"↙",["Long way","돌아가는 길"]],[28,"↘",["Straight home","집으로"]]]};
+const yNext=(p,was)=>p===22||p===27?23:p===23?(was===27?28:24):p===25?15:p===29||p===19?YHOME:p+1;
+/* the stations a throw of n passes, ending at home at the latest */
+function yRoute(p,n,way){const o=[];let was=-1;while(o.length<n&&p!==YHOME){const q=!o.length&&YFORK[p]?YFORK[p][way][0]:yNext(p,was);was=p;p=q;o.push(p)}return o}
+const yLeft=p=>yRoute(p,99,1).length;
+const yXY=p=>p>25?[(p-(p>27?24:25))*5/6,(p-(p>27?24:25))*5/6]:p===23?[2.5,2.5]:p>20?[5-(p-20)*5/6,(p-20)*5/6]:p<=5?[5,5-p]:p<=10?[10-p,0]:p<=15?[0,p-10]:[p-15,5];
+const yAt=p=>yXY(p).map(v=>8+v*16.8);
+/* both ways out of a fork: [answer, arrow, label, where it ends, who gets caught there] */
+const yWays=(G,i,n)=>[1,0].map(w=>{const f=YFORK[G.pos[i]][w],to=yRoute(G.pos[i],n,w).pop();return[w,f[1],f[2],to,to===YHOME?[]:G.pl.filter(j=>j!==i&&G.pos[j]===to)]});
+const yWayH=([,a,l,to,hit],name)=>B([a+" "+l[0],a+" "+l[1]])+`<small class="al">${esc(pick(to===YHOME?["Home! You win!","도착! 우승!"]:hit.length?[`Catch ${hit.map(name).join(" & ")}!`,`${hit.map(name).join(", ")} 잡기!`]:[`then ${yLeft(to)} to go`,`${yLeft(to)}칸 남아요`]))}</small>`;
 let held=null,lfx=null,autoT=0,stepT=0;
 /* seats nobody has taken yet don't get a tile */
 const folk=()=>{const on=phoneSet();return S.players.map((_,i)=>i).filter(i=>on.has(i)||!blankP(S.players[i]))};
 const onList=()=>[...phoneSet()].sort((a,b)=>a-b);
 function need(){const h=H(),G=h.G;if(h.ph!=="ask"||!G)return[];if(h.g==="go")return G.inn;if(h.g==="yut")return[G.pl[G.turn]];if(h.g==="odd"&&G.st==="hide")return[G.hid];return folk().filter(i=>h.g!=="odd"||i!==G.hid)}
-const okAns=v=>{const h=H();if(h.g==="go")return v==="go"||v==="stop";if(h.g==="yut")return v===1;if(h.g==="odd"&&h.G.st==="hide")return Number.isInteger(v)&&v>=1&&v<=10;return v===0||v===1};
+const okAns=v=>{const h=H();if(h.g==="go")return v==="go"||v==="stop";if(h.g==="yut")return v===1||(v===0&&h.G.st==="path");if(h.g==="odd"&&h.G.st==="hide")return Number.isInteger(v)&&v>=1&&v<=10;return v===0||v===1};
 function acts(){const A=answers(),o={};for(const i of need())if(i in A&&okAns(A[i]))o[i]=A[i];return o}
 function gPub(){const h=H(),G=h.G;if(!G)return null;
   if(h.g==="go")return{inn:G.inn,bank:G.bank,pot:goPot(G)};
-  if(h.g==="yut")return{pl:G.pl,pos:G.pos,p:G.pl[G.turn],th:G.th};
+  if(h.g==="yut")return{pl:G.pl,pos:G.pos,p:G.pl[G.turn],th:G.th,st:G.st};
   if(h.g==="glass")return{at:G.at,step:G.step,lp:G.lp};
   if(h.g==="odd")return{hid:G.hid,st:G.st,hr:G.hr,n:h.ph==="over"?G.n:0};
   return{m:G.m}}
@@ -3935,7 +3955,7 @@ function startRound(){const h=H(),on=onList(),min=h.g==="go"||h.g==="glass"?1:2;
   if(on.length<min){toast(P([`Connect at least ${min} phone${min>1?"s":""} first`,`폰을 ${min}대 이상 연결하세요`]));SND.tock();return}
   clearTimeout(stepT);h.r++;h.ph="ask";h.res=[];h.msg=["",""];h.last=null;
   if(h.g==="go"){const f=shuffle([0,1,2,3,4,5,6,7,8,9,10]);h.G={inn:on,bank:{},cards:[f.pop()],deck:shuffle([...f,RAIN,RAIN])}}
-  if(h.g==="yut")h.G={pl:shuffle(on),turn:0,pos:S.players.map(()=>0),th:null};
+  if(h.g==="yut")h.G={pl:shuffle(on),turn:0,pos:S.players.map(()=>0),th:null,st:"throw"};
   if(h.g==="glass")h.G={step:0,at:S.players.map(()=>0),lp:null};
   if(h.g==="odd"){const x=on.find(i=>i>(h.hi??-1))??on[0];h.hi=x;h.G={hid:x,st:"hide",hr:h.r,n:0}}
   if(h.g==="minority"){const M=S.mins.length?S.mins:DMIN,L=M.length>1?M.filter(m=>JSON.stringify(m)!==JSON.stringify(h.m)):M;h.m=L[Math.random()*L.length|0];h.G={m:h.m}}
@@ -3969,13 +3989,17 @@ async go(h,G,A){const go=G.inn.filter(i=>A[i]==="go"),stop=G.inn.filter(i=>A[i]!
   else{h.r++;h.msg=[`Safe! Stop now to keep ${goPot(G)} points.`,`안전! 지금 멈추면 ${goPot(G)}점!`]}
   frame({ch:Object.fromEntries(was.map(i=>[i,go.includes(i)?"go":"stop"])),hide:1});SND.drum(1.5);await nap(1700);if(!live())return;
   if(rain)SND.buzz();else SND.ding();frame({ch:Object.fromEntries(was.map(i=>[i,go.includes(i)?"go":"stop"])),flip:1});await nap(1300)},
-async yut(h,G){const i=G.pl[G.turn],fl=[0,1,2,3].map(()=>Math.random()<.5),k=fl.filter(Boolean).length,n=k||5,from=G.pos[i],to=Math.min(YLEN,from+n),pos=G.pos.slice();
-  const hit=to<YLEN?G.pl.filter(j=>j!==i&&G.pos[j]===to):[],again=to<YLEN&&(n>=4||hit.length>0);
-  G.pos[i]=to;for(const j of hit)G.pos[j]=0;G.th={i,fl,k,n,hit,again};
-  if(to>=YLEN)finish(G.pl.map(j=>[j,j===i?"🏁":G.pos[j]+" / "+YLEN,j===i?5:0]),[`${nm(i)} is home first!`,`${nm(i)}, 가장 먼저 도착!`]);
+async yut(h,G,A){const i=G.pl[G.turn],from=G.pos[i],pos=G.pos.slice(),path=G.st==="path";
+  if(!path){const fl=[0,1,2,3].map(()=>Math.random()<.5),k=fl.filter(Boolean).length;G.th={i,fl,k,n:k||5,hit:[],again:false}}
+  const show=async()=>{frame({pos,by:i,tum:1});SND.whoosh();await nap(1100);if(!live())return;SND.pop();frame({pos,by:i});await nap(900)};
+  /* standing on a fork: throw first, then the player picks the way, as on a real board */
+  if(!path&&YFORK[from]){G.st="path";h.r++;await show();return}
+  const n=G.th.n,rt=yRoute(from,n,A[i]===0?0:1),to=rt[rt.length-1],home=to===YHOME,hit=home?[]:G.pl.filter(j=>j!==i&&G.pos[j]===to),again=!home&&(n>=4||hit.length>0);
+  G.st="throw";G.pos[i]=to;for(const j of hit)G.pos[j]=0;G.th={...G.th,hit,again};
+  if(home)finish(G.pl.map(j=>[j,j===i?0:yLeft(G.pos[j]),j===i?5:0]),[`${nm(i)} is home first!`,`${nm(i)}, 가장 먼저 도착!`]);
   else{if(!again)G.turn=(G.turn+1)%G.pl.length;h.r++}
-  frame({pos,by:i,tum:1});SND.whoosh();await nap(1100);if(!live())return;SND.pop();frame({pos,by:i});await nap(900);
-  while(pos[i]<to){if(!live())return;pos[i]++;SND.tick();frame({pos,by:i});await nap(280)}
+  if(!path)await show();
+  for(const p of rt){if(!live())return;pos[i]=p;SND.tick();frame({pos,by:i});await nap(280)}
   if(hit.length&&live()){SND.boing();for(const j of hit)pos[j]=0;frame({pos,by:i,got:1});await nap(1500)}else await nap(450)},
 async glass(h,G,A){const safe=Math.random()*2|0,ids=S.players.map((_,i)=>i);G.lp={safe,A};G.step++;for(const i in A)if(A[i]===safe)G.at[i]=(G.at[i]||0)+1;
   const w=ids.filter(i=>A[i]===safe).length,m=[`The ${safe?"right":"left"} side was safe!`,`${safe?"오른쪽":"왼쪽"}이 안전했어요!`];
@@ -4005,7 +4029,7 @@ function renderLive(){if(view!=="live"||!$("stage"))return;const h=H();if(reveal
   for(const el of $("view").querySelectorAll("[data-join]"))paint(el,joinHTML());
   stepWait();autoCheck()}
 function liveBtn(){const b=$("lmain"),h=H();if(!b||!h.g)return;if(revealing){b.disabled=true;$("lundo").hidden=true;return}const w=need()[0],who=x=>x.map(s=>s.replace("{n}",nm(w)));
-  paint(b,B(h.ph==="ask"?(h.g==="yut"?who(T.lv_throw):h.g==="odd"&&h.G.st==="hide"?who(T.lv_hide):h.g==="go"?T.lv_flip:T.lv_rev):h.ph==="show"?T.lv_next:h.ph==="over"?T.lv_again:T.lv_start));
+  paint(b,B(h.ph==="ask"?(h.g==="yut"?who(h.G.st==="path"?T.lv_short:T.lv_throw):h.g==="odd"&&h.G.st==="hide"?who(T.lv_hide):h.g==="go"?T.lv_flip:T.lv_rev):h.ph==="show"?T.lv_next:h.ph==="over"?T.lv_again:T.lv_start));
   b.classList.toggle("gold",h.ph!=="ask");b.disabled=false;$("lundo").hidden=!h.last}
 /* one tile per player: [player, big text, small text, extra class] */
 const tilesH=a=>`<div class="tiles">${a.map(([i,v,s,c])=>`<div class="tile ${c||""}" style="--c:${col(i)}">${av(i)}<div class="tn">${esc(nm(i))}</div><div class="tv sm">${v}</div>${s?`<small>${s}</small>`:""}</div>`).join("")}</div>`;
@@ -4026,13 +4050,16 @@ go(h,G,f,over){const n=G.cards.length,ch=f.ch,shown=f.hide?G.cards.slice(0,-1):G
   if(over)return head+cards+resTiles();
   const A=acts(),on=phoneSet();
   return head+cards+tilesH(ids.map(i=>ch&&i in ch?[i,B(GS[ch[i]]),"",ch[i]==="go"?"in":""]:i in G.bank?[i,pts(G.bank[i]),esc(tp("go_kept")),"win"]:[i,i in A?"✓":on.has(i)?"…":"📵",esc(pick(i in A?T.lv_in:on.has(i)?T.lv_think:T.lv_noph)),i in A?"in":""]))+(ch?"":rule())},
-yut(h,G,f,over){const pos=f.pos||G.pos,cur=f.by??G.pl[G.turn],T1=G.th,end=over;
-  const at=p=>{const a=[[4,5],[3,5],[2,5],[1,5],[1,4],[1,3],[1,2],[1,1],[2,1],[3,1],[4,1],[4,2],[4,3],[4,4]][p%YLEN];return`grid-area:${a[0]}/${a[1]}`};
-  const cells=Array.from({length:YLEN},(_,p)=>`<div class="yc${p?"":" home"}" style="${at(p)}"><em>${p?p:"🏠"}</em>${G.pl.filter(i=>pos[i]%YLEN===p).map(i=>av(i,i===cur&&!end?"now":"")).join("")}</div>`).join("");
+yut(h,G,f,over){const pos=f.pos||G.pos,cur=f.by??G.pl[G.turn],T1=G.th,end=over,ways=!end&&f.by==null&&G.st==="path"?yWays(G,cur,T1.n):[];
+  const ln=(a,b)=>{const [x,y]=yAt(a),[u,v]=yAt(b);return`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}"/>`},rl=w=>`<polyline class="r${w}" points="${[G.pos[cur],...yRoute(G.pos[cur],T1.n,w)].map(p=>yAt(p).join(",")).join(" ")}"/>`;
+  const svg=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${ln(0,5)+ln(5,10)+ln(10,15)+ln(15,0)+ln(5,15)+ln(10,0)+ways.map(w=>rl(w[0])).join("")}</svg>`;
+  const cells=Array.from({length:29},(_,k)=>k<20?k:k+1).map(p=>{const [x,y]=yAt(p),on=G.pl.filter(i=>p?pos[i]===p:pos[i]===YHOME),w=ways.find(w=>w[3]===(p||YHOME));
+    return`<div class="yc${p%5&&p!==23||p===25?"":" hub"}${p?"":" home"}${w?" to to"+w[0]:""}" style="left:${x}%;top:${y}%">${on.map(i=>av(i,i===cur&&!end?"now":"")).join("")||(p?"":"🏠")}${w?`<b>${w[1]}</b>`:""}</div>`}).join("");
+  const wait=G.pl.filter(i=>!pos[i]),wt=wait.length?`<div class="ywt"><span>${B(["At the start","출발 대기"])}</span>${wait.map(i=>av(i,i===cur&&!end?"now":"")).join("")}</div>`:"";
   const sticks=T1?`<div class="ysk${f.tum?" tum":""}">${T1.fl.map((x,k)=>`<i class="${x?"fl":""}" style="--k:${k}"></i>`).join("")}</div>`:`<div class="ysk">${[1,0,1,0].map((x,k)=>`<i class="${x?"fl":""}" style="--k:${k}"></i>`).join("")}</div>`;
   const res=T1&&!f.tum?`<div class="yr">${B([`${YUT[T1.k][0]}! ${T1.n}`,`${YUT[T1.k][1]}! ${T1.n}칸`])}</div>`:"";
-  const w=nm(cur),who=end?msgH(h.msg):f.got?msgH([`Caught ${T1.hit.map(nm).join(" & ")}! Back to the start!`,`${T1.hit.map(nm).join(", ")} 잡았다! 처음으로!`]):f.by!=null?msgH([`${w} throws!`,`${w}, 던졌어요!`]):msgH(T1&&T1.again?[`${w} throws again!`,`${w}, 한 번 더!`]:[`${w}, throw the sticks!`,`${w}, 윷을 던지세요!`]);
-  return`<div class="yb">${cells}<div class="ymid">${end?"":sticks+res}${who}${f.by==null&&!end?pst(cur):""}</div></div>`+(end?resTiles(v=>esc(v)):"")},
+  const w=nm(cur),who=end?msgH(h.msg):f.got?msgH([`Caught ${T1.hit.map(nm).join(" & ")}! Back to the start!`,`${T1.hit.map(nm).join(", ")} 잡았다! 처음으로!`]):f.by!=null?msgH([`${w} throws!`,`${w}, 던졌어요!`]):ways.length?msgH([`${w}, which way?`,`${w}, 어느 길로 갈까요?`]):msgH(T1&&T1.again?[`${w} throws again!`,`${w}, 한 번 더!`]:[`${w}, throw the sticks!`,`${w}, 윷을 던지세요!`]);
+  return`<div class="yb"><div class="ybd">${svg}${cells}</div><div class="ymid">${end?"":sticks+res}${who}${ways.length?`<div class="ych">${ways.map(w=>`<div class="c${w[0]}">${yWayH(w,nm)}</div>`).join("")}</div>`:""}${f.by==null&&!end?pst(cur):""}${wt}</div></div>`+(end?resTiles(v=>typeof v!=="number"?esc(v):v?B([`${v} to go`,`${v}칸 남음`]):"🏁"):"")},
 glass(h,G,f,over){const lp=f.A?{A:f.A,safe:G.lp.safe}:G.lp,brk=lp&&!f.wait,ids=folk(),old=f.wait;
   const panes=`<div class="gl">${[0,1].map(s=>`<div class="gp${brk?(s===lp.safe?" safe":" brk"):""}"><b>${B(SIDE[s])}</b><div class="gw">${lp?ids.filter(i=>lp.A[i]===s).map(i=>av(i)).join(""):""}</div></div>`).join("")}</div>`;
   const k=Math.min(GLEN,G.step+(lp?0:1)),head=over||brk?msgH(h.msg):f.wait?msgH(["Which one breaks?","어느 쪽이 깨질까?"]):`<p class="pr">${B([`Left or right? Step ${k} of ${GLEN}`,`왼쪽? 오른쪽? ${k} / ${GLEN}`])}</p>`;
@@ -4076,8 +4103,9 @@ function padHTML(st,i,mine){const g=st.g,G=st.G||{},n=k=>st.pl?.[k]?.n||"?",q=p=
   const two=a=>`<div class="pad2 two">${a.map(([v,l,c])=>`<button data-v="${v}" class="${c||""}${mine===v?" sel":""}">${B(l)}</button>`).join("")}</div>${kept}`;
   if(g==="go"){if(G.bank&&G.bank[i]!=null)return`<div class="res" style="color:var(--ok)">+${+G.bank[i]}</div>`+wt(["You kept your points. Watch the TV!","점수를 지켰어요! TV를 보세요!"]);if(!(G.inn||[]).includes(i))return wt(["You're in the next round","다음 라운드부터 참가해요"]);
     return q([`The pot is ${+G.pot}`,`지금 ${+G.pot}점`])+two([["go",GS.go,"cgo"],["stop",GS.stop,"cst"]])}
-  if(g==="yut"){if(!(G.pl||[]).includes(i))return wt(["You're in the next race","다음 경주부터 참가해요"]);const at=`<p class="q" style="font-size:22px">${B([`You: ${+G.pos?.[i]||0} of ${YLEN}`,`내 말: ${+G.pos?.[i]||0} / ${YLEN}`])}</p>`;
+  if(g==="yut"){if(!(G.pl||[]).includes(i))return wt(["You're in the next race","다음 경주부터 참가해요"]);const lf=yLeft(+G.pos?.[i]||0),at=`<p class="q" style="font-size:22px">${B([`${lf} steps to home`,`도착까지 ${lf}칸`])}</p>`;
     if(G.p!==i)return wt([`${n(G.p)}'s turn`,`${n(G.p)} 차례`])+at;
+    if(G.st==="path"&&G.th&&YFORK[G.pos[i]])return q([`${YUT[G.th.k][0]}! ${G.th.n}. Which way?`,`${YUT[G.th.k][1]}! ${G.th.n}칸. 어느 길로 갈까요?`])+`<div class="pad2 two">${yWays(G,i,G.th.n).map(w=>`<button data-v="${w[0]}" class="${mine===w[0]?"sel":""}">${yWayH(w,n)}</button>`).join("")}</div>${kept}`;
     return`<div class="res" style="font-size:44px;color:var(--gold)">${t("tv_your")}</div><button class="pri big xl" data-v="1" style="width:100%;min-height:170px;font-size:52px" ${mine!=null?"disabled":""}>${B(["Throw!","던지기!"])}</button>`+at}
   if(g==="glass")return q([`Step ${+G.step+1} of ${GLEN}`,`${+G.step+1} / ${GLEN}`])+`<div class="lr">${two([[0,SIDE[0]],[1,SIDE[1]]])}</div>`;
   if(g==="odd"){if(G.st==="hide")return G.hid===i?q(["How many marbles will you hide?","구슬을 몇 개 숨길까요?"])+`<div class="pad">${Array.from({length:10},(_,k)=>`<button data-v="${k+1}" class="${mine===k+1?"sel":""}">${k+1}</button>`).join("")}</div>`:wt([`${n(G.hid)} is hiding the marbles`,`${n(G.hid)}, 구슬 숨기는 중`]);
