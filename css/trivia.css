@@ -12,6 +12,23 @@
   color: var(--gold);
   font-weight: 400;
 }
+.qhead i {
+  font-style: normal;
+  line-height: 1.1;
+}
+@media (min-width: 801px) {
+  .qhead > span {
+    white-space: nowrap;
+  }
+  .qhead .chips {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .qhead .chips button {
+    padding-inline: 14px;
+  }
+}
 .qcard {
   background: linear-gradient(180deg, #2b1018, #1a0a0f);
   border: 3px solid #5a1a24;

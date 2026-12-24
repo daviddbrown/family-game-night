@@ -303,6 +303,7 @@ function rvButton(k, f) {
   const b = document.createElement("button");
   b.className = "pri big xl";
   b.id = "rvGo";
+  b.dataset.k = k;
   b.innerHTML = t(k);
   b.onclick = f;
   $("rv").append(b);
@@ -466,6 +467,8 @@ function rvLobby() {
     .join("");
   $("rvJoin").querySelector(".scan").innerHTML = joinHTML();
   $("rvJoin").querySelector("ul").onclick = (e) => {
+    const r = e.target.closest("[data-rem]");
+    if (r) remSet(r.dataset.rem === S.rem ? null : r.dataset.rem);
     const b = e.target.closest("[data-out]");
     if (!b || N() <= 2) return;
     dropPlayer(+b.dataset.out);
@@ -507,7 +510,7 @@ function rvUpd() {
     li.style.setProperty("--c", col(i));
     paint(
       li,
-      `<span class="g">${rvGift(col(i))}</span><div><b>${esc(nm(i))}</b><span>${B(T["rv_w" + s])}</span></div>${s || N() <= 2 ? "" : `<button data-out="${i}" aria-label="${esc(tp("del"))}">×</button>`}`,
+      `<span class="g">${rvGift(col(i))}</span><div><b>${esc(nm(i))}</b><span>${B(T["rv_w" + s])}</span></div>${s ? `<button class="rm" data-rem="${esc(S.players[i].id)}" aria-pressed="${S.players[i].id === S.rem}" aria-label="${esc(tp("rem"))}" title="${esc(tp("rem"))}">🎮</button>` : ""}${s || N() <= 2 ? "" : `<button data-out="${i}" aria-label="${esc(tp("del"))}">×</button>`}`,
     );
   });
   ul.classList.toggle("many", who.length > 5);
@@ -548,12 +551,17 @@ function rvAct(i, a, v) {
 const rvInfo = () =>
   rv && !rv.plain ? { g: "reveal", ph: rv.ph, p: rv.p, k: rv.k, run: rv.run, role: rv.role } : { g: "new" };
 
+/* one step further, if anything gets stuck */
+function rvStep() {
+  if (rv.ph === "hunt" && !rv.hit) rvCaught();
+  else rv.nudge?.();
+}
+
 addEventListener("keydown", (e) => {
   if (view !== "reveal" || !rv || ["title", "join", "end"].includes(rv.ph) || e.repeat) return;
   if (e.key === " " || e.key === "ArrowRight") {
     e.preventDefault();
-    if (rv.ph === "hunt" && !rv.hit) rvCaught();
-    else rv.nudge?.();
+    rvStep();
   }
 });
 

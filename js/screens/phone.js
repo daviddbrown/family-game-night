@@ -23,7 +23,7 @@ Object.assign(T, {
     "Can't find the TV. Check the code and that the game is open on the TV.",
     "TV를 찾을 수 없어요. 코드를 확인하고 TV에 게임이 열려 있는지 확인하세요.",
   ],
-  p_neterr: ["Connection problem. Try reloading the page.", "연결 문제가 있어요. 페이지를 새로 고침하세요."],
+  p_neterr: ["Connection problem. Trying again…", "연결 문제가 있어요. 다시 시도하는 중…"],
   p_chg: ["Change code", "코드 바꾸기"],
   tv_look: ["📺 Look at the TV!", "📺 TV를 보세요!"],
   tv_now: ["Now playing", "지금 하는 게임"],
@@ -61,6 +61,8 @@ function renderPhone() {
   const st = hostState(),
     was = el._h;
   el._h = null;
+  el.style.zoom = "";
+  remDraw(PEERMODE && (!joinCode || netState !== "on") ? null : st);
   if (PEERMODE && !joinCode) {
     el.innerHTML = `<p class="q">${t("p_code")}</p><input type="text" id="pcode" maxlength="4" autocapitalize="characters" autocomplete="off" style="font-family:var(--d);font-size:48px;text-align:center;letter-spacing:.3em;text-transform:uppercase;min-height:80px"><button class="pri big" id="pgo">${t("p_join")}</button><button class="ghost" data-go="live" style="margin-top:10px">📺 ${t("p_tv")}</button>`;
     $("pcode").focus();
@@ -114,6 +116,7 @@ function renderPhone() {
     h += `<div class="bar"><button id="psw">${t("p_sw")}</button></div>`;
     if (h !== was) el.innerHTML = h;
     el._h = h;
+    phFit();
     return;
   }
   if (!g || st.ph === "idle")
@@ -137,7 +140,28 @@ function renderPhone() {
   h += `<div class="bar"><button id="psw">${t("p_sw")}</button></div>`;
   if (h !== was) el.innerHTML = h;
   el._h = h;
+  phFit();
 }
+/* every answer has to be on the screen at once, or the lower ones lose time. Too long for this phone? Then all of it gets
+   a little smaller. The remote's strip counts too */
+function phFit() {
+  const el = $("pv");
+  el.style.zoom = "";
+  const b = [...el.querySelectorAll("[data-ta],[data-pa],[data-act],[data-v]")].pop();
+  if (!b || b.closest(".rvp")) return;
+  const top = el.getBoundingClientRect().top,
+    room = innerHeight - remStrip() - (top + scrollY) - 8,
+    k = room / (b.getBoundingClientRect().bottom - top);
+  if (k < 1) el.style.zoom = Math.max(0.65, k).toFixed(3);
+}
+
+for (const [on, ev] of [
+  [window, "resize"],
+  [document.fonts, "loadingdone"],
+])
+  on?.addEventListener(ev, () => {
+    if (view === "play" && $("pv")) phFit();
+  });
 /* the phone cheers or groans once per result */
 let phHeard = null;
 
@@ -193,7 +217,7 @@ function tvPhone(st) {
     turn = `<div class="res" style="font-size:44px;color:var(--gold)">${t("tv_your")}</div>`,
     others = `<p class="q">${esc(P(T.tv_turn.map((x) => x.replace("{n}", pn(tv.p)))))}</p>`;
   if (["home", "new", "setup"].includes(tv.g))
-    return `<div class="wait" style="font-size:26px">🎉<br>${t("p_in")}</div>`;
+    return `<div class="wait" style="font-size:26px">🎉<br>${t(st.rem?.p === myId ? "rem_you" : "p_in")}</div>`;
   if (tv.g === "reveal") return rvPhone(st, tv);
   if (tv.g === "wheel") {
     if (tv.busy) return ttl + look;
@@ -212,7 +236,7 @@ function tvPhone(st) {
   }
   if (tv.g === "ladder") {
     if (tv.pop && tv.pop.i === myIdx)
-      return `${ttl}<p class="q">${t("tv_landed")}</p><div class="res" style="font-size:38px;line-height:1.15">${B(tv.pop.title || ["", ""])}</div><button class="pri big" data-act="cont">▶ ${t(tv.pop.btn === "ls_swapbtn" ? "ls_swapbtn" : "g_next")}</button>`;
+      return `${ttl}<p class="q">${t("tv_landed")}</p><div class="res" style="font-size:38px;line-height:1.15">${B(tv.pop.title || ["", ""])}</div><button class="pri big" data-act="cont">▶ ${t(["ls_swapbtn", "g_cont"].includes(tv.pop.btn) ? tv.pop.btn : "g_next")}</button>`;
     if (tv.p === myIdx && !tv.pop && tv.k !== "end") {
       let h = ttl + turn;
       if (tv.k === "pick")
@@ -232,11 +256,11 @@ function tvPhone(st) {
   if (tv.g === "pixel") {
     const mine = myAns && myAns.r === "px" + tv.r ? myAns.v : null;
     if (tv.ph === "run" || tv.ph === "shown") {
-      let h = `${ttl}<p class="q">${tv.ph === "shown" ? (mine == null ? "" : mine === tv.ok ? "🎉 " + t("px_right") : t("px_wrong") + phBug()) : mine != null ? t("px_locked") : t("px_ans")}</p><div class="phopts">`;
+      let h = `${ttl}<p class="q">${tv.ph === "shown" ? (mine == null ? "" : mine === tv.ok ? "🎉 " + t("px_right") : t("px_wrong") + phBug()) : mine != null ? t("px_locked") : t("px_ans")}</p><div class="phopts six">`;
       h += (tv.opts || [])
         .map(
           (o, j) =>
-            `<button data-pa="${j}" class="${tv.ph === "shown" ? (j === tv.ok ? "yes" : "no") : mine === j ? "on" : ""}" ${mine != null || tv.ph === "shown" ? "disabled" : ""}><b>${"ABCDEF"[j]}</b> ${B(o)}</button>`,
+            `<button data-pa="${j}" class="${tv.ph === "shown" ? (j === tv.ok ? "yes" : "no") : mine === j ? "on" : ""}" ${mine != null || tv.ph === "shown" ? "disabled" : ""}><b>${"ABCDEF"[j]}</b><span>${B(o)}</span></button>`,
         )
         .join("");
       return h + "</div>";

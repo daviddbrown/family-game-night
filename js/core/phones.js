@@ -15,7 +15,7 @@ Object.assign(T, {
   in_ans: ["Answered", "답한 사람"],
   j_code: ["Room code", "방 코드"],
   j_wait: ["Starting…", "준비 중…"],
-  j_err: ["Can't go online. Reload the page.", "온라인 연결 실패. 새로 고침하세요."],
+  j_err: ["Can't go online. Trying again…", "온라인 연결 실패. 다시 시도하는 중…"],
   j_wifi: [
     "Phones work best on the home Wi-Fi. No sign-in needed.",
     "폰은 집 와이파이에 연결하세요. 로그인 필요 없어요.",
@@ -82,33 +82,60 @@ function netAfter() {
   }
 }
 
-function hostCode() {
+/* The room code belongs to this tab, so it stays the same after a reload. The browser remembers the last one too.
+   fresh: a new code for this tab alone, for when another tab is already using the remembered one */
+function hostCode(fresh) {
   let c = "";
   try {
-    c = localStorage.getItem("fgn26code") || "";
+    if (!fresh) c = sessionStorage.getItem("fgn26code") || localStorage.getItem("fgn26code") || "";
   } catch (e) {}
   if (!/^[A-Z]{4}$/.test(c)) {
     const L = "ABCDEFGHJKMNPQRSTUVWXYZ";
     c = Array.from({ length: 4 }, () => L[(Math.random() * L.length) | 0]).join("");
-    try {
-      localStorage.setItem("fgn26code", c);
-    } catch (e) {}
   }
+  try {
+    sessionStorage.setItem("fgn26code", c);
+    if (!fresh) localStorage.setItem("fgn26code", c);
+  } catch (e) {}
   return c;
 }
+/* proves to the connection service that a reloaded TV is the same TV, so it gets its room code back at once */
+function hostToken() {
+  let k = "";
+  try {
+    k = sessionStorage.getItem("fgn26tok") || newId() + newId();
+    sessionStorage.setItem("fgn26tok", k);
+  } catch (e) {}
+  return k || newId();
+}
+/* tabs of this browser tell each other which room codes are in use */
+const TABS = typeof BroadcastChannel === "function" ? new BroadcastChannel("fgn26host") : null;
 
-const QUIET = 9000;
+let codeUsed = "";
 
-function netHost(tries = 0) {
+if (TABS)
+  TABS.onmessage = ({ data }) => {
+    if (NET?.mode === "host" && netState === "on" && data?.ask === NET.code)
+      TABS.postMessage({ used: NET.code });
+    else if (data?.used) codeUsed = data.used;
+  };
+
+const QUIET = 9000,
+  /* the service lets go of a TV that vanished after about a minute */
+  HOLD = 75000;
+
+function netHost() {
   if (NET && NET.mode === "host") return;
   if (NET) NET.close();
-  const code = hostCode();
   netState = "wait";
-  const pr = new Peer("fgn26-" + code.toLowerCase(), window.FGN_PEER || {}),
-    conns = new Map(),
+  const conns = new Map(),
     pres = new Map(),
-    seen = new Map();
-  let own = null;
+    seen = new Map(),
+    t0 = Date.now();
+  let own = null,
+    pr = null,
+    dead = false,
+    retry = 0;
   /* phones say hello every 3 seconds; one that has gone quiet shows as not connected, but its last answer still counts */
   let offN = 0;
   const isOff = (k) => Date.now() - (seen.get(k) || 0) > QUIET,
@@ -122,7 +149,7 @@ function netHost(tries = 0) {
     }, 1500);
   const R = {
     mode: "host",
-    code,
+    code: hostCode(),
     presence(p) {
       own = p;
       for (const c of conns.values())
@@ -136,79 +163,102 @@ function netHost(tries = 0) {
       return [{ presence: own }, ...[...pres].map(([k, p]) => ({ presence: p, off: isOff(k) }))];
     },
     close() {
+      dead = true;
       clearInterval(beat);
+      clearTimeout(retry);
       try {
-        pr.destroy();
+        pr?.destroy();
       } catch (e) {}
     },
   };
   NET = R;
   room = R;
   roomTried = true;
-  pr.on("open", () => {
-    netState = "on";
-    pushPresence();
-    onNet();
-  });
-  pr.on("connection", (c) => {
-    conns.set(c.peer, c);
-    c.on("open", () => {
-      if (own)
-        try {
-          c.send({ t: "p", p: own });
-        } catch (e) {}
-    });
-    c.on("data", (d) => {
-      if (conns.get(c.peer) !== c) return;
-      const was = seen.get(c.peer) || 0;
-      seen.set(c.peer, Date.now());
-      if (d && d.t === "p" && d.p && typeof d.p === "object") {
-        pres.set(c.peer, d.p);
+  /* losing the service doesn't drop phones that are already in. Keep trying to get back to it, so new ones can join */
+  const again = (ms = 2500) => {
+    clearTimeout(retry);
+    retry = setTimeout(() => {
+      if (dead) return;
+      if (!pr || pr.destroyed) ask();
+      else if (pr.disconnected) pr.reconnect();
+    }, ms);
+  };
+  /* another tab may be hosting with this code already: ask first, and give it a moment to answer */
+  const ask = () => {
+    codeUsed = "";
+    TABS?.postMessage({ ask: R.code });
+    clearTimeout(retry);
+    retry = setTimeout(() => {
+      if (dead) return;
+      if (codeUsed === R.code) {
+        R.code = hostCode(true);
         onNet();
-      } else if (Date.now() - was > QUIET) onNet();
-    });
-    c.on("close", () => {
-      if (conns.get(c.peer) !== c) return;
-      conns.delete(c.peer);
-      pres.delete(c.peer);
-      seen.delete(c.peer);
-      onNet();
+      }
+      open();
+    }, 120);
+  };
+  const open = () => {
+    const x = (pr = new Peer("fgn26-" + R.code.toLowerCase(), { token: hostToken(), ...window.FGN_PEER }));
+    x.on("open", () => {
+      netState = "on";
       pushPresence();
-    });
-    c.on("error", () => {});
-  });
-  pr.on("disconnected", () => {
-    try {
-      pr.reconnect();
-    } catch (e) {}
-  });
-  pr.on("error", (e) => {
-    if (e && e.type === "unavailable-id") {
-      R.close();
-      NET = null;
-      if (tries >= 3)
-        try {
-          localStorage.removeItem("fgn26code");
-        } catch (x) {}
-      setTimeout(() => netHost(tries + 1), 2500);
-      /* "webrtc" is one phone failing to connect. That phone tries again; the TV itself is fine */
-    } else if (e?.type !== "webrtc") {
-      netState = "err";
       onNet();
-    }
-  });
+    });
+    x.on("connection", (c) => {
+      conns.set(c.peer, c);
+      c.on("open", () => {
+        if (own)
+          try {
+            c.send({ t: "p", p: own });
+          } catch (e) {}
+      });
+      c.on("data", (d) => {
+        if (conns.get(c.peer) !== c) return;
+        const was = seen.get(c.peer) || 0;
+        seen.set(c.peer, Date.now());
+        if (d && d.t === "p" && d.p && typeof d.p === "object") {
+          pres.set(c.peer, d.p);
+          onNet();
+        } else if (Date.now() - was > QUIET) onNet();
+      });
+      c.on("close", () => {
+        if (conns.get(c.peer) !== c) return;
+        conns.delete(c.peer);
+        pres.delete(c.peer);
+        seen.delete(c.peer);
+        onNet();
+        pushPresence();
+      });
+      c.on("error", () => {});
+    });
+    x.on("disconnected", () => again());
+    x.on("error", (e) => {
+      /* "webrtc" is one phone failing to connect. That phone tries again; the TV itself is fine */
+      if (dead || e?.type === "webrtc") return;
+      if (e?.type === "unavailable-id") {
+        x.destroy();
+        if (Date.now() - t0 > HOLD) R.code = hostCode(true);
+      } else {
+        netState = "err";
+        onNet();
+      }
+      again();
+    });
+  };
+  ask();
 }
 
 function netJoin(code) {
   if (NET && NET.mode === "phone" && NET.code === code) return;
   if (NET) NET.close();
   netState = "wait";
-  const pr = new Peer(window.FGN_PEER || {});
-  let c = null,
+  let pr = null,
+    c = null,
     hostP = null,
     own = null,
     dead = false,
-    retry = 0;
+    retry = 0,
+    back = 0;
   const beat = setInterval(() => {
     if (c && c.open)
       try {
@@ -233,8 +283,9 @@ function netJoin(code) {
       dead = true;
       clearInterval(beat);
       clearTimeout(retry);
+      clearTimeout(back);
       try {
-        pr.destroy();
+        pr?.destroy();
       } catch (e) {}
     },
   };
@@ -246,7 +297,7 @@ function netJoin(code) {
     retry = setTimeout(connect, ms);
   };
   const connect = () => {
-    if (dead) return;
+    if (dead || !pr?.open) return;
     if (c && !c.open) c.close();
     /* a connection that never opens says nothing, so start over after a while */
     again(10000);
@@ -276,24 +327,39 @@ function netJoin(code) {
     });
     c.on("error", () => {});
   };
-  pr.on("open", connect);
-  pr.on("disconnected", () => {
-    try {
-      pr.reconnect();
-    } catch (e) {}
-  });
-  pr.on("error", (e) => {
-    if (e && e.type === "peer-unavailable") {
-      netState = "nohost";
-      onNet();
-      again(3000);
-    } else if (e?.type === "webrtc") {
-      if (!c?.open) again(1500);
-    } else {
-      netState = "err";
-      onNet();
-    }
-  });
+  /* the service only introduces the phone to the TV. Losing it later changes nothing while the two are still talking */
+  const lost = () => {
+    clearTimeout(back);
+    back = setTimeout(() => {
+      if (dead) return;
+      if (pr.destroyed) open();
+      else if (pr.disconnected) pr.reconnect();
+    }, 2000);
+  };
+  const open = () => {
+    const x = (pr = new Peer(window.FGN_PEER || {}));
+    x.on("open", () => {
+      if (!c?.open) connect();
+    });
+    x.on("disconnected", lost);
+    x.on("error", (e) => {
+      if (dead) return;
+      if (e?.type === "peer-unavailable") {
+        if (c?.open) return;
+        netState = "nohost";
+        onNet();
+        again(3000);
+      } else if (e?.type === "webrtc") {
+        if (!c?.open) again(1500);
+      } else {
+        lost();
+        if (c?.open) return;
+        netState = "err";
+        onNet();
+      }
+    });
+  };
+  open();
 }
 
 let roomTried = false,
@@ -416,10 +482,12 @@ function joinAs(id, n) {
     k = N() - 1;
   }
   const was = S.players[k].id;
-  if (S.pxg[was]) {
-    S.pxg[id] = S.pxg[was];
-    delete S.pxg[was];
-  }
+  for (const g of [S.pxg, S.tg])
+    if (g[was]) {
+      g[id] = g[was];
+      delete g[was];
+    }
+  if (S.rem && S.rem === was) S.rem = id;
   S.players[k].n = n;
   S.players[k].id = id;
   save();
@@ -494,6 +562,7 @@ function tvInfo() {
   }
   if (view === "trivia") {
     const q = tq();
+    if (q && tDone()) return { g: "trivia", ph: "done" };
     if (q)
       return {
         g: "trivia",
@@ -513,11 +582,11 @@ function tvInfo() {
 function pushPresence() {
   if (!room) return;
   let p;
-  if (view === "live") p = { role: "host", st: hostSt() };
+  if (view === "live") p = { role: "host", st: { ...hostSt(), rem: remInfo() } };
   else if (view === "play")
     p = myId || myAct ? { role: "player", pid: myId, ans: myAns, act: myAct } : { role: null };
   else if (wasHost)
-    p = { role: "host", st: Object.assign(hostSt(), { v: view, tv: tvInfo(), t: Date.now() }) };
+    p = { role: "host", st: { ...hostSt(), v: view, tv: tvInfo(), rem: remInfo(), t: Date.now() } };
   else p = { role: null };
   room.presence(p).catch(() => {});
 }
@@ -530,6 +599,7 @@ function tvActs() {
     if (seenActs.has(a.id)) continue;
     seenActs.add(a.id);
     if (a.a === "join") joinAs(String(pr.pid), a.n);
+    else if (a.a === "rem") remAct(pIdx(pr), a);
     else tvAct(pIdx(pr), String(a.a), +a.v);
     /* always answer, so a button on the phone never stays greyed out */ pushPresence();
   }
@@ -615,11 +685,30 @@ function hostSync() {
 }
 
 const answers = () => phoneAns(H().r, (v) => v);
+/* has every connected phone answered? Says yes after a moment, so the last answer shows on the TV first.
+   o remembers the round: a phone that dropped out without answering gets a few seconds to come back */
+const allNew = () => ({ seen: new Set(), t: 0 });
+
+function allIn(o, A) {
+  const on = phoneSet(),
+    now = performance.now();
+  for (const i of on) o.seen.add(i);
+  if (!on.size || !$("mod").hidden || [...on].some((i) => !(i in A))) {
+    o.t = 0;
+    return false;
+  }
+  const gone = [...o.seen].some((i) => !(i in A));
+  if (!o.t) {
+    o.t = now;
+    if (!gone) SND.allin();
+  }
+  return now - o.t >= (gone ? 6000 : 900);
+}
 /* QR code, room code and phone count */
 function joinHTML() {
   const pc = phoneCount();
   if (PEERMODE) {
-    const code = hostCode(),
+    const code = NET?.mode === "host" ? NET.code : hostCode(),
       url = location.href.split("#")[0] + "#play-" + code;
     return `<h3>${t("j_title")}</h3><div class="qr">${liveQR(url)}</div><div style="text-align:center"><div class="note">${esc(tp("j_code"))}</div><div class="d" style="font-size:clamp(40px,4vw,64px);letter-spacing:.15em;color:var(--gold)">${esc(code)}</div></div><ol><li>${esc(tp("j1"))}</li><li>${esc(tp("j3"))}</li></ol><div style="text-align:center"><span class="pill${pc ? " on" : netState === "on" ? " ok" : ""}">${netState === "on" ? pc + " " + esc(pick(T.j_on)) : esc(pick(netState === "err" ? T.j_err : T.j_wait))}</span></div><p class="note">${esc(tp("j_wifi"))}</p><div class="url">${esc(url)}</div>`;
   }

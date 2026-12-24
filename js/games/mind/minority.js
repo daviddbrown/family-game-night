@@ -87,14 +87,16 @@ Object.assign(PLAY, {
       m = G.m;
     finish(
       ids.map((i) => [i, A[i], all ? 0 : tie ? 1 : A[i] === k ? 2 : 0]),
-      all
-        ? ["Everyone picked the same side!", "모두 같은 쪽을 골랐어요!"]
-        : tie
-          ? ["An even split! Everyone gets 1.", "똑같이 나뉘었어요! 모두 1점!"]
-          : [
-              `${m[k][0] || m[k][1]} wins, ${c[k]} to ${c[1 - k]}!`,
-              `${c[k]} 대 ${c[1 - k]}, ${m[k][1] || m[k][0]} 승리!`,
-            ],
+      !ids.length
+        ? ["Nobody picked a side!", "아무도 고르지 않았어요!"]
+        : all
+          ? ["Everyone picked the same side!", "모두 같은 쪽을 골랐어요!"]
+          : tie
+            ? ["An even split! Everyone gets 1.", "똑같이 나뉘었어요! 모두 1점!"]
+            : [
+                `${m[k][0] || m[k][1]} wins, ${c[k]} to ${c[1 - k]}!`,
+                `${c[k]} 대 ${c[1 - k]}, ${m[k][1] || m[k][0]} 승리!`,
+              ],
     );
     frame({ wait: 1 });
     SND.drum(1.6);

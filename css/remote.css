@@ -1,0 +1,149 @@
+/* the remote: a strip of host buttons at the bottom of one player's phone */
+#rem {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 48;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: var(--stage);
+  border-top: 3px solid var(--gold);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.5);
+  word-break: keep-all;
+}
+body:not(.phone) #rem {
+  display: none;
+}
+body.phone {
+  padding-bottom: var(--rem, 0px);
+}
+#rem button {
+  padding: 4px 10px;
+  line-height: 1.15;
+}
+#rem button small.al {
+  font-size: 0.72em;
+  margin: 0;
+}
+#rem.wait .rb,
+#rem.wait .rs {
+  opacity: 0.5;
+}
+.rb {
+  display: flex;
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.rb button {
+  flex: 1 1 0;
+  min-height: 54px;
+  font-size: 18px;
+}
+.rb .mo {
+  flex: 0 0 64px;
+  font-size: 22px;
+  border-color: var(--gold);
+  background: none;
+}
+.rb .mo:only-child {
+  flex: 1;
+}
+.rb .mo small {
+  display: block;
+  font-size: 12px;
+}
+.rs {
+  max-width: 520px;
+  max-height: calc(100vh - 190px);
+  max-height: calc(100dvh - 190px);
+  overflow: auto;
+  margin: 0 auto 10px;
+}
+.rs p {
+  margin: 8px 0 6px;
+  font-weight: 700;
+  text-align: center;
+}
+.rs p small {
+  display: inline;
+  margin-left: 0.5em;
+}
+.rg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.rg button {
+  flex: 1 1 30%;
+  min-height: 52px;
+  font-size: 17px;
+}
+.rg.four button {
+  flex-basis: 20%;
+  padding: 4px;
+}
+.rg button:has(i) {
+  flex-basis: 45%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.rg i {
+  font-style: normal;
+  font-size: 24px;
+}
+.rg button.on {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 22%, var(--card));
+}
+/* messages stay clear of the strip */
+body.phone #toast {
+  top: 96px;
+  bottom: auto;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+/* during the opening show the whole phone is in play, so it shrinks to one small button that opens the rest */
+#rem.mini {
+  inset: 8px 8px auto auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#rem.mini button {
+  min-height: 40px;
+  font-size: 13px;
+  background: rgba(20, 8, 12, 0.75);
+}
+#rem.mini .mo {
+  flex: 0 0 48px;
+  order: 1;
+  font-size: 20px;
+}
+#rem.mini .mo small {
+  display: none;
+}
+/* choosing who gets it, on the TV */
+#remp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+#remp button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  border: 3px solid var(--c, var(--line));
+  font-size: 22px;
+}
+#remp button[aria-pressed="true"] {
+  outline: 4px solid var(--gold);
+  outline-offset: 2px;
+}

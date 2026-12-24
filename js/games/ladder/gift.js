@@ -102,7 +102,7 @@ function stopHit(i, s, auto) {
     title,
     pts: it.pts,
     icon: "🎁",
-    btn: S.lad.sw === i ? "ls_swapbtn" : "g_next",
+    btn: S.lad.sw === i ? "ls_swapbtn" : S.lad.more === i ? "g_cont" : "g_next",
     tone: it.pts < 0 ? -1 : 0,
     hum: it.pts < 0 ? ["lose", i] : null,
   });

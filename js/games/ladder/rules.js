@@ -171,6 +171,15 @@ const isSwap = (it) =>
       /(사다리|줄).*(바꾸|바꿔|교환)/.test(x),
   );
 
+/* a "move again" stop, spotted the same way: that player goes once more before anyone else */
+const isAgain = (it) =>
+  !!it &&
+  it.t.some(
+    (x) =>
+      /\b(move|go) again\b|\b(extra|bonus) (turn|move)\b/i.test(x) ||
+      /한\s*번\s*더\s*(이동|가|출발|내려)/.test(x),
+  );
+
 const swapWith = (i) => S.players.map((_, j) => j).filter((j) => j !== i && !S.lad.done.includes(j));
 /* which stops each player really landed on; after a swap this no longer matches the path they are on */
 const ladGot = () =>
@@ -206,6 +215,7 @@ function ladTurn() {
     if (!(p in L.add)) return { k: "add", p };
   }
   if (L.sw != null) return { k: "swap", p: L.sw };
+  if (L.more != null && !L.done.includes(L.more)) return { k: "go", p: L.more };
   let p = null;
   for (const q of L.sord)
     if (!L.done.includes(q) && (p == null || (L.prog[q] || 0) < (L.prog[p] || 0))) p = q;

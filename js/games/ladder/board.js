@@ -430,6 +430,7 @@ function ladGo(i) {
     }
     ac();
     ladBusy = true;
+    delete S.lad.more;
     pushPresence();
     const D = ladDist(i),
       p = S.lad.prog[i] || 0,
@@ -480,6 +481,7 @@ function ladGo(i) {
         (ladGot()[i] ||= []).push({ k: s.k });
         S.lad.prog[i] = p + 1;
         if (isSwap(stopIt(s)) && swapWith(i).length) S.lad.sw = i;
+        if (isAgain(stopIt(s))) S.lad.more = i;
         save();
         ladBusy = false;
         stopHit(i, s).then(() => {
