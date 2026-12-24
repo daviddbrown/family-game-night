@@ -369,6 +369,7 @@ function hostUpd() {
   inUpd();
   joinTag();
   if (view === "wheel" && !wSpin) wWhoDraw();
+  if (view === "reveal") rvUpd();
 }
 /* phones connected / people in the game */
 function joinTag() {
@@ -450,6 +451,7 @@ let wasHost = false,
 const seenActs = new Set();
 
 function tvInfo() {
+  if (view === "reveal") return rvInfo();
   if (view === "ladder" && lstage === "play" && ladLive()) {
     const L = S.lad;
     if (L.pk) {
@@ -533,6 +535,10 @@ function tvActs() {
 
 function tvAct(i, a, v) {
   if (i < 0) return;
+  if (view === "reveal") {
+    rvAct(i, a, v);
+    return;
+  }
   if (a === "spin") {
     if (view === "wheel" && !wSpin && wWho() === i) wGo();
     return;

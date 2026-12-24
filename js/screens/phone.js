@@ -191,6 +191,7 @@ function tvPhone(st) {
     others = `<p class="q">${esc(P(T.tv_turn.map((x) => x.replace("{n}", pn(tv.p)))))}</p>`;
   if (["home", "new", "setup"].includes(tv.g))
     return `<div class="wait" style="font-size:26px">🎉<br>${t("p_in")}</div>`;
+  if (tv.g === "reveal") return rvPhone(st, tv);
   if (tv.g === "wheel") {
     if (tv.busy) return ttl + look;
     return tv.p === myIdx
@@ -270,6 +271,10 @@ function phoneClick(e) {
   if (!b) return;
   ac();
   stayAwake();
+  if (b.dataset.rv) {
+    rvTap(b);
+    return;
+  }
   if (b.dataset.act) {
     phoneAct(b.dataset.act, { v: +(b.dataset.v || 0) });
     b.disabled = true;

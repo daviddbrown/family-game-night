@@ -1,6 +1,18 @@
 const HOW = {};
 /* ---------- router ---------- */
-const VIEWS = ["home", "new", "ladder", "wheel", "trivia", "pixel", "live", "podium", "setup", "play"];
+const VIEWS = [
+  "home",
+  "new",
+  "reveal",
+  "ladder",
+  "wheel",
+  "trivia",
+  "pixel",
+  "live",
+  "podium",
+  "setup",
+  "play",
+];
 
 const TITLES = {
   new: "n_new",
@@ -146,6 +158,7 @@ function route() {
   else if (view !== "podium") podTok++;
   nwIn = view === "new" && pv !== "new" && nstep === 1;
   document.body.classList.toggle("phone", view === "play");
+  if (pv === "reveal" && view !== "reveal") rvEnd();
   if (pv !== view) {
     menuOpen(false);
     humHide();
