@@ -56,8 +56,7 @@ R.new = () => {
   $("view").innerHTML =
     `<div class="v wiz dance" style="max-width:1300px">${dots}<h1>${t("n_title")}</h1><p class="wsub">${esc(tp("n_sub"))}</p>
   <div class="lobby"><div><div class="plist" id="plist">${S.players.map((p, i) => `<div class="nrow${ent || i === nwAdd ? " fly" : ""}" style="--c:${col(i)};--k:${ent ? i : 0};--w:${wait}s;--fx:${i % 2 ? "" : "-"}110vw"><button class="av" data-col="${i}" style="--c:${col(i)};--k:${i}" aria-label="colour">${ini(nm(i))}</button><input type="text" id="pn${i}" data-pn="${i}" maxlength="24" value="${esc(/^Player \d+$/.test(p.n) ? "" : p.n)}" placeholder="${esc(nm(i))}">${pst(i, 1)}<button class="x" data-delp="${i}" ${N() <= 2 ? "disabled" : ""} aria-label="${esc(tp("del"))}">×</button></div>`).join("")}</div>
-  <div class="bar" style="margin-top:12px"><button class="gold" id="naddp" ${N() >= 8 ? "disabled" : ""}>+ ${t("s_addp")}</button></div>
-  <div class="bar gobar"><button class="pri big xl" id="ngo">${t("n_go")}</button></div></div><aside class="panel join" data-join>${joinHTML()}</aside></div></div>`;
+  <div class="bar gobar"><button class="gold" id="naddp" ${N() >= 8 ? "disabled" : ""}>+ ${t("s_addp")}</button><button class="pri big xl" id="ngo">${t("n_go")}</button></div></div><aside class="panel join" data-join>${joinHTML()}</aside></div></div>`;
   nwAdd = -1;
   const pl = $("plist");
   pl.oninput = (e) => {

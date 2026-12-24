@@ -1,9 +1,9 @@
 /* scoreboard */
 #sb {
   display: flex;
-  gap: 10px;
+  gap: 14px;
   justify-content: center;
-  padding: 10px clamp(12px, 2.5vw, 36px) 14px;
+  padding: 12px var(--edge) 18px;
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.6), transparent);
   flex-wrap: wrap;
 }
@@ -15,7 +15,7 @@
   border: 2px solid var(--line);
   border-bottom: 5px solid var(--c);
   border-radius: 18px;
-  padding: 6px 8px 6px 6px;
+  padding: 8px 10px 8px 8px;
   min-width: 0;
   flex: 1 1 150px;
   max-width: 260px;

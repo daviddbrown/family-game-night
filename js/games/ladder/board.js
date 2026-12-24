@@ -23,7 +23,7 @@ function ladBoard() {
   else
     card = `<span class="pill">🏁</span><div class="tx">${kick}${H(T.ls_end, isPk() && L.pz.length ? T.ls_endpk : T.ls_endsub)}</div><div class="bar">${isPk() && L.pz.length ? `<button class="gold big" id="lpk">👑 ${t("l_pickgo")}</button>` : ""}<button class="${isPk() && L.pz.length ? "" : "pri big"}" id="lnew2">${t("l_again")}</button></div>`;
   $("view").innerHTML = `<div class="v board"><div class="stepc">${card}</div>
-  <div class="lgrid" id="ltop" inert style="--n:${n}"></div><div class="lfig" id="lfig" style="min-height:${240 + L.ns * 22}px"><span class="bow l">🎀</span><span class="bow r">🎀</span><svg id="lsvg"></svg></div>
+  <div class="lgrid" id="ltop" inert style="--n:${n}"></div><div class="lfig" id="lfig" style="min-height:min(${240 + L.ns * 22}px,max(290px,35vh))"><span class="bow l">🎀</span><span class="bow r">🎀</span><svg id="lsvg"></svg></div>
   <div class="grand">${isPk() ? "👑 " + esc(P(["Bottom bonus", "도착 보너스"])) : "🏆 " + esc(tp("l_grand"))}</div><div class="lgrid" id="lbot" style="--n:${n}"></div>
   <div class="lres" id="lres"></div>
   <div class="bar"><button id="lnew">${t("l_again")}</button><button id="lpick">${t("l_other")}</button></div></div>`;

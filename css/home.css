@@ -38,7 +38,7 @@
   height: 82%;
 }
 .gc .tx {
-  padding: 12px 16px 14px;
+  padding: 16px 20px 18px;
 }
 .gc h3 {
   margin: 0;
@@ -78,9 +78,9 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px 22px;
-  margin: 4px 0 clamp(10px, 1.6vh, 18px);
-  padding: 10px 18px;
+  gap: 14px 28px;
+  margin: 0 0 var(--stack);
+  padding: 14px 22px;
   background: rgba(255, 255, 255, 0.05);
   border: 2px solid var(--line);
   border-radius: 20px;
@@ -109,7 +109,7 @@
   flex: 1;
   justify-content: flex-start;
 }
-@media (max-width: 800px) {
+@media (max-width: 1100px) {
   .tonight .ch,
   .tonight .mini,
   .tonight .bar {
@@ -148,17 +148,17 @@
     min-height: 64px;
   }
   .homev .gc .tx {
-    padding: 8px 14px 10px;
+    padding: 10px 16px 12px;
   }
   .homev .games {
-    gap: 12px;
+    gap: 14px;
   }
   .homev .tonight {
-    padding: 6px 16px;
-    margin-bottom: 10px;
+    padding: 12px 18px;
+    margin-bottom: 14px;
   }
   .homev .mini {
-    gap: 8px;
+    gap: 12px 10px;
   }
   .homev .mini span.m {
     font-size: 15px;
@@ -181,10 +181,12 @@
 .mini {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 14px 12px;
   justify-content: center;
 }
 .mini span.m {
+  flex: none;
+  max-width: 100%;
   display: flex;
   align-items: center;
   gap: 8px;

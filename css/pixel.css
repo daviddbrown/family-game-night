@@ -81,7 +81,7 @@ body:has(#pxc) #lights div {
 }
 .pxopts {
   display: grid;
-  gap: clamp(8px, 1.2vh, 14px);
+  gap: clamp(10px, 1.5vh, 16px);
 }
 .pxopts .opt,
 .pxans {
@@ -153,11 +153,11 @@ body:has(#pxc) #lights div {
 .pxmany {
   background: var(--card2);
   border-radius: 18px;
-  padding: 12px 18px;
+  padding: 14px 12px;
   text-align: center;
 }
 .pxmany p {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   font-weight: 700;
   font-size: clamp(18px, 1.4vw, 24px);
 }
@@ -236,4 +236,7 @@ body:has(#pxc) #lights div {
     padding: 6px 10px;
     gap: 8px;
   }
+}
+.pxmany .chips {
+  gap: 8px;
 }

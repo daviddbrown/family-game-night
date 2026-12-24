@@ -55,10 +55,10 @@
   background: rgba(255, 255, 255, 0.05);
   border: 2px solid var(--line);
   border-radius: 24px;
-  padding: clamp(16px, 1.6vw, 26px);
+  padding: clamp(14px, 2.4vh, 28px) clamp(18px, 1.8vw, 28px);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: clamp(12px, 2vh, 18px);
 }
 .wcard h3 {
   margin: 0;

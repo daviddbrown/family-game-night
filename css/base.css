@@ -16,6 +16,9 @@
   --gold: #ffc93c;
   --ok: #2ed47a;
   --bad: #ff5468;
+  /* shared spacing: page edge, and the gap between stacked blocks (tighter on short screens) */
+  --edge: clamp(14px, 2.5vw, 40px);
+  --stack: clamp(10px, 2vh, 22px);
   --d: "Black Han Sans", "Noto Sans KR", sans-serif;
 }
 :root[data-theme="light"],
@@ -198,7 +201,7 @@ label {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 6px clamp(12px, 2.5vw, 36px) 18px;
+  padding: clamp(8px, 1.8vh, 20px) var(--edge) clamp(16px, 3vh, 32px);
   width: 100%;
   max-width: 1800px;
   margin: 0 auto;
@@ -241,11 +244,11 @@ label {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: clamp(8px, 1.4vh, 16px);
+  gap: var(--stack);
 }
 .bar {
   display: flex;
-  gap: 10px;
+  gap: 14px;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
@@ -263,7 +266,7 @@ label {
   background: rgba(255, 255, 255, 0.04);
   border: 2px solid var(--line);
   border-radius: 22px;
-  padding: clamp(12px, 1.6vw, 24px);
+  padding: clamp(16px, 1.8vw, 28px);
 }
 @keyframes flip {
   from {
@@ -277,7 +280,7 @@ label {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 .chips button[aria-pressed="true"] {
   background: var(--ink);
@@ -340,8 +343,11 @@ body {
 .gobar {
   position: sticky;
   bottom: 0;
-  padding: 14px 0 10px;
-  background: linear-gradient(transparent, var(--bg) 35%);
+  /* the list behind fades out before it reaches the button, and the strip has no hard side edges */
+  margin: 0 -14px;
+  padding: 30px 14px 12px;
+  background: linear-gradient(transparent, var(--bg) 26px);
+  mask-image: linear-gradient(90deg, transparent, #000 14px calc(100% - 14px), transparent);
   z-index: 3;
 }
 .ghost {

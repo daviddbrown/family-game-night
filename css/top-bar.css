@@ -1,11 +1,27 @@
 /* top bar */
 #top {
-  display: flex;
+  display: grid;
   align-items: center;
-  gap: 12px;
-  padding: 10px clamp(12px, 2.5vw, 32px);
+  gap: 16px;
+  padding: 14px var(--edge) 8px;
   position: relative;
   z-index: 5;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+#logo,
+#bHome {
+  grid-column: 1;
+  justify-self: start;
+}
+#gtitle {
+  grid-column: 2;
+}
+#top .ctl {
+  grid-column: 3;
+  justify-self: end;
 }
 #logo {
   background: none;
@@ -109,18 +125,9 @@
   line-height: 1.15;
 }
 #bHome {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
-  font-size: 20px;
   min-height: 54px;
-  padding: 6px 20px 6px 14px;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
-}
-#bHome .ico {
-  width: 28px;
-  height: 28px;
-  stroke-width: 2.6;
+  padding: 6px 18px;
+  background: rgba(255, 255, 255, 0.05);
 }
 #bEnd {
   background: linear-gradient(180deg, #ffe08a, #f0a91a);
@@ -156,8 +163,8 @@
   max-height: calc(100vh - 120px);
   overflow: auto;
   flex-direction: column;
-  gap: 4px;
-  padding: 12px;
+  gap: 6px;
+  padding: 14px;
   background: var(--card);
   border: 2px solid var(--line);
   border-radius: 22px;
@@ -253,6 +260,7 @@ body.phone #menu #bSound[aria-pressed="false"] {
 }
 @media (max-width: 700px) {
   #top {
+    display: flex;
     flex-wrap: wrap;
     gap: 8px;
   }
@@ -273,8 +281,7 @@ body.phone #menu #bSound[aria-pressed="false"] {
     white-space: nowrap;
   }
   #bHome {
-    font-size: 17px;
-    padding: 6px 12px 6px 10px;
+    padding: 6px 12px;
   }
   #bHome small {
     display: none;

@@ -49,6 +49,9 @@
 .col .blk span {
   font-size: clamp(16px, 1.4vw, 24px);
 }
+.col.hid .blk > * {
+  visibility: hidden;
+}
 .col.hid .av,
 .col.hid .nm {
   opacity: 0;
@@ -56,6 +59,8 @@
 }
 .col.hid .blk {
   height: 12px;
+  overflow: hidden;
+  padding-top: 0;
 }
 .col .av,
 .col .nm {
@@ -84,7 +89,7 @@
 .tbp {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 14px;
   justify-content: center;
 }
 .tbp span.p {
