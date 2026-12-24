@@ -3083,7 +3083,7 @@ const main=p=>S.lang==="en"?(p[0]||p[1]):(p[1]||p[0]);
 
 /* ---------- state ---------- */
 function defS(){const st={v:3,pxn:10,pxc:0,pxg:{},lang:"both",players:["Player 1","Player 2","Player 3","Player 4","Player 5"].map((n,i)=>({n,c:PAL[i]})),
-  prizes:["Gift card 상품권","Chocolate 초콜릿","₩10,000","Lottery ticket 복권","Face masks 마스크팩"],scores:[0,0,0,0,0],
+  prizes:["Gift card 상품권","Chocolate 초콜릿","$10","Lottery ticket 복권","Face masks 마스크팩"],scores:[0,0,0,0,0],
   qs:clone(DQS),words:clone(DWORDS),mins:clone(DMIN),sound:true,music:true,voice:false,night:false,theme:"holiday",sbOn:false,seen:{},ladders:null,
   lad:null,wsrc:"players",wlist:"",wout:[],wrm:false,qord:[],qi:0,tsec:20,word:[],wi:0,csec:60,
   H:{g:null,r:Math.floor(Date.now()/1000)%1e8,ph:"idle",G:null,res:[],msg:["",""],last:null,t:0}};
@@ -3102,6 +3102,9 @@ function fix(st){const d=defS();for(const k in d)if(st[k]===undefined)st[k]=d[k]
   if(!st.xmas26){st.xmas26=1;if(!st.ladders.some(L=>L.id==="xmas"))st.ladders.unshift(XMAS_LAD())}
   /* saved ladders still holding the untouched old sample stops get the holiday list; edited ones are kept */
   if(!st.xstops26){st.xstops26=1;const old=DSTOPS.map(rowFromLine);for(const L of st.ladders)if(L&&sameStops(L.stops,old))L.stops=XMAS_LAD().stops}
+  /* the old sample prizes were in won; saved games get the dollar versions */
+  const usd=a=>Array.isArray(a)?a.map(x=>x==="₩10,000"?"$10":x==="₩5,000"?"$5":x):a;
+  st.prizes=usd(st.prizes);for(const L of st.ladders)if(L)L.prizes=usd(L.prizes);
   return st}
 function load(){let st=null;try{st=JSON.parse(localStorage.getItem("fgn26v3")||"null")}catch(e){}
   if(!st){st=defS();try{const o=JSON.parse(localStorage.getItem("fgn26")||"null");if(o&&Array.isArray(o.names)){st.players=o.names.slice(0,8).map((n,i)=>({n:String(n),c:PAL[i]}));st.prizes=(o.prizes||st.prizes).map(String);st.scores=(o.scores||[]).map(Number);if(o.lang)st.lang=o.lang}}catch(e){}}
@@ -3427,7 +3430,7 @@ const XMAS_LAD=()=>({id:"xmas",name:"Holiday Ladder Game / 홀리데이 사다�
 const sameStops=(a,b)=>Array.isArray(a)&&a.length===b.length&&a.every((r,i)=>r&&r.x===b[i].x&&ci(r.p,-9,9)===b[i].p);
 function exampleLadders(st){return[XMAS_LAD(),
   {id:"fam",name:"Family prizes / 가족 상품 사다리",prizes:st.prizes.slice(),stops:(st.lstops?String(st.lstops).split("\n").filter(l=>l.trim()).map(rowFromLine):XMAS_LAD().stops),ns:ci(st.lns??2,0,MAXSTOPS),hide:true},
-  {id:"mis",name:"Mission ladder / 미션 사다리",prizes:["Pick tonight's dessert / 오늘 디저트 고르기","No dishes tonight / 오늘 설거지 면제","Choose the next game / 다음 게임 고르기","₩5,000","Hugs from everyone / 모두에게 포옹 받기"],stops:MISSIONS.map(x=>({x,p:0})).concat([{x:"Bonus point / 보너스 1점",p:1},{x:"Oops! / 앗!",p:-1}]),ns:4,hide:true}]}
+  {id:"mis",name:"Mission ladder / 미션 사다리",prizes:["Pick tonight's dessert / 오늘 디저트 고르기","No dishes tonight / 오늘 설거지 면제","Choose the next game / 다음 게임 고르기","$5","Hugs from everyone / 모두에게 포옹 받기"],stops:MISSIONS.map(x=>({x,p:0})).concat([{x:"Bonus point / 보너스 1점",p:1},{x:"Oops! / 앗!",p:-1}]),ns:4,hide:true}]}
 const ladName=L=>P(splitBi(L.name))||P(T.lp_untitled);
 const ladById=id=>(S.ladders||[]).find(L=>L.id===id);
 const stopsOf=L=>(L.stops||[]).filter(r=>String(r.x||"").trim()||r.p).map(r=>({pts:ci(r.p,-9,9),t:splitBi(r.x)}));
