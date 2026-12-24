@@ -38,6 +38,10 @@
 .lp.done {
   opacity: 0.45;
 }
+/* room for the holiday hats under the turn card */
+#ltop {
+  padding-top: 14px;
+}
 .lfig {
   position: relative;
   flex: 1;
