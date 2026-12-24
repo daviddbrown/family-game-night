@@ -1,0 +1,158 @@
+/* wheel */
+.wwrap {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 48px);
+  align-items: center;
+}
+.wheel {
+  position: relative;
+  width: min(100%, 72vh);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+/* the shadow sits on a still disc behind the wheel, and the whole wheel turns as one layer, so a spin doesn't redraw either */
+.wheel::before {
+  content: "";
+  position: absolute;
+  inset: 0.5%;
+  border-radius: 50%;
+  background: #14070a;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+}
+.wheel > svg:not(.wptr) {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.wptr {
+  overflow: visible;
+  position: absolute;
+  left: 50%;
+  top: -3%;
+  width: 9%;
+  aspect-ratio: 0.75;
+  transform: translateX(-50%);
+  transform-origin: 50% 20%;
+  z-index: 2;
+}
+.wptr.wig {
+  animation: wig 0.12s;
+}
+@keyframes wig {
+  50% {
+    transform: translateX(-50%) rotate(-18deg);
+  }
+}
+.wside {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vh, 22px);
+}
+.wcard {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(16px, 1.6vw, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.wcard h3 {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: clamp(17px, 1.3vw, 22px);
+  line-height: 1.25;
+}
+.wcard small.al {
+  font-size: 0.72em;
+}
+.wsrc {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.28);
+}
+.wsrc button {
+  border-color: transparent;
+  background: none;
+  padding: 8px 6px;
+  min-height: 52px;
+  line-height: 1.2;
+}
+.wsrc button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.wopt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  min-height: 52px;
+}
+.wopt .chk {
+  margin: 0;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.wcard .ghost {
+  font-size: 16px;
+  line-height: 1.25;
+  align-self: flex-start;
+}
+.wres {
+  font-family: var(--d);
+  font-size: clamp(34px, 3.8vw, 68px);
+  color: var(--gold);
+  min-height: 1.2em;
+  line-height: 1.1;
+  margin: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+}
+.wres:empty::before {
+  content: attr(data-hint);
+  white-space: pre-line;
+  font:
+    700 clamp(18px, 1.5vw, 26px)/1.4 "Noto Sans KR",
+    sans-serif;
+  color: var(--mute);
+}
+@media (max-width: 800px) {
+  .wwrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#wwho p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0 0 14px;
+  font-weight: 700;
+  font-size: clamp(20px, 1.7vw, 30px);
+  line-height: 1.25;
+}
+#wwho p small.al {
+  flex-basis: 100%;
+  margin-top: -4px;
+}
+#wwho .chips button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-color: var(--c);
+}
+#wwho .av {
+  width: 28px;
+  height: 28px;
+  font-size: 15px;
+}
