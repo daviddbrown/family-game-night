@@ -127,7 +127,7 @@ Object.assign(T, {
 let stab = "players";
 
 R.setup = () => {
-  const tabs = ["players", "prizes", "ladders", "trivia", "photos", "minds", "backup"];
+  const tabs = ["players", "prizes", "ladders", "llog", "trivia", "photos", "minds", "backup"];
   $("view").innerHTML =
     `<div class="v st"><nav class="stn" id="stn">${tabs.map((k) => `<button data-tab="${k}" aria-current="${stab === k}">${t("s_" + k)}</button>`).join("")}</nav><div class="sp2" id="sp2"></div></div>`;
   $("stn").onclick = (e) => {
@@ -161,6 +161,7 @@ function setupBody() {
       .join("")}`;
   if (stab === "ladders")
     h += `<p class="note">${esc(tp("s_ladnote"))}</p>${S.ladders.map((L) => `<div class="row"><span class="d" style="color:var(--gold)">★</span><span style="flex:1;font-weight:700;font-size:20px">${esc(ladName(L))}</span><button data-sled="${esc(L.id)}">✎ ${t("lp_edit")}</button></div>`).join("")}<div><button class="gold" id="slnew">+ ${t("lp_new")}</button></div>`;
+  if (stab === "llog") h += ladLogHtml();
   if (stab === "photos")
     h += `<p class="note">${esc(tp("s_phnote"))}</p><label class="chk" style="margin:6px 0"><input type="checkbox" id="phbuilt" ${S.pxBuilt !== false ? "checked" : ""}><span>${t("s_phbuilt")}</span></label><div class="bar" style="justify-content:flex-start"><label class="gold big" style="cursor:pointer;padding:12px 24px;border-radius:18px;font-family:var(--d)">${B(T.s_phadd)}<input type="file" id="phfile" accept="image/*" multiple hidden></label></div><div class="phl">${PIX.map((x, i) => `<div class="row"><img src="${x.img}" alt=""><input type="text" data-phn="${i}" value="${esc(x.n)}" placeholder="${esc(P(T.s_phname))}"><button class="x" data-phd="${i}" aria-label="${esc(tp("del"))}">×</button></div>`).join("")}</div>`;
   if (stab === "words")
@@ -397,6 +398,18 @@ function setupBody() {
       prepEdit(b.dataset.sled || null);
       ladNext = "edit";
       go("ladder");
+      return;
+    }
+    if (b.id === "llclr") {
+      ask(
+        "c_llog",
+        () => {
+          S.llog = [];
+          save();
+          setupBody();
+        },
+        true,
+      );
       return;
     }
     if (b.id === "sampq") {
