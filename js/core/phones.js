@@ -11,8 +11,6 @@ Object.assign(T, {
   ],
   ps_on: ["on their phone", "폰으로 진행 중"],
   ps_off: ["phone not connected", "폰 연결 안 됨"],
-  pl_on: ["Phone ready", "폰 연결됨"],
-  pl_off: ["No phone yet", "폰 없음"],
   auto_b: ["No phone? Auto-play this turn", "폰이 없나요? 이번 차례 자동 진행"],
   in_ans: ["Answered", "답한 사람"],
   j_code: ["Room code", "방 코드"],
@@ -193,7 +191,8 @@ function netHost(tries = 0) {
           localStorage.removeItem("fgn26code");
         } catch (x) {}
       setTimeout(() => netHost(tries + 1), 2500);
-    } else {
+      /* "webrtc" is one phone failing to connect. That phone tries again; the TV itself is fine */
+    } else if (e?.type !== "webrtc") {
       netState = "err";
       onNet();
     }
@@ -242,10 +241,19 @@ function netJoin(code) {
   NET = R;
   room = R;
   roomTried = true;
+  const again = (ms) => {
+    clearTimeout(retry);
+    retry = setTimeout(connect, ms);
+  };
   const connect = () => {
     if (dead) return;
+    if (c && !c.open) c.close();
+    /* a connection that never opens says nothing, so start over after a while */
+    again(10000);
     const k = (c = pr.connect("fgn26-" + code.toLowerCase(), { reliable: true }));
     c.on("open", () => {
+      if (c !== k) return k.close();
+      clearTimeout(retry);
       netState = "on";
       if (own)
         try {
@@ -264,8 +272,7 @@ function netJoin(code) {
       hostP = null;
       netState = "wait";
       onNet();
-      clearTimeout(retry);
-      retry = setTimeout(connect, 2000);
+      again(2000);
     });
     c.on("error", () => {});
   };
@@ -279,8 +286,9 @@ function netJoin(code) {
     if (e && e.type === "peer-unavailable") {
       netState = "nohost";
       onNet();
-      clearTimeout(retry);
-      retry = setTimeout(connect, 3000);
+      again(3000);
+    } else if (e?.type === "webrtc") {
+      if (!c?.open) again(1500);
     } else {
       netState = "err";
       onNet();
@@ -330,17 +338,17 @@ function phoneAns(r, f) {
   return out;
 }
 /* "is this player's phone here?" badge on the host screen */
-const pstIn = (i, lob) => {
+const pstIn = (i) => {
   const on = phoneSet().has(i);
   return {
     on,
-    h: (on ? "📱 " : "📵 ") + esc(P(T[lob ? (on ? "pl_on" : "pl_off") : on ? "ps_on" : "ps_off"])),
+    h: (on ? "📱 " : "📵 ") + esc(P(T[on ? "ps_on" : "ps_off"])),
   };
 };
 
-const pst = (i, lob = 0) => {
-  const x = pstIn(i, lob);
-  return `<span class="pst${x.on ? "" : " off"}" data-ps="${i}" data-lob="${lob}">${x.h}</span>`;
+const pst = (i) => {
+  const x = pstIn(i);
+  return `<span class="pst${x.on ? "" : " off"}" data-ps="${i}">${x.h}</span>`;
 };
 /* who has answered so far */
 function inUpd() {
@@ -361,7 +369,7 @@ function inUpd() {
 
 function hostUpd() {
   for (const el of document.querySelectorAll("[data-ps]")) {
-    const x = pstIn(+el.dataset.ps, +el.dataset.lob);
+    const x = pstIn(+el.dataset.ps);
     el.classList.toggle("off", !x.on);
     el.innerHTML = x.h;
   }
@@ -417,13 +425,7 @@ function joinAs(id, n) {
   save();
   SND.name();
   renderSB();
-  if (view === "new" && nstep === 1) {
-    const a = document.activeElement,
-      f = a?.dataset?.pn != null ? a.id : null;
-    nwAdd = k;
-    R.new();
-    if (f) $(f)?.focus();
-  } else if (view === "home" && $("mod").hidden) R.home();
+  if (view === "home" && $("mod").hidden) R.home();
   else if (view === "setup" && stab === "players" && !document.activeElement?.closest("input")) setupBody();
 }
 
@@ -619,7 +621,7 @@ function joinHTML() {
   if (PEERMODE) {
     const code = hostCode(),
       url = location.href.split("#")[0] + "#play-" + code;
-    return `<h3>${t("j_title")}</h3><div class="qr">${liveQR(url)}</div><div style="text-align:center"><div class="note">${esc(tp("j_code"))}</div><div class="d" style="font-size:clamp(40px,4vw,64px);letter-spacing:.15em;color:var(--gold)">${esc(code)}</div></div><ol><li>${esc(tp("j1"))}</li><li>${esc(tp("j3"))}</li></ol><div style="text-align:center"><span class="pill${pc ? " on" : ""}">${netState === "on" ? pc + " " + esc(pick(T.j_on)) : esc(pick(netState === "err" ? T.j_err : T.j_wait))}</span></div><p class="note">${esc(tp("j_wifi"))}</p><div class="url">${esc(url)}</div>`;
+    return `<h3>${t("j_title")}</h3><div class="qr">${liveQR(url)}</div><div style="text-align:center"><div class="note">${esc(tp("j_code"))}</div><div class="d" style="font-size:clamp(40px,4vw,64px);letter-spacing:.15em;color:var(--gold)">${esc(code)}</div></div><ol><li>${esc(tp("j1"))}</li><li>${esc(tp("j3"))}</li></ol><div style="text-align:center"><span class="pill${pc ? " on" : netState === "on" ? " ok" : ""}">${netState === "on" ? pc + " " + esc(pick(T.j_on)) : esc(pick(netState === "err" ? T.j_err : T.j_wait))}</span></div><p class="note">${esc(tp("j_wifi"))}</p><div class="url">${esc(url)}</div>`;
   }
   return `<h3>${t("j_title")}</h3><div class="qr">${QR}</div><ol><li>${esc(tp("j1"))}</li><li>${esc(tp("j2"))}</li><li>${esc(tp("j3"))}</li></ol>${room ? `<div style="text-align:center"><span class="pill${pc ? " on" : ""}">${pc} ${esc(pick(T.j_on))}</span></div>` : `<p class="note">${esc(tp("j_off"))}</p>`}<div class="url">${esc(ARTURL)}</div>`;
 }

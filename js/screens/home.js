@@ -67,18 +67,21 @@ const miniScores = () =>
 R.home = () => {
   const prog = inProgress();
   $("view").innerHTML =
-    `<div class="v homev"><section class="tonight${prog ? " on" : ""}"><div class="ch">${B(T.tot)}<small>${esc(tp("tot_sub"))}</small></div>${miniScores()}<div class="bar"><button id="hwins">🏆 ${t("wl")}</button><button id="hrev">🎁 ${t("rv_open")}</button><button id="hnew">${t("n_new")}</button>${prog ? `<button class="gold" id="hend">🏁 ${t("end")}</button>` : ""}</div></section>${gamesGrid()}</div>`;
+    `<div class="v homev"><section class="tonight${prog ? " on" : ""}"><div class="ch">${B(T.tot)}<small>${esc(tp("tot_sub"))}</small></div>${miniScores()}<div class="bar"><button id="hwins">🏆 ${t("wl")}</button><button id="hpl"${S.players.every(blankP) ? ' class="gold"' : ""}>👥 ${t("s_players")}</button><button id="hnew"${prog ? "" : ' class="pri"'}>▶ ${t("n_new")}</button>${prog ? `<button class="gold" id="hend">🏁 ${t("end")}</button>` : ""}</div></section>${gamesGrid()}</div>`;
   $("hwins").onclick = () => showWins();
-  $("hrev").onclick = () => {
-    ac();
-    go("reveal");
+  $("hpl").onclick = () => {
+    stab = "players";
+    go("setup");
   };
+  /* the welcome screen, then the opening show. Scores go back to 0 when the show starts */
   $("hnew").onclick = () => {
-    nstep = 1;
     ac();
-    themeStop();
-    if (inProgress()) ask("c_new", () => go("new"));
-    else go("new");
+    const open = () => {
+      rvOk = true;
+      go("reveal");
+    };
+    if (pointsAtRisk()) ask("c_new", open, true);
+    else open();
   };
   $("hend") && ($("hend").onclick = () => go("podium"));
 };

@@ -61,6 +61,8 @@ body.phone #gtitle {
   flex-direction: column;
   gap: 18px;
   text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .ph .me {
   display: flex;
@@ -115,6 +117,16 @@ body.phone #gtitle {
   width: 56px;
   height: 56px;
   font-size: 28px;
+}
+.who .tk {
+  opacity: 0.5;
+}
+#whoN.more {
+  border-top: 2px solid var(--line);
+  padding-top: 8px;
+}
+#whoN.more .q {
+  font-size: 20px;
 }
 .pad {
   display: grid;

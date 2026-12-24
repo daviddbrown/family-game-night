@@ -1,13 +1,14 @@
 Object.assign(T, {
   g_play: ["Play on your phone", "폰으로 참여"],
-  p_new: ["New here? Type your name", "처음인가요? 이름을 적으세요"],
+  p_new: ["Not on the list? Type your name", "이름이 없나요? 여기에 적으세요"],
+  p_new0: ["Type your name", "이름을 적으세요"],
   p_nameph: ["Your name", "내 이름"],
   p_full: [
     "To join with a new name, wait until this ladder or ceremony is over (8 players at most).",
     "새 이름으로 참가하려면 지금 사다리나 시상식이 끝날 때까지 기다리세요 (최대 8명).",
   ],
   p_in: ["You're in! The host is choosing a game.", "참가 완료! 진행자가 게임을 고르는 중이에요."],
-  p_who: ["Who are you?", "누구세요?"],
+  p_who: ["Tap your name", "내 이름을 누르세요"],
   p_wtv: ["Waiting for the TV to start…", "TV에서 시작하길 기다리는 중…"],
   p_wr: ["Waiting for the next round…", "다음 라운드를 기다리는 중…"],
   p_lock: ["Sent! You can change it until the reveal.", "제출 완료! 공개 전까지 바꿀 수 있어요."],
@@ -83,16 +84,18 @@ function renderPhone() {
   if (myIdx == null) {
     /* keep the name box alive while the list around it changes */
     if (!$("whoL")) {
-      el.innerHTML = `<div id="whoN"><p class="q">${t("p_new")}</p><div class="nm1"><input type="text" id="pname" maxlength="24" autocomplete="off" placeholder="${esc(tp("p_nameph"))}"><button class="pri big" id="pnew1">${t("p_join")}</button></div></div><p class="wait" id="whoF" style="font-size:18px;padding:6px 0">${esc(tp("p_full"))}</p><p class="q" id="whoQ">${t("p_who")}</p><div class="who" id="whoL"></div>${PEERMODE ? `<div class="bar"><button id="pcodechg">${t("p_chg")}</button></div>` : ""}`;
+      el.innerHTML = `<p class="q" id="whoQ">${t("p_who")}</p><div class="who" id="whoL"></div><div id="whoN"><p class="q"></p><div class="nm1"><input type="text" id="pname" maxlength="24" autocomplete="off" placeholder="${esc(tp("p_nameph"))}"><button class="pri big" id="pnew1">${t("p_join")}</button></div></div><p class="wait" id="whoF" style="font-size:18px;padding:6px 0">${esc(tp("p_full"))}</p>${PEERMODE ? `<div class="bar"><button id="pcodechg">${t("p_chg")}</button></div>` : ""}`;
     }
     $("whoN").hidden = !st.add;
     $("whoF").hidden = !!st.add;
     const named = pl.filter((p) => !/^(Player|참가자) \d+$/.test(p.n));
     $("whoQ").hidden = !named.length;
+    $("whoN").className = named.length ? "more" : "";
+    paint($("whoN").firstElementChild, t(named.length ? "p_new" : "p_new0"));
     const h = named
       .map(
         (p) =>
-          `<button data-me="${esc(p.id)}" style="--c:${esc(p.c)}"><span class="av" style="--c:${esc(p.c)}">${ini(p.n)}</span>${esc(p.n)}${p.on ? " 📱" : ""}</button>`,
+          `<button data-me="${esc(p.id)}" class="${p.on ? "tk" : ""}" style="--c:${esc(p.c)}"><span class="av" style="--c:${esc(p.c)}">${ini(p.n)}</span>${esc(p.n)}${p.on ? " ✓" : ""}</button>`,
       )
       .join("");
     if ($("whoL")._h !== h) {

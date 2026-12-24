@@ -55,6 +55,8 @@ function help(v) {
 }
 
 const inProgress = () => S.night || (!S.over && S.scores.some((x) => x));
+/* would starting a new game throw away points that aren't in the win list yet? */
+const pointsAtRisk = () => inProgress() && S.scores.some((x) => x);
 /* forget which answers were marked, so an old mark can't take points off a new score */
 function clearMarks() {
   tNew();
@@ -110,7 +112,6 @@ function freshStart() {
   S.pxi = 0;
   S.pxsn = false;
   wTurn = 0;
-  nstep = 1;
   save();
   toast(tp("freshed"));
   go("home");
@@ -153,10 +154,8 @@ function route() {
   }
   stopTimers();
   undoHide();
-  $("splash")?.remove();
   if (view === "podium" && pv !== "podium") podReset();
   else if (view !== "podium") podTok++;
-  nwIn = view === "new" && pv !== "new" && nstep === 1;
   document.body.classList.toggle("phone", view === "play");
   if (pv === "reveal" && view !== "reveal") rvEnd();
   if (pv !== view) {
