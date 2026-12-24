@@ -2884,8 +2884,19 @@ fan:()=>{[0,.13,.26].forEach(at=>brass(392,.11,at,.14));[261.6,523.3,659.3,784].
 drum:(d=1.6)=>{const n=Math.floor(d*30);for(let i=0;i<n;i++)noise(.07,{v:.03+.17*(i/n)**1.6,at:i/30,type:"bandpass",f:1900,q:.9,rv:.12});kick(d);crash(d,.2)},
 up:()=>[523.3,659.3,784,1046.5].forEach((f,i)=>mar(f,i*.065,.16)),
 oops:()=>{brass(311,.24,0,.22);brass(233,.7,.26,.22,196)},
+tap:()=>{osc(640,.09,{type:"triangle",v:.13,att:.001,slide:900,rv:.18});osc(2400,.02,{v:.03,att:.001,rv:0})},
+join:()=>{osc(196,.32,{type:"triangle",v:.17,att:.004,slide:784,rv:.3});[784,1046.5,1318.5].forEach((f,i)=>mar(f,.16+i*.07,.13));bell(2093,.38,.05,1)},
+leave:()=>{osc(740,.34,{type:"triangle",v:.15,att:.003,slide:220,rv:.3});mar(392,.3,.1)},
+sparkle:()=>{[0,1,2].forEach(i=>bell(PENT[Math.random()*PENT.length|0],i*.05,.05,.7))},
+name:()=>{mar(1046.5,0,.12);mar(1568,.08,.12)},
+start:()=>{snare(0,.08);snare(.07,.12);brass(392,.12,.14,.13);brass(523.3,.6,.27,.14);brass(659.3,.6,.27,.07);kick(.27);crash(.27,.12);[1568,2093,2637].forEach((f,i)=>bell(f,.33+i*.05,.05,1))},
+yes:()=>{mar(784,0,.15);mar(1174.7,.07,.15);bell(2349.3,.14,.04,.8)},
 intro,
 };
+/* every sound marks the time, so a button that already made a sound doesn't also get the fallback tap */
+let sndT=0;for(const k of Object.keys(SND)){const f=SND[k];SND[k]=(...a)=>{sndT=performance.now();return f(...a)}}
+document.addEventListener("click",e=>{const b=e.target.closest("button,.gc,[role=button]");if(!b||b.disabled||b.dataset.quiet!=null)return;
+  if(performance.now()-sndT<80)return;SND.tap()});
 
 /* ---------- announcer (optional TTS) ---------- */
 let tts=null;
@@ -2917,7 +2928,7 @@ const TITLES={new:"n_new",ladder:"g_ladder",wheel:"g_wheel",trivia:"g_trivia",ch
 /* modal helpers: one clear question, two big answers */
 const modHide=()=>{$("mod").hidden=true};
 function ask(qk,onYes){const mi=$("modIn");mi.innerHTML=`<div class="cf"><p class="q">${t(qk)}</p><div class="bar"><button class="big" id="cfn">${t("no")}</button><button class="pri big" id="cfy">${t("yes")}</button></div></div>`;$("mod").hidden=false;
-  $("cfn").onclick=modHide;$("cfy").onclick=()=>{modHide();onYes()};$("cfy").focus()}
+  $("cfn").onclick=modHide;$("cfy").onclick=()=>{modHide();onYes();if(performance.now()-sndT>80)SND.yes()};$("cfy").focus()}
 function help(v){const st=HOW[v];if(!st)return;const mi=$("modIn");
   mi.innerHTML=`<div class="hw"><h2>${t(TITLES[v])}</h2><ol>${st.map((s,k)=>`<li><b>${k+1}</b><span>${B(s)}</span></li>`).join("")}</ol><button class="pri big" id="hwok" style="width:100%">${t("got")}</button></div>`;
   $("mod").hidden=false;$("hwok").onclick=modHide;$("hwok").focus()}
@@ -2952,7 +2963,7 @@ R.home=()=>{const prog=inProgress();
   $("view").innerHTML=`<div class="v"><div class="hero sm"><div class="marq"><h1>${esc(main(T.title))}</h1><p>${S.lang==="both"?esc(T.title[0])+" · "+esc(T.sub[1]):esc(pick(T.sub))}</p></div></div>
   ${top}${secH("pick_game")}${gamesGrid()}
   <div class="homebar"><button class="big" data-go="live">📱 ${t("phone_join")}</button></div></div>`;
-  $("hnew").onclick=()=>{nstep=1;if(inProgress())ask("c_new",()=>go("new"));else go("new")};
+  $("hnew").onclick=()=>{nstep=1;ac();if(inProgress())ask("c_new",()=>{SND.start();go("new")});else{SND.start();go("new")}};
   $("hend")&&($("hend").onclick=()=>go("podium"))};
 
 /* ---------- new game: step 1 who's playing, step 2 pick a game ---------- */
@@ -2966,9 +2977,11 @@ R.new=()=>{const dots=`<div class="dots"><i class="${nstep===1?"on":""}"></i><i 
   const pl=$("plist");
   pl.oninput=e=>{const x=e.target;if(x.dataset.pn!=null){S.players[+x.dataset.pn].n=x.value;save();const a=x.parentNode.querySelector(".av");if(a)a.innerHTML=ini(nm(+x.dataset.pn))}};
   pl.onclick=e=>{const b=e.target.closest("button");if(!b)return;
-    if(b.dataset.col!=null){const p=S.players[+b.dataset.col];p.c=PAL[(PAL.indexOf(p.c)+1)%PAL.length];save();R.new();return}
-    if(b.dataset.delp!=null&&N()>2){const i=+b.dataset.delp;S.players.splice(i,1);S.scores.splice(i,1);S.lad=null;save();R.new()}};
-  $("naddp").onclick=()=>{if(N()>=8)return;const used=S.players.map(p=>p.c);S.players.push({n:"",c:PAL.find(c=>!used.includes(c))||PAL[0]});S.scores.push(0);S.lad=null;save();R.new();$("pn"+(N()-1))?.focus()};
+    if(b.dataset.col!=null){const p=S.players[+b.dataset.col];p.c=PAL[(PAL.indexOf(p.c)+1)%PAL.length];save();SND.sparkle();R.new();return}
+    if(b.dataset.delp!=null&&N()>2){const i=+b.dataset.delp;S.players.splice(i,1);S.scores.splice(i,1);S.lad=null;save();SND.leave();R.new()}};
+  pl.onchange=e=>{const x=e.target;if(x.dataset.pn!=null&&x.value.trim())SND.name()};
+  pl.onkeydown=e=>{const x=e.target;if(e.key==="Enter"&&x.dataset.pn!=null){e.preventDefault();const nx=$("pn"+(+x.dataset.pn+1));if(nx)nx.focus();else x.blur()}};
+  $("naddp").onclick=()=>{if(N()>=8)return;const used=S.players.map(p=>p.c);S.players.push({n:"",c:PAL.find(c=>!used.includes(c))||PAL[0]});S.scores.push(0);S.lad=null;save();ac();SND.join();R.new();$("pn"+(N()-1))?.focus()};
   $("ngo").onclick=()=>{newNight();nstep=2;ac();SND.intro();R.new()}};
 $("view").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){ac();SND.whoosh();go(b.dataset.go)}});
 
