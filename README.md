@@ -25,7 +25,7 @@ Five quick games, all played with one or two big buttons on the phone. Each phon
 | Game | How it works | Points |
 |---|---|---|
 | **Go or Stop (고! 스톱!)** | Flower cards are flipped one by one. Stop to keep your points, or go on and risk the storm card. | 1 per flower, up to 8 |
-| **Yut race (윷놀이)** | Throw the sticks and race around the board. Land on someone to send them back. A yut, a mo or a catch throws again. | 5 for the first one home |
+| **Yut race (윷놀이)** | Throw the sticks and race home on the traditional 29-station board. Stop exactly on the first or second corner, or the middle, and after your next throw you choose the shortcut or the long way. Land on someone to send them back. A yut, a mo or a catch throws again. | 5 for the first one home |
 | **Glass bridge (유리 다리)** | Left or right? One side breaks, five times in a row. | 1 per safe step |
 | **Odd or even (홀짝)** | One player hides 1 to 10 marbles and the others guess. The hider changes every round. | 1 per right guess; the hider gets 1 per wrong guess |
 | **Minority wins (소수가 이긴다)** | Pick the side fewer people will pick. | 2 for the smaller side, 1 each for an even split |
