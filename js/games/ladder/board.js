@@ -27,7 +27,6 @@ function ladBoard() {
   $("view").innerHTML = `<div class="v board"><div class="stepc${run ? " stick" : ""}">${card}</div>
   <div class="lgrid" id="ltop" inert style="--n:${n}"></div><div class="lfig" id="lfig" style="min-height:${run ? `max(${LROWS() * 84}px,150vh)` : `min(${240 + L.ns * 22}px,max(290px,35vh))`}"><span class="bow l">🎀</span><span class="bow r">🎀</span><svg id="lsvg"></svg></div>
   <div class="grand">${isPk() ? "👑 " + esc(P(["Bottom bonus", "도착 보너스"])) : "🏆 " + esc(tp("l_grand"))}</div><div class="lgrid" id="lbot" style="--n:${n}"></div>
-  <div class="lres" id="lres"></div>
   <div class="bar"><button id="lnew">${t("l_again")}</button><button id="lpick">${t("l_other")}</button></div></div>`;
   ladTop();
   ladBot();
@@ -143,6 +142,7 @@ function ladTop() {
 }
 
 function ladBot() {
+  ladLog();
   const ends = {};
   for (const i of S.lad.done) ends[trace(i).end] = i;
   if (isPk()) {
@@ -153,17 +153,6 @@ function ladBot() {
           : `<div class="box cl">?</div>`,
       )
       .join("");
-    $("lres").innerHTML = S.lad.done
-      .map(
-        (i) =>
-          `<span style="--c:${col(i)}"><b>${esc(nm(i))}</b>${(ladGot()[i] || [])
-            .map((s) => {
-              const it = stopIt(s);
-              return it ? ` · ★ ${esc(stopText(it))}` : "";
-            })
-            .join("")}${pkPrize(i) ? ` · 🏆 ${esc(pkPrize(i))}` : ""}</span>`,
-      )
-      .join("");
     return;
   }
   $("lbot").innerHTML = S.players
@@ -171,17 +160,6 @@ function ladBot() {
       c in ends
         ? `<div class="box op" style="--c:${col(ends[c])}"><div><b>${esc(nm(ends[c]))}</b>🏆 ${esc(ladPrize(c))}</div></div>`
         : `<div class="box cl">?</div>`,
-    )
-    .join("");
-  $("lres").innerHTML = S.lad.done
-    .map(
-      (i) =>
-        `<span style="--c:${col(i)}"><b>${esc(nm(i))}</b>${(ladGot()[i] || [])
-          .map((s) => {
-            const it = stopIt(s);
-            return it ? ` · ★ ${esc(stopText(it))}` : "";
-          })
-          .join("")} · 🏆 ${esc(ladPrize(trace(i).end))}</span>`,
     )
     .join("");
 }
@@ -365,6 +343,7 @@ function ladPicks() {
   for (const [i, k] of Object.entries(L.picks || {})) if (k >= 0) taken[k] = +i;
   const cur = pkCur();
   if (cur == null) for (const i of ord) if (L.picks[i] == null) L.picks[i] = -1;
+  ladLog();
   const chips = `<div class="pkord">${ord.map((i, r) => `<span class="${i === cur ? "now" : ""}" style="--c:${col(i)}">${r + 1}. ${esc(nm(i))} · ${S.scores[i]}${L.picks[i] != null ? " ✓" : ""}</span>`).join("")}</div>`;
   const back = `<div class="bar">${cur != null ? `${pst(cur)}<button id="pkauto">⏭ ${t("auto_b")}</button>` : ""}${Object.keys(L.picks).length ? `<button id="pkundo">↶ ${t("pk_undo")}</button>` : ""}<button id="pkboard">${t("pk_board")}</button>${cur == null ? `<button class="pri big" id="pknew">${t("l_again")}</button><button id="pkother">${t("l_other")}</button>` : ""}</div>`;
   if (cur != null)
