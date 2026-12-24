@@ -20,7 +20,9 @@ Phones join by scanning the QR code (or typing the room code) and entering a nam
 
 Every finished game adds a win for its champion (a shared crown gives each of them one). Press **🏆 Win list (우승 기록)** on the home screen or after the prize ceremony to see the total. New games, "Reset all scores to 0" and "Start over with samples" never clear it. Use **Fix the numbers (숫자 고치기)** there to add earlier wins or correct a mistake.
 
-To start completely from scratch, press **Erase scores and win list (점수와 우승 기록 모두 지우기)** under **Settings → Backup & reset (백업 · 초기화)** or **Win list → Fix the numbers**. It sets every score to 0 and empties the win list, after asking you to confirm. Players, prizes and questions stay.
+To start completely from scratch, press **Fresh start (새로 시작하기)** under **Settings → Backup & reset (백업 · 초기화)**. It clears player names, scores, the win list and every game in progress, after asking you to confirm. Your ladders and their stops, prizes, questions and photos stay. Everyone types their name again on their phone.
+
+To keep the player names, press **Erase scores and win list (점수와 우승 기록 모두 지우기)** under **Settings → Backup & reset (백업 · 초기화)** or **Win list → Fix the numbers**. It sets every score to 0 and empties the win list. Players, prizes and questions stay.
 
 - A game counts when the winners are revealed. Starting a new game without finishing the last one adds no win.
 - Wins are kept by name, so use the same spelling each night.
