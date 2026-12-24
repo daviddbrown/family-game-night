@@ -620,6 +620,9 @@
   }
 }
 .grev {
+  /* keeps the words in front of the light rays */
+  position: relative;
+  z-index: 1;
   opacity: 0;
   transform: translateY(18px) scale(0.95);
   transition:
@@ -637,8 +640,8 @@
   display: block;
   font-family: var(--d);
   font-weight: 400;
-  font-size: clamp(38px, 5vw, 80px);
-  line-height: 1.08;
+  font-size: calc(clamp(32px, 3.8vw, 62px) * var(--gz, 1));
+  line-height: 1.12;
   color: #0f2a1d;
   margin: 0.12em 0;
   word-break: keep-all;
@@ -646,7 +649,13 @@
 }
 .gtt b.ko {
   color: #b3192c;
-  font-size: clamp(30px, 3.8vw, 62px);
+  font-size: calc(clamp(27px, 3.1vw, 50px) * var(--gz, 1));
+}
+.gtt.long {
+  --gz: 0.78;
+}
+.gtt.xlong {
+  --gz: 0.62;
 }
 .gpts {
   display: inline-block;
