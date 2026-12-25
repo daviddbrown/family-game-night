@@ -6,7 +6,7 @@ Object.assign(T, {
 /* ---------- pick the first game: where the opening show ends ---------- */
 /* the theme song plays until a game opens, and starts over if they take their time */
 const songOn = () => {
-  if (!TH) SND.theme();
+  if (!TH || TH.song === HOMESONG) SND.theme();
 };
 
 R.new = () => {

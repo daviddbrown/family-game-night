@@ -127,6 +127,7 @@ Object.assign(T, {
 let stab = "players";
 
 R.setup = () => {
+  homeSong();
   const tabs = ["players", "prizes", "ladders", "llog", "trivia", "photos", "minds", "backup"];
   $("view").innerHTML =
     `<div class="v st"><nav class="stn" id="stn">${tabs.map((k) => `<button data-tab="${k}" aria-current="${stab === k}">${t("s_" + k)}</button>`).join("")}</nav><div class="sp2" id="sp2"></div></div>`;

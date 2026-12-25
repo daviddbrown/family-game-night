@@ -165,7 +165,7 @@ function route() {
     humHide();
     $("ban").hidden = true;
     $("gnext")?.closest("#gift") && giftClose();
-    if (!["home", "new"].includes(view)) themeStop();
+    if (!["home", "new", "setup"].includes(view)) themeStop();
   }
   if (view === "ladder" && pv !== "ladder") lstage = ladNext || "pick";
   ladNext = null;
