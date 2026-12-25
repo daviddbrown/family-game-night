@@ -37,8 +37,8 @@ Object.assign(HOW, {
       "그림을 몇 개로 할지 고르세요. 작은 조각 밑에 그림이 숨어 있어요. 조각이 조금씩 사라져요. 시간이 더 필요하면 일시정지를 누르세요.",
     ],
     [
-      "Tap your guess on your phone. You only get one! When everyone has answered, the round ends and shows who won.",
-      "폰에서 정답을 고르세요. 기회는 한 번뿐! 모두 답하면 라운드가 끝나고 누가 이겼는지 나와요.",
+      "Tap your guess on your phone. You only get one! Everyone has 10 seconds. The round ends sooner only if every player has answered.",
+      "폰에서 정답을 고르세요. 기회는 한 번뿐! 모두에게 10초가 있어요. 참가자 모두가 답하면 더 일찍 끝나요.",
     ],
     [
       "The sooner you get it, the more points! Points are added automatically.",
@@ -177,9 +177,9 @@ function pxDeck() {
   if (S.pxBuilt !== false || !d.length) for (const [e, en, ko] of PXD) d.push({ e, t: [en, ko] });
   return d;
 }
-/* the reveal lasts PXN steps of PXMS; the step number sets how many points a guess is worth */
+/* the reveal lasts PXN steps of PXMS, 10 seconds in all; the step number sets how many points a guess is worth */
 const PXN = 10,
-  PXMS = 1200,
+  PXMS = 1000,
   PXCOLS = 40;
 /* in each step tiles clear for the first part, then the picture holds still for a moment */
 const PXGO = 0.55,
@@ -560,8 +560,10 @@ function pxRun() {
       clearInterval(pxT);
       return;
     }
-    /* once every connected phone has answered, the round ends by itself */
-    if (allIn(pxAll, pxPhoneAns())) {
+    /* everyone gets the whole reveal to answer. It ends early only once every player has, not just the phones
+       connected right now: one that is asleep or still joining keeps its time */
+    const A = pxPhoneAns();
+    if (S.players.every((_, i) => i in A) && allIn(pxAll, A)) {
       pxShow();
       return;
     }
