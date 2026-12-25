@@ -64,7 +64,27 @@ function gamesGrid() {
 const miniScores = () =>
   `<div class="mini">${S.players.map((_, i) => `<span class="m">${av(i)}${esc(nm(i))} <b>${S.scores[i]}</b>${winsOf(i) ? `<i class="wn">🏆${winsOf(i)}</i>` : ""}</span>`).join("")}</div>`;
 
+/* the welcome song, turned down, goes round and round on Home and in Settings. A theme song still playing from
+   the opening show finishes first */
+const HOMESONG = { ...WELCOMESONG, v: 0.4 };
+
+function homeSong() {
+  if ((view === "home" || view === "setup") && S.sound && !TH && AC?.state === "running") theme(0, HOMESONG);
+}
+/* browsers keep a page silent until the first click or key. The short wait lets a click that opens a game do so first */
+for (const n of ["click", "keydown"])
+  addEventListener(n, () => {
+    if ((view !== "home" && view !== "setup") || TH) return;
+    ac()
+      ?.resume()
+      .then(
+        () => setTimeout(homeSong, 150),
+        () => {},
+      );
+  });
+
 R.home = () => {
+  homeSong();
   const prog = inProgress();
   $("view").innerHTML =
     `<div class="v homev"><section class="tonight${prog ? " on" : ""}"><div class="ch">${B(T.tot)}<small>${esc(tp("tot_sub"))}</small></div>${miniScores()}<div class="bar"><button id="hwins">🏆 ${t("wl")}</button><button id="hpl"${S.players.every(blankP) ? ' class="gold"' : ""}>👥 ${t("s_players")}</button><button id="hnew"${prog ? "" : ' class="pri"'}>▶ ${t("n_new")}</button>${prog ? `<button class="gold" id="hend">🏁 ${t("end")}</button>` : ""}</div></section>${gamesGrid()}</div>`;

@@ -349,6 +349,7 @@ function theme(from = 0, song = MAINSONG) {
     if (!song.loop && n >= len && now > t0 + (n - from) * song.bar + 3 && TH === x) {
       themeStop(0.1);
       if (view === "new" || view === "reveal") theme();
+      else homeSong();
     }
   };
   x.tm = setInterval(fill, 500);
